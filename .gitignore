@@ -1,0 +1,13 @@
+# 本地运行时数据（每台机器自己生成，不提交）
+.homegraph/
+MatchdayCalendar-data/
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store
+
+# 构建中间产物
+exe-build/payload.html
+android/android/build/
+android/dist/
+android/__pycache__/
