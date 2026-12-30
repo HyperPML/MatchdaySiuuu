@@ -47,7 +47,7 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 
-VERSION = "4.17.0"
+VERSION = "4.18.0"
 ROOT = Path(__file__).resolve().parent
 RAW_DIR = ROOT / "data" / "raw"
 SNAPSHOT_PATH = ROOT / "data" / "snapshot.json"
@@ -60,6 +60,7 @@ TEAM_STATS_PATH = ROOT / "data" / "team_stats.json"
 CLUB_INFO_PATH = ROOT / "data" / "club_info.json"
 TRANSFERS_PATH = ROOT / "data" / "transfers.json"
 PLAYER_CAREERS_PATH = ROOT / "data" / "player_careers.json"
+EXTRA_RANKINGS_PATH = ROOT / "data" / "extra_rankings.json"
 RADAR_PATH = ROOT / "data" / "radar_single.html"
 ICS_PATH = ROOT / "足球比赛日历.ics"
 HTML_PATH = ROOT / "足球比赛日历.html"
@@ -1230,10 +1231,18 @@ def render_html(snapshot: dict[str, Any]) -> str:
     club_marker = "__CLUB_INFO_JSON__"
     transfers_marker = "__TRANSFERS_JSON__"
     careers_marker = "__PLAYER_CAREERS_JSON__"
-    for token in (marker, team_marker, league_marker, squad_marker, hotnews_marker, photos_marker, injuries_marker, team_stats_marker, club_marker, transfers_marker, careers_marker):
+    extra_rankings_marker = "__EXTRA_RANKINGS_JSON__"
+    for token in (marker, team_marker, league_marker, squad_marker, hotnews_marker, photos_marker, injuries_marker, team_stats_marker, club_marker, transfers_marker, careers_marker, extra_rankings_marker):
         if template.count(token) != 1:
             raise BuildError(f"看板模板必须且只能包含一个 {token} 占位符")
     data_json = json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    # 英冠等“只出现在赛事排名”的额外榜单单独注入；不进入主赛程、主队列表或每日主快照。
+    extra_rankings: dict[str, Any] = {}
+    if EXTRA_RANKINGS_PATH.exists():
+        try:
+            extra_rankings = json.loads(EXTRA_RANKINGS_PATH.read_text(encoding="utf-8"))
+        except Exception as exc:
+            raise BuildError(f"额外排名数据无法读取：{exc}") from exc
 
     # 把真实队徽与联赛标识直接内嵌为 data URI。这样 HTML 即使被单独移动、
     # 从聊天预览或沙箱打开，也不会因为找不到相对路径的 assets/ 而退回字母色块。
@@ -1252,8 +1261,18 @@ def render_html(snapshot: dict[str, Any]) -> str:
             rel = row.get("logo_path")
             if rel and rel not in team_logo_data:
                 team_logo_data[rel] = data_uri(rel)
+    for rows in (extra_rankings.get("standings") or {}).values():
+        for row in rows:
+            rel = row.get("logo_path")
+            if rel and rel not in team_logo_data:
+                team_logo_data[rel] = data_uri(rel)
     league_logo_data: dict[str, str] = {}
     for info in snapshot["competitions"].values():
+        for key in ("logo_path", "logo_dark_path"):
+            rel = info.get(key)
+            if rel and rel not in league_logo_data:
+                league_logo_data[rel] = data_uri(rel)
+    for info in (extra_rankings.get("competitions") or {}).values():
         for key in ("logo_path", "logo_dark_path"):
             rel = info.get(key)
             if rel and rel not in league_logo_data:
@@ -1262,6 +1281,7 @@ def render_html(snapshot: dict[str, Any]) -> str:
     html = template.replace(marker, data_json)
     html = html.replace(team_marker, json.dumps(team_logo_data, ensure_ascii=False, separators=(",", ":")))
     html = html.replace(league_marker, json.dumps(league_logo_data, ensure_ascii=False, separators=(",", ":")))
+    html = html.replace(extra_rankings_marker, json.dumps(extra_rankings, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     if not SQUADS_PATH.exists():
         raise BuildError(f"缺少主队阵容数据缓存：{SQUADS_PATH}")
     squads = json.loads(SQUADS_PATH.read_text(encoding="utf-8"))

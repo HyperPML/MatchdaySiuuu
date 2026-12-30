@@ -1721,12 +1721,12 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
         <div>
           <div class="section-kicker">Standings snapshot</div>
           <h2 id="standingsTitle">先看排名，再看对阵。</h2>
-          <p class="section-lead">积分榜是本次生成时的快照。下方可<strong>任选西甲、英超、德甲、意甲、法甲或欧冠</strong>，点开即看该赛事完整排名；保留赛、净胜、积分，并新增<strong>胜 / 平 / 负、进球数、丢球数</strong>。主队所在行会高亮。</p>
+          <p class="section-lead">积分榜是本次生成时的快照。下方可<strong>任选西甲、英超、德甲、意甲、法甲、欧冠或英冠</strong>，点开即看该赛事完整排名；保留赛、净胜、积分，并新增<strong>胜 / 平 / 负、进球数、丢球数</strong>。主队所在行会高亮。</p>
         </div>
         <div class="section-aside" id="standingsAsOf"></div>
       </div>
       <div class="ranking-chooser">
-        <div class="ranking-chooser-head"><strong>选择赛事查看完整排名</strong><small>点击联赛 / 欧冠展开 · 再点收起 · 同一时间查看一项</small></div>
+        <div class="ranking-chooser-head"><strong>选择赛事查看完整排名</strong><small>点击联赛 / 英冠 / 欧冠展开 · 再点收起 · 同一时间查看一项</small></div>
         <div class="ranking-options" id="rankingOptions" role="group" aria-label="选择赛事查看完整积分榜"></div>
       </div>
       <div class="standings-grid" id="standingsGrid" hidden></div>
@@ -2082,11 +2082,16 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
 <script id="club-data" type="application/json">__CLUB_INFO_JSON__</script>
 <script id="transfer-data" type="application/json">__TRANSFERS_JSON__</script>
 <script id="player-careers-data" type="application/json">__PLAYER_CAREERS_JSON__</script>
+<script id="extra-rankings-data" type="application/json">__EXTRA_RANKINGS_JSON__</script>
 <script>
 window.__startMatchdaySiu = () => {
   'use strict';
 
   const DATA = JSON.parse(document.getElementById('football-data').textContent);
+  // v4.18 额外榜单：仅英冠等只收录进赛事排名的赛事；独立于主快照，日更快照替换后仍保留。
+  const EXTRA_RANKINGS = JSON.parse(document.getElementById('extra-rankings-data').textContent || '{}');
+  if (EXTRA_RANKINGS.competitions) Object.assign(DATA.competitions, EXTRA_RANKINGS.competitions);
+  if (EXTRA_RANKINGS.standings) Object.assign(DATA.standings, EXTRA_RANKINGS.standings);
   // 真实队徽与联赛标识已内嵌为 data URI，不依赖外部文件、网络或 assets/ 相对路径。
   const TEAM_LOGO_DATA = JSON.parse(document.getElementById('team-logo-data').textContent);
   const LEAGUE_LOGO_DATA = JSON.parse(document.getElementById('league-logo-data').textContent);
@@ -2107,6 +2112,7 @@ window.__startMatchdaySiu = () => {
   const COMP = DATA.competitions;
   const LEAGUE_ORDER = DATA.league_order || Object.keys(COMP);
   const DOMESTIC_ORDER = DATA.domestic_order || LEAGUE_ORDER.filter((k) => k !== 'ucl');
+  const RANKING_ORDER = LEAGUE_ORDER.includes('championship') ? LEAGUE_ORDER.slice() : (DATA.standings && DATA.standings.championship ? [...LEAGUE_ORDER, 'championship'] : LEAGUE_ORDER.slice());
   const UCL = 'ucl';
   // 主数据同时包含本赛季已结束（带比分）和未开赛的场次。
   const ALL_MATCHES = DATA.matches;
@@ -2356,7 +2362,8 @@ window.__startMatchdaySiu = () => {
     const palette = {
       laliga: ['#F0523F', '#fff0ec', '#a63324'], epl: ['#7C3AED', '#f0e9ff', '#5a25bd'],
       bundesliga: ['#D9142B', '#ffe9eb', '#9f1020'], seriea: ['#1E6FD9', '#e7f1ff', '#1555a8'],
-      ligue1: ['#0A8F6A', '#e3f7ef', '#086a4f'], ucl: ['#2D6BFF', '#e8efff', '#1e4fc4']
+      ligue1: ['#0A8F6A', '#e3f7ef', '#086a4f'], ucl: ['#2D6BFF', '#e8efff', '#1e4fc4'],
+      championship: ['#1D6BB8', '#e8f1fb', '#10477b']
     };
     const p = palette[key] || ['#174A3D', '#eaf1eb', '#174A3D'];
     return `--accent:${p[0]};--accent-soft:${p[1]};--accent-deep:${p[2]}`;
@@ -2752,7 +2759,9 @@ window.__startMatchdaySiu = () => {
     releg: {label:'降级区', color:'#d9514e', bg:'#ffe9e8', ink:'#962a27'},
     r16: {label:'直接晋级16强区', color:'#1c9a6c', bg:'#e7f7ef', ink:'#0b6a49'},
     koplayoff: {label:'淘汰赛附加赛区', color:'#d4a017', bg:'#fff6d8', ink:'#7a5600'},
-    eliminated: {label:'淘汰区', color:'#8d6b6b', bg:'#f4ecec', ink:'#5f3f3f'}
+    eliminated: {label:'淘汰区', color:'#8d6b6b', bg:'#f4ecec', ink:'#5f3f3f'},
+    promotion: {label:'直接升级区', color:'#1c9a6c', bg:'#e7f7ef', ink:'#0b6a49'},
+    promotionPlayoff: {label:'升级附加赛区', color:'#d4a017', bg:'#fff6d8', ink:'#7a5600'}
   };
   function standingZoneFromNote(note) {
     const text = String(note || '').toLowerCase();
@@ -2813,6 +2822,18 @@ window.__startMatchdaySiu = () => {
       if (rank === 4) return STANDING_ZONES.uclq;
       if (rank <= 6) return STANDING_ZONES.uel;
       if (rank === 7) return STANDING_ZONES.uecl;
+      if (comp === 'championship') {
+      if (rank >= 22) return STANDING_ZONES.releg;
+      if (rank <= 2) return STANDING_ZONES.promotion;
+      if (rank <= 8) return STANDING_ZONES.promotionPlayoff;
+      return null;
+    }
+    return null;
+    }
+    if (comp === 'championship') {
+      if (rank >= 22) return STANDING_ZONES.releg;
+      if (rank <= 2) return STANDING_ZONES.promotion;
+      if (rank <= 8) return STANDING_ZONES.promotionPlayoff;
       return null;
     }
     return null;
@@ -2824,7 +2845,8 @@ window.__startMatchdaySiu = () => {
       bundesliga: [['ucl','1–4名'],['uel','5–6名'],['uecl','第7名'],['playoff','第16名'],['releg','17–18名']],
       seriea: [['ucl','1–4名'],['uel','5–6名'],['uecl','第7名'],['releg','18–20名']],
       ligue1: [['ucl','1–3名'],['uclq','第4名'],['uel','5–6名'],['uecl','第7名'],['playoff','第16名'],['releg','17–18名']],
-      ucl: [['r16','1–8名'],['koplayoff','9–24名'],['eliminated','25–36名']]
+      ucl: [['r16','1–8名'],['koplayoff','9–24名'],['eliminated','25–36名']],
+      championship: [['promotion','1–2名'],['promotionPlayoff','3–8名'],['releg','22–24名']]
     };
     const list = defs[comp]; if (!list) return '';
     return `<div class="zone-legend" role="note" aria-label="积分榜区域图例"><span class="zone-legend-title">区域图例</span>${list.map(([key,range]) => { const z = STANDING_ZONES[key]; return `<span class="zone-legend-item" style="--zc:${z.color}"><i></i>${esc(z.label)}<small>${esc(range)}</small></span>`; }).join('')}</div>`;
@@ -2884,7 +2906,7 @@ window.__startMatchdaySiu = () => {
     const chooser = $('#rankingOptions');
     const active = state.rankingComp;
     const homeLeague = home ? home.league : null;
-    chooser.innerHTML = LEAGUE_ORDER.map((comp) => {
+    chooser.innerHTML = RANKING_ORDER.map((comp) => {
       const lg = COMP[comp];
       const rows = DATA.standings[comp] || [];
       const isActive = active === comp;
@@ -5867,7 +5889,7 @@ window.__startMatchdaySiu = () => {
 
   // 方便自动化验证与二次开发读取只读状态；不参与日常界面逻辑。
   window.FootballCalendar = {
-    version: '4.17.0',
+    version: '4.18.0',
     getState: () => ({...state}),
     getHomeTeam: () => { const team = getHomeTeam(); return team ? {...team} : null; },
     getScope: (homeId = state.homeId) => scopeMatches(homeId),
