@@ -203,6 +203,54 @@ body.picker-open{overflow:hidden}
 .countdown{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:var(--hero-accent);color:var(--hero-accent-ink);font-family:var(--display);font-size:12.5px;font-weight:700;letter-spacing:.025em;white-space:nowrap}
 .countdown.pending{background:rgba(255,179,92,.16);color:var(--amber);border:1px solid rgba(255,179,92,.28)}
 .countdown .num{font-variant-numeric:tabular-nums}
+/* v4.12 下一场 · 开球后实时比赛 */
+.next-card.is-live{border-color:rgba(255,255,255,.22);box-shadow:0 30px 75px rgba(0,0,0,.31),0 0 0 1px rgba(255,255,255,.04) inset}
+.next-date.live-date{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.live-state{display:inline-flex;align-items:center;gap:8px;font-family:var(--font);font-size:17px;font-weight:760;letter-spacing:.03em;color:#ffd88b}
+.live-state i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff654c;box-shadow:0 0 0 4px rgba(255,101,76,.20);animation:livePulse 1.5s ease-in-out infinite}
+.live-state.waiting i,.live-state.connecting i{background:var(--hero-accent);box-shadow:0 0 0 4px var(--hero-accent-soft);animation:livePulse 2.2s ease-in-out infinite}
+.live-state.post i{background:#d9d1bd;box-shadow:none;animation:none}
+@keyframes livePulse{0%,100%{transform:scale(.82);opacity:.55}50%{transform:scale(1.08);opacity:1}}
+.live-clock{font-family:var(--display);font-size:clamp(34px,3.2vw,46px);font-weight:800;line-height:1;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+.next-date.live-date small{margin-left:0;font-size:12px;color:rgba(246,248,239,.64)}
+.next-vs.live-score{display:inline-flex;align-items:center;gap:7px;padding:0 2px;color:#fff;letter-spacing:0}
+.next-vs.live-score b{font-family:var(--display);font-size:34px;font-weight:830;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.next-vs.live-score i{font-style:normal;font-size:20px;font-weight:700;opacity:.6;transform:translateY(-2px)}
+.next-vs.live-score.pending b{font-size:26px;opacity:.55}
+.next-live-panel{margin-top:14px;position:relative;z-index:1}
+.next-live-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.next-live-head strong{font-size:11.5px;font-weight:750;color:var(--hero-accent);letter-spacing:.06em}
+.next-live-head span{font-size:10px;color:rgba(246,248,239,.55);white-space:nowrap}
+.next-live-events{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;max-height:218px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+.next-live-events::-webkit-scrollbar{width:5px}
+.next-live-events::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:4px}
+.nlev{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border-radius:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.07)}
+.nlev-time{flex:none;min-width:30px;text-align:center;padding-top:1px;font-family:var(--display);font-size:10.5px;font-weight:750;color:var(--hero-accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nlev-mark{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.1)}
+.nlev-mark svg{width:14px;height:14px}
+.nlev-mark.goal,.nlev-mark.penalty-goal,.nlev-mark.header-goal,.nlev-mark.own-goal{color:#bdf5cd}
+.nlev-mark.yellow{color:#ffd45e}
+.nlev-mark.red,.nlev-mark.second-yellow{color:#ff8b74}
+.nlev-mark.sub{color:#9dd7ff}
+.nlev-copy{min-width:0;flex:1}
+.nlev-copy strong{display:block;font-size:10.5px;font-weight:650;color:#f5f8ef;line-height:1.45;overflow-wrap:anywhere}
+.nlev-copy strong em{font-style:normal;color:rgba(246,248,239,.55);font-weight:500;margin-left:4px}
+.nlev-copy small{display:block;font-size:9px;color:rgba(246,248,239,.58);line-height:1.5;margin-top:1px;overflow-wrap:anywhere}
+.nlev-copy .nlev-action{display:inline-block;margin-right:4px;padding:0 5px;border-radius:4px;background:rgba(255,255,255,.12);color:#fff;font-size:8.5px;font-weight:750;vertical-align:1px}
+.nlev-copy .nlev-assist{color:#ffd88b}
+.nlev-two{display:inline-flex;position:relative;width:15px;height:15px}
+.nlev-two i{position:absolute;display:block;width:8px;height:12px;border-radius:2px;top:2px}
+.nlev-two i.yellow{left:0;background:#ffd45e;transform:rotate(-12deg)}
+.nlev-two i.red{right:0;background:#f45c48;transform:rotate(12deg)}
+.nlev-card{display:block;width:10px;height:14px;border-radius:2px;background:#ffd45e;transform:rotate(-5deg)}
+.nlev-mark.red .nlev-card{background:#f45c48}
+.next-live-empty{padding:11px 12px;border-radius:10px;background:rgba(255,255,255,.055);border:1px dashed rgba(255,255,255,.15);color:rgba(246,248,239,.65);font-size:10.5px;line-height:1.65;text-align:center}
+.next-live-more{margin:6px 2px 0;color:rgba(246,248,239,.45);font-size:8.5px;line-height:1.5}
+.next-foot.live-foot{padding-top:13px;gap:7px}
+.live-source{display:flex;align-items:center;gap:5px;flex-wrap:wrap;color:rgba(246,248,239,.62);font-size:10px}
+.live-source svg{width:12px;height:12px;flex:none}
+.live-updated{font-size:9.5px;color:rgba(246,248,239,.48);font-variant-numeric:tabular-nums}
+.live-source .retry{color:#ffcf8d}
 
 /* 球队徽章 */
 .team-badge{--badge:#174A3D;--badge-ink:#fff;display:inline-grid;place-items:center;flex:none;width:48px;height:48px;border-radius:15px;background:var(--badge);color:var(--badge-ink);font-family:var(--display);font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),0 6px 14px rgba(0,0,0,.13);text-shadow:0 1px 1px rgba(0,0,0,.1)}
@@ -281,6 +329,16 @@ h2{margin:0;font-family:var(--display);font-size:clamp(29px,3.3vw,42px);font-wei
 .stand-table tr.is-home-side td{background:var(--home-wash)}
 .stand-table tr.is-home-side td:nth-child(2){color:var(--home-accent-deep)}
 .stand-table tr.is-home-side td:first-child{color:var(--home-accent-deep)}
+/* v4.16 积分榜区域标记：左侧色条 + 球队旁区域徽章 + 图例 */
+.stand-table tr.zone-row td:first-child{box-shadow:inset 4px 0 0 var(--zone-color)}
+.zone-pill{display:inline-flex;align-items:center;flex:none;height:18px;padding:0 6px;border-radius:6px;background:var(--zone-bg);color:var(--zone-ink);border:1px solid color-mix(in srgb,var(--zone-color) 38%,transparent);font-size:9px;font-weight:750;line-height:1;letter-spacing:.01em;white-space:nowrap}
+.stand-table tr.is-home-side .zone-pill{box-shadow:0 0 0 1px rgba(255,255,255,.65)}
+.zone-legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 13px;padding:10px 19px 6px;color:#556b60;font-size:10px;line-height:1.55}
+.zone-legend-title{color:#2c493c;font-weight:750;letter-spacing:.02em}
+.zone-legend-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.zone-legend-item i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--zc);box-shadow:0 0 0 2px color-mix(in srgb,var(--zc) 20%,transparent);flex:none}
+.zone-legend-item small{color:#7d8d84;font-size:9px;font-weight:500}
+.zone-footnote{display:block;margin-top:5px;color:#7b897f;font-size:10px;line-height:1.5}
 .stand-table tr.extra-row{display:none}
 .stand-table.show-extra tr.extra-row{display:table-row}
 .sc-foot{padding:12px 19px 16px;border-top:1px solid #f0ece1;color:#74817b;font-size:11px;line-height:1.65}
@@ -497,6 +555,89 @@ h2{margin:0;font-family:var(--display);font-size:clamp(29px,3.3vw,42px);font-wei
 .td-rank-val small{font-size:8px;font-weight:600;color:#839189;margin-left:1px}
 .td-leader-empty{padding:14px 4px;color:#8a978f;font-size:9.5px;line-height:1.6;text-align:center}
 .td-value-note{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:9px 2px 0;color:#84928a;font-size:8.5px}
+/* v4.13 主队球员 · 位置折叠 / 生涯记录 / 赛季身价折线 */
+.td-player-section{margin-top:23px}
+.td-player-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.td-player-group{appearance:none;display:flex;align-items:center;gap:9px;width:100%;padding:10px 11px;border:1px solid #ddd5c0;border-radius:14px;background:linear-gradient(155deg,#fffdf8,#f7f2e4);color:#244434;text-align:left;cursor:pointer;box-shadow:0 3px 10px rgba(18,35,29,.035);transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.td-player-group:hover{transform:translateY(-1px);border-color:#cdc2a8;background:#fffdf8}
+.td-player-group[aria-expanded="true"]{border-color:var(--home-accent);background:linear-gradient(155deg,#fffdf8,#eef4e7);box-shadow:0 5px 15px rgba(30,64,45,.09)}
+.td-player-group:focus-visible{outline:3px solid #6ea8ff;outline-offset:2px}
+.td-pg-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:11px;background:#edf3e6;color:var(--home-accent-deep)}
+.td-pg-icon svg{width:19px;height:19px}
+.td-pg-copy{min-width:0;flex:1}
+.td-pg-copy small{display:block;font-family:var(--display);font-size:7px;letter-spacing:.12em;color:#96a59c;font-weight:750}
+.td-pg-copy strong{display:block;margin-top:1px;font-family:var(--display);font-size:15px;font-weight:780;color:#193e30;line-height:1.25}
+.td-pg-copy em{display:block;margin-top:2px;font-style:normal;font-size:9.5px;color:#7e8d84}
+.td-pg-chevron{display:grid;place-items:center;flex:none;width:21px;height:21px;border-radius:7px;background:#f0ecdf;color:#61786b;transition:transform .18s ease}
+.td-pg-chevron svg{width:13px;height:13px}
+.td-player-group[aria-expanded="true"] .td-pg-chevron{transform:rotate(180deg);background:var(--home-accent-deep);color:#fff}
+.td-player-closed-hint{padding:10px 2px 0;color:#8a978f;font-size:9.5px;line-height:1.6}
+.td-player-body{margin-top:10px;border:1px solid #e2dbca;border-radius:16px;background:#fffdf7;overflow:hidden}
+.td-player-list-head{display:flex;justify-content:space-between;gap:10px;padding:9px 13px;background:#f3efe2;border-bottom:1px solid #e7e1d2;font-size:9.5px;font-weight:650;color:#687b6f}
+.td-player-list-head span:last-child{color:#8a978e;font-weight:550;text-align:right}
+.td-player-empty{padding:18px 14px;color:#829188;font-size:10.5px;line-height:1.7;text-align:center}
+.td-player-item{border-top:1px solid #eee9db}
+.td-player-item:first-child{border-top:0}
+.td-player-row{appearance:none;display:grid;grid-template-columns:34px 34px minmax(90px,1fr) repeat(3,48px) 18px;align-items:center;gap:8px;width:100%;padding:8px 13px;border:0;background:transparent;color:#204232;text-align:left;cursor:pointer}
+.td-player-row:hover{background:#f5f1e5}
+.td-player-item.is-open>.td-player-row{background:#edf3e5}
+.td-player-row:focus-visible{outline:2px solid var(--home-accent);outline-offset:-2px}
+.tpr-num{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#edf2e6;color:#496356;font-family:var(--display);font-size:12px;font-weight:760;font-variant-numeric:tabular-nums}
+.tpr-avatar{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;overflow:hidden;background:linear-gradient(150deg,#f1f3e8,#e2e9df);border:1px solid #e0e7d7;color:#567063;font-weight:760;font-size:11px}
+.tpr-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.tpr-copy{min-width:0}
+.tpr-copy strong{display:block;font-size:12.5px;font-weight:750;color:#1d432f;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tpr-copy small{display:block;margin-top:1px;color:#7e8f85;font-size:9px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tpr-stat{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.tpr-stat b{font-family:var(--display);font-size:15px;font-weight:780;line-height:1.1;color:#274c3a;font-variant-numeric:tabular-nums}
+.tpr-stat small{font-size:8px;line-height:1.25;color:#839189}
+.tpr-chevron{display:grid;place-items:center;color:#8a9a90;transition:transform .18s ease}
+.tpr-chevron svg{width:14px;height:14px}
+.td-player-item.is-open .tpr-chevron{transform:rotate(180deg);color:var(--home-accent-deep)}
+.td-player-detail{border-top:1px dashed #d8d2be;background:#fbf8ef;padding:14px 13px 12px}
+.td-career-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.td-career-head strong{font-family:var(--display);font-size:14px;font-weight:760;color:#193d2f}
+.td-career-head span{font-size:9.5px;color:#7f8e85;line-height:1.5}
+.td-career-scroll{overflow-x:auto;border:1px solid #e5dfcd;border-radius:11px;background:#fffdf8}
+.td-career-table{width:100%;border-collapse:collapse;font-size:10px;min-width:530px}
+.td-career-table th{background:#f3efe2;color:#7a8a80;font-weight:650;font-size:8.5px;letter-spacing:.02em;padding:7px 8px;text-align:center;white-space:nowrap}
+.td-career-table th:first-child,.td-career-table th:nth-child(2),.td-career-table td:first-child,.td-career-table td:nth-child(2){text-align:left}
+.td-career-table td{padding:7px 8px;border-top:1px solid #eee9db;text-align:center;color:#3c5648;white-space:nowrap;font-variant-numeric:tabular-nums}
+.td-career-table td.club{text-align:left}
+.career-club{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.career-crest{display:inline-grid;place-items:center;flex:none;width:21px;height:21px;overflow:hidden;border-radius:6px;background:#fff;border:1px solid #e7e2d3}
+.career-crest img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.career-crest b{font-family:var(--display);font-size:9px;color:#61786b}
+.career-season{font-weight:650;color:#274837}
+.td-career-table tr.current td{background:#edf4e5;color:#1f4a32;font-weight:650}
+.career-cur-tag{display:inline-block;margin-left:4px;padding:1px 4px;border-radius:4px;background:var(--home-accent-deep);color:#fff;font-size:7.5px;font-weight:700;vertical-align:1px}
+.td-career-empty{padding:14px;color:#839188;font-size:10px;line-height:1.7;text-align:center}
+.mv-chart-shell{position:relative;margin-top:10px;border:1px solid #e1d9c5;border-radius:14px;background:linear-gradient(155deg,#fffdf8,#f7f3e6);padding:11px 11px 9px}
+.mv-chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mv-chart-head strong{font-family:var(--display);font-size:13.5px;font-weight:760;color:#1f4133}
+.mv-chart-head span{font-size:9.5px;color:#829188}
+.mv-chart-scroll{overflow-x:auto;margin-top:3px;padding-bottom:3px}
+.mv-chart-scroll::-webkit-scrollbar{height:6px}
+.mv-chart-scroll::-webkit-scrollbar-thumb{background:#d3cdbb;border-radius:4px}
+.mv-chart-svg{display:block;height:auto}
+.mv-grid{stroke:#e3dccb;stroke-width:1}
+.mv-axis-text{fill:#87968d;font-family:var(--font);font-size:10px}
+.mv-x-label{fill:#77897e;font-family:var(--font);font-size:9px}
+.mv-x-label.current{fill:var(--home-accent-deep);font-weight:800}
+.mv-line{fill:none;stroke:var(--home-accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.mv-area{opacity:.16}
+.mv-point{cursor:pointer;outline:none}
+.mv-point .mv-ring{fill:#fffdf8;stroke:#c6d0c1;stroke-width:1.5;transition:stroke .15s ease,stroke-width .15s ease}
+.mv-point.current .mv-ring{stroke:var(--home-accent)}
+.mv-point:hover .mv-ring,.mv-point:focus .mv-ring{stroke-width:2.8;stroke:var(--home-accent-deep)}
+.mv-fallback{font-family:var(--display);font-size:8px;font-weight:800;fill:#5d7565;text-anchor:middle}
+.mv-chart-tooltip{position:absolute;right:13px;top:12px;min-width:150px;max-width:270px;padding:8px 10px;border-radius:10px;background:#123c2f;color:#fff;font-size:10px;line-height:1.55;box-shadow:0 10px 24px rgba(9,30,22,.28);opacity:0;transform:translateY(3px);pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:4;white-space:pre-line}
+.mv-chart-tooltip.show{opacity:1;transform:none}
+.mv-chart-tooltip strong{display:block;font-family:var(--display);font-size:16px;font-weight:760;color:#f7ffec;line-height:1.25}
+.mv-chart-tooltip small{display:block;color:#a9cbb5;font-size:9px}
+.mv-empty{padding:17px 12px;border:1px dashed #dcd5c2;border-radius:10px;background:#f9f6eb;color:#829188;font-size:10px;line-height:1.65;text-align:center}
+.mv-chart-note{margin:6px 2px 0;color:#86958d;font-size:8.5px;line-height:1.55}
+.td-player-source{margin:10px 2px 0;color:#8a978f;font-size:8.5px;line-height:1.65}
 .radar-frame-wrap{border:1px solid #dcd4c0;border-radius:22px;overflow:hidden;background:#07110d;box-shadow:0 8px 24px rgba(18,35,29,.08)}
 #radarFrame{display:block;width:100%;height:920px;border:0;background:#07110d}
 /* v4.12 俱乐部六维雷达 */
@@ -721,6 +862,28 @@ h2{margin:0;font-family:var(--display);font-size:clamp(29px,3.3vw,42px);font-wei
 .settings-foot button{appearance:none;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid #d8d1be;border-radius:9px;background:#fffdf8;color:#375347;font-size:10.5px;font-weight:650;cursor:pointer}
 .settings-foot button:hover{background:#fff;border-color:#aebfa9}
 .settings-foot svg{width:13px;height:13px}
+/* v4.14 时区滚轮：固定整时区，滚动吸附到中间选中条。 */
+.tz-setting .setting-title small{max-width:360px}
+.tz-picker{margin-top:11px;padding:11px 12px 12px;border:1px solid #dfd9c8;border-radius:14px;background:linear-gradient(180deg,#fbf9f1,#fffdf8)}
+.tz-current{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.tz-current strong{font-family:var(--display);font-size:15px;font-weight:760;color:#173e2e}
+.tz-current-time{font-family:var(--display);font-size:11px;font-weight:650;color:#527165;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tz-wheel-wrap{position:relative;height:210px;border-radius:12px;background:#f8f5ea;border:1px solid #e5decb;overflow:hidden}
+.tz-wheel{position:relative;z-index:3;height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;outline:none;box-sizing:border-box;padding:84px 0}
+.tz-wheel::-webkit-scrollbar{display:none}
+.tz-wheel:focus-visible{box-shadow:inset 0 0 0 2px var(--home-accent);border-radius:12px}
+.tz-wheel-marker{position:absolute;left:10px;right:10px;top:84px;height:42px;border-radius:10px;background:#fffdf8;border:1px solid color-mix(in srgb,var(--home-accent) 48%,#d9d2bf);box-shadow:0 3px 10px rgba(23,74,61,.07);pointer-events:none;z-index:1}
+.tz-wheel-edge{position:absolute;left:0;right:0;height:84px;pointer-events:none;z-index:5}
+.tz-wheel-edge.top{top:0;background:linear-gradient(180deg,#f8f5eaf5 0%,#f8f5ea00 100%)}
+.tz-wheel-edge.bottom{bottom:0;background:linear-gradient(0deg,#f8f5eaf5 0%,#f8f5ea00 100%)}
+.tz-option{appearance:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:42px;padding:0 12px;border:0;background:transparent;color:#849087;font:600 12.5px/42px var(--font);white-space:nowrap;cursor:pointer;scroll-snap-align:center;transition:color .12s ease,font-size .12s ease}
+.tz-option .tz-name{min-width:58px;text-align:right}
+.tz-option .tz-utc{min-width:54px;text-align:left;font-family:var(--display);font-size:10px;font-weight:600;opacity:.65;letter-spacing:.03em}
+.tz-option:hover{color:#315b4a}
+.tz-option.is-active{color:#103d2c;font-size:16px;font-weight:780;line-height:42px}
+.tz-option.is-active .tz-utc{font-size:10.5px;opacity:.9}
+.tz-hint{display:flex;justify-content:space-between;gap:10px;margin-top:8px;color:#819087;font-size:9.5px;line-height:1.5}
+.tz-hint b{color:#35594a;font-weight:700}
 body.settings-open{overflow:hidden}
 /* 自定义背景图片（v4.12） */
 .page-bg{position:fixed;inset:0;z-index:0;display:none;overflow:hidden;pointer-events:none;background:var(--paper)}
@@ -1114,6 +1277,42 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
   .next-team small{font-size:10px}
   .next-card .team-badge.lg{width:47px;height:47px;border-radius:14px;font-size:12px}
   .next-card .team-crest.lg{width:47px;height:47px;border-radius:14px;padding:4px}
+  .next-vs.live-score b{font-size:27px}
+  .next-date.live-date{gap:7px}
+  .live-state{font-size:15px}
+  .live-clock{font-size:30px}
+  .next-date.live-date small{font-size:11px}
+  .next-live-events{max-height:196px}
+  .next-live-panel{margin-top:12px}
+  .nlev{padding:5px 6px;gap:6px}
+  .td-player-groups{gap:5px}
+  .td-player-group{padding:8px 6px;gap:4px;border-radius:12px;min-height:46px}
+  .td-pg-icon{display:none;width:27px;height:27px;border-radius:8px}
+  .td-pg-icon svg{width:15px;height:15px}
+  .td-pg-copy small{display:none}
+  .td-pg-copy strong{font-size:13px;white-space:nowrap}
+  .td-pg-copy em{font-size:9px;white-space:nowrap}
+  .td-pg-hint{display:none}
+  .td-pg-chevron{width:17px;height:17px;border-radius:5px}
+  .td-player-row{grid-template-columns:29px 29px minmax(0,1fr) repeat(3,31px) 11px;gap:4px;padding:7px 7px}
+  .tpr-num,.tpr-avatar{width:26px;height:26px;border-radius:8px;font-size:10.5px}
+  .tpr-copy strong{font-size:11.5px}
+  .tpr-copy small{font-size:8px}
+  .tpr-stat b{font-size:13px}
+  .tpr-stat small{font-size:7px}
+  .td-player-detail{padding:11px 8px 9px}
+  .td-career-head strong{font-size:12.5px}
+  .td-career-head span{font-size:8.5px}
+  .mv-chart-shell{padding:9px 7px 7px}
+  .mv-chart-head strong{font-size:12px}
+  .mv-chart-head span{font-size:8.5px}
+  .mv-chart-tooltip{right:9px;top:9px;min-width:130px;font-size:9px}
+  .td-career-table{min-width:0;font-size:8.8px}
+  .td-career-table th,.td-career-table td{padding:5px 3px}
+  .td-career-table th{font-size:7.5px}
+  .career-club{gap:3px}
+  .career-crest{width:17px;height:17px;border-radius:4px}
+  .career-cur-tag{display:none}
   .stat{gap:10px;padding:14px 12px;min-height:88px;border-radius:16px}
   .stat-icon{width:36px;height:36px;border-radius:11px}
   .stat-icon svg{width:18px;height:18px}
@@ -1432,7 +1631,7 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
           </div>
           <div class="hero-note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            全部时间为北京时间（UTC+8）· 全赛季含历史赛果 · 未来场次设开球前一天 09:00 提醒
+            <span id="heroTimeNote">全部时间为北京时间（UTC+8） · 全赛季含历史赛果 · 未来场次设开球前一天 09:00 提醒</span>
           </div>
         </div>
         <aside class="next-card" id="nextCard" aria-label="所选主队的下一场比赛">
@@ -1713,7 +1912,7 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
         <h3>赛果、时间、排名与提醒，怎么看？</h3>
         <ul>
           <li><strong>历史赛果：</strong>本赛季已经结束的国内联赛和欧冠比赛都已加入日历，标题/卡片/月历显示最终比分，导出 .ics 后同样保留；历史场次只作记录，不设置任何提醒。</li>
-          <li><strong>时间：</strong>统一为北京时间。ESPN 明确公布的开球时间写成日历的定时事件；仍标为 TBD 的场次会标明「时间待定」，并在日历里作为暂定全天事件，不把占位时钟当成官宣时间。</li>
+          <li><strong>时间：</strong><span id="tzRuleText">统一为北京时间。</span> ESPN 明确公布的开球时间写成日历的定时事件；仍标为 TBD 的场次会标明「时间待定」，并在日历里作为暂定全天事件，不把占位时钟当成官宣时间。</li>
           <li><strong>提醒：</strong>只有未来已确认场次默认在开球日前一天 09:00 弹提醒，凌晨的比赛也不会在半夜叫你。导入时已经过去的提醒时刻不会补发。</li>
           <li><strong>排名：</strong>是生成时的当前排名，按对应赛事取值：国内联赛看所属联赛榜，欧冠看联赛阶段总榜。切换主队后，积分榜、下一场卡片和每场比赛的主客排名一起更新。</li>
           <li><strong>调整：</strong>五大联赛部分远期场次尚未公布精准开球时间，会明确标注待定；赛程或排名变化后，重新生成并刷新看板即可，事件 UID 保持稳定。</li>
@@ -1775,7 +1974,7 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
   <div class="settings-backdrop" data-settings-close></div>
   <aside class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <header class="settings-head">
-      <div><span class="settings-kicker">DISPLAY SETTINGS</span><h2 id="settingsTitle">显示设置</h2><p>调整背景图片、页面底色、字体与字号；设置自动保存在当前设备。</p></div>
+      <div><span class="settings-kicker">DISPLAY SETTINGS</span><h2 id="settingsTitle">显示设置</h2><p>调整背景图片、页面底色、字体、字号与时区；设置自动保存在当前设备。</p></div>
       <button type="button" class="settings-close" id="closeSettings" aria-label="关闭显示设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </header>
     <div class="settings-body">
@@ -1815,6 +2014,19 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
       <section class="setting-group">
         <div class="setting-title"><strong>字体大小</strong><small>桌面端调整整体显示比例；手机端保持自适应标准比例。</small></div>
         <div class="settings-options size-options" id="sizeOptions" role="group" aria-label="字体大小"></div>
+      </section>
+      <section class="setting-group tz-setting" aria-labelledby="tzSettingTitle">
+        <div class="setting-title"><strong id="tzSettingTitle">时区</strong><small>上下滚动滚轮选择显示时区（24 个整时区）。页面上的开球时间、日期、月历、提醒和数据时间会立即按所选时区显示；选择保存在当前设备。</small></div>
+        <div class="tz-picker">
+          <div class="tz-current"><strong id="tzCurrentLabel">东八区（UTC+8）</strong><span class="tz-current-time" id="tzCurrentClock">当前 —</span></div>
+          <div class="tz-wheel-wrap">
+            <div class="tz-wheel-marker" aria-hidden="true"></div>
+            <div class="tz-wheel-edge top" aria-hidden="true"></div>
+            <div class="tz-wheel-edge bottom" aria-hidden="true"></div>
+            <div class="tz-wheel" id="tzWheel" role="listbox" aria-label="选择显示时区（0时区、东一区到东十二区、西一区到西十一区）" tabindex="0"></div>
+          </div>
+          <div class="tz-hint"><span>上下滑动 / 鼠标滚轮 / ↑↓ 键切换</span><span><b id="tzOffsetPreview">UTC+8</b> · 24 个整时区</span></div>
+        </div>
       </section>
       <section class="setting-group" id="dataUpdateGroup" hidden>
         <div class="setting-title"><strong>数据更新</strong><small>手机版每天首次打开会自动检查最新赛程、比分和积分；也可以手动检查。更新后仍然可以离线使用。</small></div>
@@ -1869,8 +2081,9 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
 <script id="team-data" type="application/json">__TEAM_STATS_JSON__</script>
 <script id="club-data" type="application/json">__CLUB_INFO_JSON__</script>
 <script id="transfer-data" type="application/json">__TRANSFERS_JSON__</script>
+<script id="player-careers-data" type="application/json">__PLAYER_CAREERS_JSON__</script>
 <script>
-(() => {
+window.__startMatchdaySiu = () => {
   'use strict';
 
   const DATA = JSON.parse(document.getElementById('football-data').textContent);
@@ -1887,6 +2100,7 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
   const RADAR_HTML = JSON.parse(document.getElementById('radar-html').textContent);
   const CLUB_RADAR = DATA.club_radar || null;
   const TRANSFERS = JSON.parse(document.getElementById('transfer-data').textContent).teams;
+  const CAREERS = JSON.parse(document.getElementById('player-careers-data').textContent);
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
@@ -1931,8 +2145,13 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
   const BG_IMAGE_MAX_CHARS = 3600000;
   const BG_IMAGE_FITS = ['cover', 'contain', 'fill'];
   const BG_IMAGE_RANGES = { bgImageScale: [60, 300], bgImageBlur: [0, 40], bgImageBrightness: [30, 160], bgImageVeil: [0, 85] };
+  // 24 个整时区：0时区 → 东一区…东十二区 → 西一区…西十一区（固定偏移，不含夏令时）。
+  const TIMEZONE_OFFSETS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, -1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11];
+  const TZ_ROW_HEIGHT = 42;
+  const TZ_CN_NUM = ['零','一','二','三','四','五','六','七','八','九','十','十一','十二'];
+  const ORIGINAL_TIMES = { hotnewsGenerated: HOTNEWS.generated_at_local };
   const DEFAULT_SETTINGS = {
-    background: 'warm', customBg: '#eef3e8', font: 'default', fontScale: 100,
+    background: 'warm', customBg: '#eef3e8', font: 'default', fontScale: 100, timezoneOffset: 8,
     bgImageName: '', bgImageScale: 100, bgImageFit: 'cover', bgImageBlur: 0, bgImageBrightness: 100, bgImageVeil: 45
   };
   let backgroundImageData = '';
@@ -1960,6 +2179,7 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
       if (/^#[0-9a-f]{6}$/i.test(raw.customBg || '')) displaySettings.customBg = raw.customBg;
       if (FONT_PRESETS.some((p) => p.key === raw.font)) displaySettings.font = raw.font;
       if (FONT_SIZES.some((p) => p.value === Number(raw.fontScale))) displaySettings.fontScale = Number(raw.fontScale);
+      if (TIMEZONE_OFFSETS.includes(Number(raw.timezoneOffset))) displaySettings.timezoneOffset = Number(raw.timezoneOffset);
       if (typeof raw.bgImageName === 'string') displaySettings.bgImageName = raw.bgImageName.slice(0, 120);
       if (BG_IMAGE_FITS.includes(raw.bgImageFit)) displaySettings.bgImageFit = raw.bgImageFit;
       for (const [key, range] of Object.entries(BG_IMAGE_RANGES)) {
@@ -2142,12 +2362,44 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
     return `--accent:${p[0]};--accent-soft:${p[1]};--accent-deep:${p[2]}`;
   }
   function pad(n) { return String(n).padStart(2, '0'); }
-  function partsInBeijing(d = new Date()) {
-    const parts = new Intl.DateTimeFormat('en-US', {timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'}).formatToParts(d);
-    const out = {};
-    for (const p of parts) if (p.type !== 'literal') out[p.type] = p.value;
-    return `${out.year}-${out.month}-${out.day}`;
+  function timeZoneOffset() {
+    const value = Number(displaySettings.timezoneOffset);
+    return TIMEZONE_OFFSETS.includes(value) ? value : 8;
   }
+  function timeZoneMeta(offset = timeZoneOffset()) {
+    const abs = Math.abs(offset);
+    const name = offset === 0 ? '0时区' : (offset > 0 ? `东${TZ_CN_NUM[abs]}区` : `西${TZ_CN_NUM[abs]}区`);
+    const utc = offset === 0 ? 'UTC+0' : (offset > 0 ? `UTC+${offset}` : `UTC-${abs}`);
+    return { offset, name, utc, full: `${name}（${utc}）` };
+  }
+  function timeZoneIana(offset = timeZoneOffset()) {
+    if (offset === 0) return 'Etc/GMT';
+    return offset > 0 ? `Etc/GMT-${offset}` : `Etc/GMT+${-offset}`;
+  }
+  function zoneParts(value, offset = timeZoneOffset()) {
+    const source = value instanceof Date ? value : new Date(value);
+    const d = new Date(source.getTime() + offset * 3600000);
+    return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes(), s: d.getUTCSeconds(), dow: d.getUTCDay(), isoDow: d.getUTCDay() || 7 };
+  }
+  function offsetSuffix(offset = timeZoneOffset()) { return `${offset < 0 ? '-' : '+'}${pad(Math.abs(offset))}:00`; }
+  function formatZoneDateTime(value, options = {}, offset = timeZoneOffset()) {
+    const p = zoneParts(value, offset);
+    return `${p.y}-${pad(p.m)}-${pad(p.d)} ${pad(p.h)}:${pad(p.mi)}${options.withSeconds ? ':' + pad(p.s) : ''}`;
+  }
+  function formatZoneTime(value, options = {}, offset = timeZoneOffset()) {
+    const p = zoneParts(value, offset);
+    return `${pad(p.h)}:${pad(p.mi)}${options.withSeconds ? ':' + pad(p.s) : ''}`;
+  }
+  function formatZoneIso(value, offset = timeZoneOffset()) {
+    const p = zoneParts(value, offset);
+    return `${p.y}-${pad(p.m)}-${pad(p.d)}T${pad(p.h)}:${pad(p.mi)}:${pad(p.s)}${offsetSuffix(offset)}`;
+  }
+  function partsInZone(d = new Date(), offset = timeZoneOffset()) {
+    const p = zoneParts(d, offset);
+    return `${p.y}-${pad(p.m)}-${pad(p.d)}`;
+  }
+  // 旧调用名保留，但返回的是当前所选时区的日期。
+  function partsInBeijing(d = new Date()) { return partsInZone(d); }
   function ymdInfo(ymd) {
     const [y, m, d] = ymd.split('-').map(Number);
     const dt = new Date(Date.UTC(y, m - 1, d));
@@ -2172,6 +2424,166 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
     const current = partsInBeijing(new Date()).slice(0, 7);
     if (months.includes(current)) return current;
     return months.find((m) => m > current) || months[months.length - 1];
+  }
+  function reminderPhrase(m) {
+    if (!m || !m.reminder_at_utc) return '';
+    const p = zoneParts(m.reminder_at_utc);
+    const reminderYmd = `${p.y}-${pad(p.m)}-${pad(p.d)}`;
+    const diff = dayDiff(reminderYmd, m.date_cst);
+    const time = `${pad(p.h)}:${pad(p.mi)}`;
+    if (diff === 1) return `前一天 ${time}`;
+    if (diff === 0) return `当天 ${time}`;
+    if (diff > 1) return `提前 ${diff} 天 ${time}`;
+    return `${time}`;
+  }
+  // 用 UTC 时间戳重算所有显示的本地时间；不改原始 start_utc / reminder_at_utc。
+  function applyTimeZone() {
+    const offset = timeZoneOffset();
+    const info = timeZoneMeta(offset);
+    for (const m of ALL_MATCHES) {
+      const p = zoneParts(m.start_utc, offset);
+      m.date_cst = `${p.y}-${pad(p.m)}-${pad(p.d)}`;
+      m.time_cst = `${pad(p.h)}:${pad(p.mi)}`;
+      m.month_cst = `${p.y}-${pad(p.m)}`;
+      m.weekday_cst = p.isoDow;
+      m.start_cst = formatZoneIso(m.start_utc, offset);
+      if (m.reminder_at_utc) m.reminder_at_cst = formatZoneIso(m.reminder_at_utc, offset);
+    }
+    if (SQUADS && SQUADS.teams) {
+      for (const team of Object.values(SQUADS.teams)) {
+        const lm = team && team.last_match && team.last_match.meta;
+        if (lm && lm.date_utc) lm.date_cst = formatZoneDateTime(lm.date_utc, {}, offset);
+      }
+    }
+    if (DATA.generated_at_utc) {
+      DATA.generated_at_cst = formatZoneIso(DATA.generated_at_utc, offset);
+      DATA.generated_local = formatZoneDateTime(DATA.generated_at_utc, {}, offset);
+    }
+    DATA.timezone = timeZoneIana(offset);
+    DATA.timezone_label = info.full;
+    if (CLUB_RADAR && CLUB_RADAR.generated_at_utc) {
+      CLUB_RADAR.generated_at_cst = formatZoneIso(CLUB_RADAR.generated_at_utc, offset);
+      CLUB_RADAR.generated_local = formatZoneDateTime(CLUB_RADAR.generated_at_utc, {}, offset);
+      for (const scope of Object.values(CLUB_RADAR.scopes || {})) {
+        const scopeUtc = scope && (scope.generated_at_utc || CLUB_RADAR.generated_at_utc);
+        if (scopeUtc) scope.generated_local = formatZoneDateTime(scopeUtc, {}, offset);
+      }
+    }
+    const hotMs = Date.parse(String(ORIGINAL_TIMES.hotnewsGenerated || '').replace(' ', 'T') + ':00+08:00');
+    if (Number.isFinite(hotMs)) HOTNEWS.generated_at_local = formatZoneDateTime(new Date(hotMs), {}, offset);
+    if (TEAM_DATA && TEAM_DATA.generated_at_local) {
+      const teamMs = Date.parse(String(ORIGINAL_TIMES.teamGenerated || (ORIGINAL_TIMES.teamGenerated = TEAM_DATA.generated_at_local)).replace(' ', 'T') + ':00+08:00');
+      if (Number.isFinite(teamMs)) TEAM_DATA.generated_at_local = formatZoneDateTime(new Date(teamMs), {}, offset);
+    }
+  }
+  function refreshTimeZoneUI() {
+    const info = timeZoneMeta();
+    const asOf = $('.asof'); if (asOf) asOf.title = `数据抓取与生成时间，${info.full}`;
+    const heroNote = $('#heroTimeNote'); if (heroNote) heroNote.textContent = `全部时间为${info.full} · 全赛季含历史赛果 · 未来场次设开球前提醒`;
+    const hint = $('#scheduleHint'); if (hint) hint.textContent = `时间均为${info.full}`;
+    const rule = $('#tzRuleText'); if (rule) rule.textContent = `统一为${info.full}。`;
+    const label = $('#tzCurrentLabel'); if (label) label.textContent = info.full;
+    const preview = $('#tzOffsetPreview'); if (preview) preview.textContent = info.utc;
+    updateTimeZoneClock();
+  }
+  function updateTimeZoneClock() {
+    const el = $('#tzCurrentClock'); if (!el) return;
+    const p = zoneParts(new Date());
+    el.textContent = `当前 ${p.y}-${pad(p.m)}-${pad(p.d)} ${pad(p.h)}:${pad(p.mi)}:${pad(p.s)}`;
+  }
+  function refreshTimeZoneDependentViews() {
+    applyTimeZone();
+    refreshTimeZoneUI();
+    initChrome();
+    renderAll();
+    const active = state.activeModule;
+    if (active === 'squad') renderSquad();
+    else if (active === 'radar') renderRadarModule();
+    else if (active === 'clubradar') renderClubRadar();
+    else if (active === 'clubinfo') renderClubInfo();
+    else if (active === 'hot') renderHot();
+    else if (active === 'teamdata') renderTeamData();
+    nextMatchId = null; nextPainted = false;
+    tickCountdown();
+    const status = $('#dataUpdateStatus');
+    if (status && String(status.textContent || '').startsWith('当前快照：')) status.textContent = `当前快照：${DATA.generated_local}（${timeZoneMeta().full}）。每天首次打开会自动检查更新。`;
+  }
+  // 给 ICS 的 DESCRIPTION 重新生成时区一致的文字（m.description 保留原文，不改网页数据）。
+  function matchDescriptionInZone(m) {
+    let text = String(m.description || '');
+    const info = timeZoneMeta();
+    const p = zoneParts(m.start_utc);
+    const weekday = '日一二三四五六'[p.dow];
+    const localDate = `${p.y}年${p.m}月${p.d}日（周${weekday}）`;
+    if (m.time_confirmed) text = text.replace(/^开球：[^\n]*/m, `开球：${localDate}${pad(p.h)}:${pad(p.mi)}（${info.full}）`);
+    else text = text.replace(/^暂定比赛日：[^\n]*/m, `暂定比赛日：${localDate}`);
+    if (m.reminder_at_utc) {
+      if (m.time_confirmed) text = text.replace(/^⏰ 日历提醒：[^\n]*/m, `⏰ 日历提醒：开球${reminderPhrase(m)}（${info.name}）`);
+      else text = text.replace(/^⏰ 日历提醒：[^\n]*/m, `⏰ 日历提醒：暂定比赛日${reminderPhrase(m)}（${info.name}）；时间未公布前，请把它当作待定预览。`);
+    }
+    text = text.replace(/（截至 \d{4}-\d{2}-\d{2} \d{2}:\d{2}）/g, `（截至 ${DATA.generated_local}）`);
+    return text;
+  }
+  // 设置里的时区滚轮：滚动 → 等停稳后选中中间项 → 立即重算全页。
+  let tzWheelTimer = 0;
+  function markTimeZoneOptions(index) {
+    const wheel = $('#tzWheel'); if (!wheel) return;
+    $$('#tzWheel .tz-option').forEach((b, i) => {
+      const on = i === index;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    wheel.setAttribute('aria-activedescendant', 'tzOpt' + index);
+  }
+  function syncTimeZoneWheel(scroll = true) {
+    const wheel = $('#tzWheel'); if (!wheel) return;
+    const index = Math.max(0, TIMEZONE_OFFSETS.indexOf(timeZoneOffset()));
+    markTimeZoneOptions(index);
+    if (scroll) wheel.scrollTop = index * TZ_ROW_HEIGHT;
+  }
+  function selectTimeZone(offset) {
+    const next = Number(offset);
+    if (!TIMEZONE_OFFSETS.includes(next) || next === timeZoneOffset()) return;
+    displaySettings.timezoneOffset = next;
+    saveDisplaySettings(`时区已切换为 ${timeZoneMeta(next).full} · 页面时间已重算`);
+    refreshTimeZoneDependentViews();
+    markTimeZoneOptions(TIMEZONE_OFFSETS.indexOf(next));
+  }
+  function moveTimeZoneWheel(index) {
+    const wheel = $('#tzWheel'); if (!wheel) return;
+    const next = Math.max(0, Math.min(TIMEZONE_OFFSETS.length - 1, index));
+    wheel.scrollTop = next * TZ_ROW_HEIGHT;
+    markTimeZoneOptions(next);
+    selectTimeZone(TIMEZONE_OFFSETS[next]);
+  }
+  function bindTimeZoneWheel() {
+    const wheel = $('#tzWheel'); if (!wheel) return;
+    wheel.addEventListener('scroll', () => {
+      const index = Math.max(0, Math.min(TIMEZONE_OFFSETS.length - 1, Math.round(wheel.scrollTop / TZ_ROW_HEIGHT)));
+      markTimeZoneOptions(index);
+      clearTimeout(tzWheelTimer);
+      tzWheelTimer = setTimeout(() => {
+        const offset = TIMEZONE_OFFSETS[index];
+        if (offset !== timeZoneOffset()) selectTimeZone(offset);
+      }, 110);
+    }, {passive: true});
+    wheel.addEventListener('click', (event) => {
+      const b = event.target.closest('.tz-option'); if (!b) return;
+      moveTimeZoneWheel(Number(b.dataset.tzIndex));
+    });
+    wheel.addEventListener('keydown', (event) => {
+      const cur = Math.max(0, TIMEZONE_OFFSETS.indexOf(timeZoneOffset()));
+      let index = cur;
+      if (event.key === 'ArrowDown') index = Math.min(TIMEZONE_OFFSETS.length - 1, cur + 1);
+      else if (event.key === 'ArrowUp') index = Math.max(0, cur - 1);
+      else if (event.key === 'PageDown') index = Math.min(TIMEZONE_OFFSETS.length - 1, cur + 5);
+      else if (event.key === 'PageUp') index = Math.max(0, cur - 5);
+      else if (event.key === 'Home') index = 0;
+      else if (event.key === 'End') index = TIMEZONE_OFFSETS.length - 1;
+      else return;
+      event.preventDefault();
+      moveTimeZoneWheel(index);
+    });
   }
   function countByCompetition(matches) {
     const counts = {};
@@ -2258,7 +2670,7 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
   function initChrome() {
     $('#heroSeason').textContent = `${DATA.season} · 五大联赛私人足球日历`;
     $('#navAsOf').textContent = DATA.generated_at_cst.slice(5, 16).replace('T', ' ');
-    $('#standingsAsOf').textContent = `积分榜快照 · 北京时间 ${DATA.generated_local}`;
+    $('#standingsAsOf').textContent = `积分榜快照 · ${timeZoneMeta().full} ${DATA.generated_local}`;
     for (const id of ['teamTotalInline', 'pickerTeamTotal', 'pickerFooterCount']) {
       const el = document.getElementById(id);
       if (el) el.textContent = id === 'pickerFooterCount' ? `${HOME_TEAMS.length} 支可选` : String(HOME_TEAMS.length);
@@ -2269,7 +2681,7 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
       img.src = leagueLogoSrc(key.replace(/-dark$/, ''), dark);
       img.alt = '';
     });
-    $('#footerMeta').innerHTML = `数据来源：${esc(DATA.source.name)} · 本赛季 ${esc(DATA.season)} · 生成于北京时间 ${esc(DATA.generated_local)} · 五大联赛 ${HOME_TEAMS.length} 队可选主队`;
+    $('#footerMeta').innerHTML = `数据来源：${esc(DATA.source.name)} · 本赛季 ${esc(DATA.season)} · 生成于${esc(timeZoneMeta().full)} ${esc(DATA.generated_local)} · 五大联赛 ${HOME_TEAMS.length} 队可选主队`;
   }
   function refreshHomeChrome() {
     const home = getHomeTeam();
@@ -2330,8 +2742,96 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
   }
 
   // ───────── 积分榜 ─────────
-  function standRowHtml(r, hidden, includeAffiliation = false) {
-    const info = `${r.name_en} · ${r.gp}轮 ${r.w}胜${r.d}平${r.l}负 · 进${r.gf}失${r.ga}`;
+  // 赛事排行的洲际赛 / 降级区域：优先读 ESPN note（赛后同步时写入），否则按当前赛季名次规则。
+  const STANDING_ZONES = {
+    ucl: {label:'欧冠区', color:'#1c9a6c', bg:'#e7f7ef', ink:'#0b6a49'},
+    uclq: {label:'欧冠资格赛区', color:'#55b889', bg:'#edf9f1', ink:'#126742'},
+    uel: {label:'欧联区', color:'#e58a2d', bg:'#fff1df', ink:'#8a4a00'},
+    uecl: {label:'欧协联区', color:'#2b8dca', bg:'#e6f4ff', ink:'#125b8e'},
+    playoff: {label:'降级附加赛区', color:'#d4a017', bg:'#fff6d8', ink:'#7a5600'},
+    releg: {label:'降级区', color:'#d9514e', bg:'#ffe9e8', ink:'#962a27'},
+    r16: {label:'直接晋级16强区', color:'#1c9a6c', bg:'#e7f7ef', ink:'#0b6a49'},
+    koplayoff: {label:'淘汰赛附加赛区', color:'#d4a017', bg:'#fff6d8', ink:'#7a5600'},
+    eliminated: {label:'淘汰区', color:'#8d6b6b', bg:'#f4ecec', ink:'#5f3f3f'}
+  };
+  function standingZoneFromNote(note) {
+    const text = String(note || '').toLowerCase();
+    if (!text) return null;
+    if (text.includes('round of 16') || text.includes('round of sixteen')) return 'r16';
+    if (text.includes('knockout phase playoffs')) return 'koplayoff';
+    if (text.includes('eliminated')) return 'eliminated';
+    if (text.includes('champions league qualifying') || text.includes('champions league play')) return 'uclq';
+    if (text.includes('champions league')) return 'ucl';
+    if (text.includes('conference league')) return 'uecl';
+    if (text.includes('europa league')) return 'uel';
+    if (text.includes('relegation playoff') || text.includes('relegation play-off') || text.includes('playoff')) return 'playoff';
+    if (text.includes('relegat') || text.includes('relegated')) return 'releg';
+    return null;
+  }
+  function standingZone(comp, row) {
+    const rank = Number(row && row.rank) || 0;
+    if (!rank) return null;
+    // 区域按名次规则显示；不再用 ESPN note 覆盖（其欧联标记曾异常落到第10名西班牙人）。
+    if (comp === 'ucl') {
+      if (rank <= 8) return STANDING_ZONES.r16;
+      if (rank <= 24) return STANDING_ZONES.koplayoff;
+      return STANDING_ZONES.eliminated;
+    }
+    if (comp === 'laliga') {
+      if (rank >= 18) return STANDING_ZONES.releg;
+      if (rank <= 5) return STANDING_ZONES.ucl;
+      if (rank === 6) return STANDING_ZONES.uel;
+      if (rank === 7) return STANDING_ZONES.uecl;
+      return null;
+    }
+    if (comp === 'epl') {
+      if (rank >= 18) return STANDING_ZONES.releg;
+      if (rank <= 4) return STANDING_ZONES.ucl;
+      if (rank === 5) return STANDING_ZONES.uel;
+      if (rank === 6) return Object.assign({}, STANDING_ZONES.uecl, {label:'欧协联区*'});
+      return null;
+    }
+    if (comp === 'bundesliga') {
+      if (rank >= 17) return STANDING_ZONES.releg;
+      if (rank === 16) return STANDING_ZONES.playoff;
+      if (rank <= 4) return STANDING_ZONES.ucl;
+      if (rank <= 6) return STANDING_ZONES.uel;
+      if (rank === 7) return STANDING_ZONES.uecl;
+      return null;
+    }
+    if (comp === 'seriea') {
+      if (rank >= 18) return STANDING_ZONES.releg;
+      if (rank <= 4) return STANDING_ZONES.ucl;
+      if (rank <= 6) return STANDING_ZONES.uel;
+      if (rank === 7) return STANDING_ZONES.uecl;
+      return null;
+    }
+    if (comp === 'ligue1') {
+      if (rank >= 17) return STANDING_ZONES.releg;
+      if (rank === 16) return STANDING_ZONES.playoff;
+      if (rank <= 3) return STANDING_ZONES.ucl;
+      if (rank === 4) return STANDING_ZONES.uclq;
+      if (rank <= 6) return STANDING_ZONES.uel;
+      if (rank === 7) return STANDING_ZONES.uecl;
+      return null;
+    }
+    return null;
+  }
+  function standingsZoneLegend(comp) {
+    const defs = {
+      laliga: [['ucl','1–5名'],['uel','第6名'],['uecl','第7名'],['releg','18–20名']],
+      epl: [['ucl','1–4名'],['uel','第5名'],['uecl','第6名*'],['releg','18–20名']],
+      bundesliga: [['ucl','1–4名'],['uel','5–6名'],['uecl','第7名'],['playoff','第16名'],['releg','17–18名']],
+      seriea: [['ucl','1–4名'],['uel','5–6名'],['uecl','第7名'],['releg','18–20名']],
+      ligue1: [['ucl','1–3名'],['uclq','第4名'],['uel','5–6名'],['uecl','第7名'],['playoff','第16名'],['releg','17–18名']],
+      ucl: [['r16','1–8名'],['koplayoff','9–24名'],['eliminated','25–36名']]
+    };
+    const list = defs[comp]; if (!list) return '';
+    return `<div class="zone-legend" role="note" aria-label="积分榜区域图例"><span class="zone-legend-title">区域图例</span>${list.map(([key,range]) => { const z = STANDING_ZONES[key]; return `<span class="zone-legend-item" style="--zc:${z.color}"><i></i>${esc(z.label)}<small>${esc(range)}</small></span>`; }).join('')}</div>`;
+  }
+  function standRowHtml(r, hidden, includeAffiliation = false, compKey = '') {
+    const zone = compKey ? standingZone(compKey, r) : null;
+    const info = `${r.name_en} · ${r.gp}轮 ${r.w}胜${r.d}平${r.l}负 · 进${r.gf}失${r.ga}${zone ? ' · ' + zone.label : ''}`;
     const selected = r.team_id === state.homeId;
     let affiliation = '';
     if (includeAffiliation) {
@@ -2339,9 +2839,12 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
       const label = domestic ? COMP[domestic.league].name : (UCL_OUTSIDE_LEAGUE[r.team_id] || '其他联赛');
       affiliation = `<span class="league-affil">${esc(label)}</span>`;
     }
-    return `<tr class="${selected ? 'is-home-side' : ''} ${hidden ? 'extra-row' : ''}" title="${esc(info)}" data-team-id="${esc(r.team_id)}">
+    const zonePill = zone ? `<span class="zone-pill">${esc(zone.label)}</span>` : '';
+    const zoneAttrs = zone ? ` zone-row zone-${zone.key}` : '';
+    const zoneStyle = zone ? ` style="--zone-color:${zone.color};--zone-bg:${zone.bg};--zone-ink:${zone.ink}" data-zone="${esc(zone.label)}"` : '';
+    return `<tr class="${selected ? 'is-home-side' : ''} ${hidden ? 'extra-row' : ''}${zoneAttrs}" title="${esc(info)}" data-team-id="${esc(r.team_id)}"${zoneStyle}>
       <td>${r.rank}</td>
-      <td><div class="team-cell">${crest(r, 'sm')}<span>${esc(r.name)}</span>${affiliation}</div></td>
+      <td><div class="team-cell">${crest(r, 'sm')}<span>${esc(r.name)}</span>${affiliation}${zonePill}</div></td>
       <td>${r.gp}</td>
       <td>${r.w}</td><td>${r.d}</td><td>${r.l}</td>
       <td>${r.gf}</td><td>${r.ga}</td>
@@ -2350,7 +2853,7 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
     </tr>`;
   }
   function standingCard({title, sub, tag, name, rows, foot, key, primary = false, hiddenAfter = 99, startExpanded = false, includeAffiliation = false, className = ''}) {
-    const body = rows.map((r, i) => standRowHtml(r, i >= hiddenAfter, includeAffiliation)).join('');
+    const body = rows.map((r, i) => standRowHtml(r, i >= hiddenAfter, includeAffiliation, key)).join('');
     const collapsible = rows.length > hiddenAfter;
     const expanded = collapsible && startExpanded;
     const button = collapsible ? `<button type="button" class="expand-table" data-expand="${esc(name)}" aria-expanded="${expanded}">${expanded ? '收起，只看前 6 队 ↑' : `展开完整 ${rows.length} 队 ↓`}</button>` : '';
@@ -2360,6 +2863,7 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
         <div class="sc-title"><h3>${esc(title)}</h3><p>${esc(sub)}</p></div>
         <span class="sc-tag">${esc(tag)}</span>
       </div>
+      ${standingsZoneLegend(key)}
       <div class="table-scroll"><table class="stand-table ${expanded ? 'show-extra' : ''}" data-table="${esc(name)}">
         <thead><tr><th>#</th><th>${includeAffiliation ? '球队 / 所属联赛' : '球队'}</th><th title="已赛场次">赛</th><th title="胜场">胜</th><th title="平局">平</th><th title="负场">负</th><th title="进球数">进球数</th><th title="丢球数">丢球数</th><th title="净胜球">净胜</th><th>分</th></tr></thead><tbody>${body}</tbody>
       </table></div>${button}<div class="sc-foot">${foot}</div>
@@ -2420,9 +2924,10 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
       });
     } else {
       const homeRow = home ? rows.find((r) => r.team_id === home.id) : null;
-      const homeFoot = homeRow
+      let homeFoot = homeRow
         ? `<strong>${esc(home.name)}</strong> 目前 ${homeRow.gp} 轮 ${homeRow.w} 胜 ${homeRow.d} 平 ${homeRow.l} 负、${homeRow.pts} 分，进 ${homeRow.gf} 球失 ${homeRow.ga} 球，净胜球 ${homeRow.gd > 0 ? '+' : ''}${homeRow.gd}。`
         : `<strong>${esc(lg.full_name)}</strong> 本赛季完整积分榜：${rows.length} 支球队。`;
+      if (active === 'epl') homeFoot += '<span class="zone-footnote">* 英超第6名的欧协联资格取决于联赛杯冠军归属，当前按联赛顺位预估，最终席位以欧足联/英足总确认为准。</span>';
       html = standingCard({
         title: lg.full_name, sub: `${rows.length} 支球队 · 完整积分榜 · 排名、赛/胜/平/负、进球数、丢球数、净胜与积分`, tag: `${rows.length} 队 · 完整榜`, key: active,
         name: active, rows, hiddenAfter: 99, primary: active === homeLeague, className: 'ranking-full',
@@ -2625,7 +3130,7 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
     const bench = squad.last_match.subs.map((p) => squadPlayerButton(p, true)).join('');
     const lm = squad.last_match.meta;
     const scoreLine = `${lm.home_name} ${lm.home_score} : ${lm.away_score} ${lm.away_name}`;
-    $('#squadAsOf').textContent = `ESPN ${DATA.season} 赛季统计 · 截至 ${DATA.generated_local}`;
+    $('#squadAsOf').textContent = `ESPN ${DATA.season} 赛季统计 · 截至 ${DATA.generated_local} · ${timeZoneMeta().full}`;
     $('#squadLead').innerHTML = `当前主队 <strong>${esc(home.name)}</strong>：常用首发按本季<b>每个位置的实际出场分钟</b>逐位置选出（不是按总首发次数硬凑），阵型由这些位置的行数得出；上一场为最近一场已结束比赛。把鼠标移到球员圆圈（手机可点击）查看年龄、惯用脚、位置分钟、出场/进球/助攻。`;
     root.innerHTML = `<div class="squad-boards">
       <article class="lineup-card" data-lineup="common">
@@ -2636,7 +3141,7 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
       </article>
       <article class="lineup-card" data-lineup="last">
         <div class="lineup-head"><div><span class="lineup-kicker">上一场 · ${esc(lm.comp_name)}</span><h3>${esc(scoreLine)}</h3></div><span class="formation-tag">${esc(squad.last_match.formation || lm.formation || '—')} · 首发</span></div>
-        <p class="lineup-sub">${esc(lm.date_cst)} 北京时间 · ${esc(lm.comp_name)} · ${lm.is_home ? '主场' : '客场'} · 11 名首发 + ${squad.last_match.subs.length} 名替补。</p>
+        <p class="lineup-sub">${esc(lm.date_cst)} ${esc(timeZoneMeta().full)} · ${esc(lm.comp_name)} · ${lm.is_home ? '主场' : '客场'} · 11 名首发 + ${squad.last_match.subs.length} 名替补。</p>
         <div class="squad-pitch" role="group" aria-label="${esc(scoreLine)}上一场比赛首发十一人站位图">${PITCH_MARKS}${lastSt}</div>
         <div class="squad-bench"><div class="bench-head"><strong>替补席 · ${squad.last_match.subs.length} 人</strong><small>↑ 表示本场替补登场 · 移到 / 点按圆圈看球员信息</small></div><div class="bench-grid">${bench}</div></div>
         ${injuryPanelHtml(home)}
@@ -3187,6 +3692,186 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
     writeFoot();
   }
 
+  // ───────── v4.13 主队球员 · 位置折叠 / 生涯记录 / 身价折线 ─────────
+  let playerGroupOpen = null;
+  let playerDetailId = null;
+  const PLAYER_GROUPS = [
+    {code: 'F', name: '前锋', en: 'FORWARDS'},
+    {code: 'M', name: '中场', en: 'MIDFIELDERS'},
+    {code: 'D', name: '后卫', en: 'DEFENDERS'},
+    {code: 'G', name: '门将', en: 'GOALKEEPERS'}
+  ];
+  const PLAYER_GROUP_ICONS = {
+    F: '<path d="M12 20V5M7 10l5-5 5 5"/><path d="M5 20h14"/>',
+    M: '<path d="M4 8h6l3 4-3 4H4M20 8h-6l-3 4 3 4h6"/><circle cx="12" cy="12" r="1.2"/>',
+    D: '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/>',
+    G: '<path d="M7 11V6a2 2 0 0 1 4 0v4M11 10V5a2 2 0 0 1 4 0v5M15 11V7a2 2 0 0 1 4 0v6c0 4-2 7-6 7h-1c-3 0-5-2-6-5l-2-4a2 2 0 0 1 3-2Z"/>'
+  };
+  function careerClub(cid) {
+    return (CAREERS.clubs && CAREERS.clubs[String(cid || '')]) || null;
+  }
+  function careerClubName(cid, fallback) {
+    const club = careerClub(cid);
+    return (club && (club.name || club.en)) || fallback || '未知俱乐部';
+  }
+  function careerCrestHtml(cid, fallbackName) {
+    const club = careerClub(cid);
+    const name = careerClubName(cid, fallbackName);
+    if (club && club.logo) return `<span class="career-crest"><img src="${club.logo}" alt="${esc(name)}" loading="lazy" draggable="false"></span>`;
+    const ch = Array.from(String(name || '?').trim())[0] || '?';
+    return `<span class="career-crest" aria-hidden="true"><b>${esc(ch.toUpperCase())}</b></span>`;
+  }
+  function fmtAmountCompact(value, suffix) {
+    if (!(value > 0)) return '0' + suffix;
+    // 只用常规单位：≥1 亿用“亿”，其余用“万”；不再插入“千万 / 百万”等临时单位。
+    const tiers = [[100000000, '亿'], [10000, '万']];
+    for (const [base, unit] of tiers) {
+      if (value >= base) {
+        const n = value / base;
+        const text = n >= 100 ? Math.round(n).toLocaleString('zh-CN') : n.toFixed(2).replace(/\.?0+$/, '');
+        return text + ' ' + unit + suffix;
+      }
+    }
+    return Math.round(value).toLocaleString('zh-CN') + ' 元' + suffix;
+  }
+  function fmtEurCompact(value) { return fmtAmountCompact(value, '欧'); }
+  function mvNiceCeiling(value) {
+    if (!(value > 0)) return 1;
+    const raw = value / 4;
+    const exp = Math.floor(Math.log10(raw));
+    const unit = Math.pow(10, exp);
+    const f = raw / unit;
+    const step = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * unit;
+    return Math.ceil(value / step) * step;
+  }
+  function marketValueChartHtml(entry) {
+    const values = ((entry && entry.values) || []).slice().sort((a, b) => a.year - b.year);
+    if (!values.length) {
+      return `<div class="mv-chart-shell"><div class="mv-chart-head"><strong>生涯身价波动</strong><span>暂无记录</span></div><div class="mv-empty">暂无该球员的历史身价记录（未匹配到 Transfermarkt 身价数据）。</div></div>`;
+    }
+    const firstYear = values[0].year, lastYear = values[values.length - 1].year;
+    const years = [];
+    for (let y = firstYear; y <= lastYear; y++) years.push(y);
+    const W = Math.max(700, years.length * 72 + 88);
+    const H = 318, left = 54, right = 22, top = 64, bottom = 48;
+    const plotW = W - left - right, plotH = H - top - bottom;
+    const maxValue = Math.max(...values.map((v) => v.value_eur));
+    const niceMax = mvNiceCeiling(maxValue);
+    const byYear = new Map(values.map((v) => [v.year, v]));
+    const xFor = (year) => years.length <= 1 ? left + plotW / 2 : left + (years.indexOf(year) / (years.length - 1)) * plotW;
+    const yFor = (value) => top + plotH - (value / niceMax) * plotH;
+    const tickText = (value) => value === 0 ? '0' : fmtEurCompact(value);
+    let grid = '';
+    for (let i = 0; i <= 4; i++) {
+      const val = niceMax * i / 4;
+      const y = top + plotH - plotH * i / 4;
+      grid += `<line class="mv-grid" x1="${left}" y1="${y.toFixed(1)}" x2="${W - right}" y2="${y.toFixed(1)}"/><text class="mv-axis-text" x="${left - 8}" y="${(y + 3).toFixed(1)}" text-anchor="end">${esc(tickText(val))}</text>`;
+    }
+    let xLabels = '';
+    years.forEach((year) => {
+      const isLast = year === lastYear;
+      xLabels += `<text class="mv-x-label ${isLast ? 'current' : ''}" x="${xFor(year).toFixed(1)}" y="${H - 18}" text-anchor="middle">${String(year).slice(-2)}/${String(year + 1).slice(-2)}</text>`;
+    });
+    const pathParts = [];
+    let pointsSvg = '';
+    values.forEach((v) => {
+      const x = xFor(v.year), y = yFor(v.value_eur);
+      pathParts.push(`${pathParts.length ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`);
+      const club = careerClub(v.club_id);
+      const clubName = careerClubName(v.club_id, v.club_name);
+      const tip = `${v.season} · ${clubName}\n${fmtEurCompact(v.value_eur)}\nTransfermarkt 原始欧元身价 · 数据日 ${v.date}`;
+      const logo = club && club.logo ? `<image href="${club.logo}" x="-12.5" y="-12.5" width="25" height="25" preserveAspectRatio="xMidYMid meet" style="pointer-events:none"/>` : `<text class="mv-fallback" y="3">${esc((clubName || '?').trim()[0] || '?')}</text>`;
+      pointsSvg += `<g class="mv-point ${v.current ? 'current' : ''}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" data-mv-point="1" data-season="${esc(v.season)}" data-value="${esc(fmtEurCompact(v.value_eur))}" data-club="${esc(clubName)}" data-date="${esc(v.date)}" tabindex="0" role="img" aria-label="${esc(v.season + '身价 ' + fmtEurCompact(v.value_eur) + '，' + clubName)}"><title>${esc(tip)}</title><circle class="mv-ring" r="17"/><circle r="23" fill="transparent"/>${logo}<circle cx="${(-0.1).toFixed(1)}" cy="17" r="2.4" fill="var(--home-accent)"/></g>`;
+    });
+    const linePath = pathParts.join(' ');
+    const first = values[0], last = values[values.length - 1];
+    const areaPath = values.length > 1 ? `${linePath} L${xFor(last.year).toFixed(1)} ${top + plotH} L${xFor(first.year).toFixed(1)} ${top + plotH} Z` : '';
+    const svg = `<svg class="mv-chart-svg" viewBox="0 0 ${W} ${H}" style="width:100%;min-width:${W}px;height:auto" role="img" aria-label="各赛季身价折线图">
+      <defs><linearGradient id="mvAreaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--home-accent)" stop-opacity=".42"/><stop offset="1" stop-color="var(--home-accent)" stop-opacity=".02"/></linearGradient></defs>
+      ${grid}${xLabels}
+      ${areaPath ? `<path class="mv-area" d="${areaPath}" fill="url(#mvAreaFill)"/>` : ''}
+      <path class="mv-line" d="${linePath}"/>
+      ${pointsSvg}
+    </svg>`;
+    const hasCurrentValue = values.some((v) => v.current);
+    const latestNote = hasCurrentValue ? '' : ` 该球员暂无 ${esc(String(CAREERS.current_season || '2026/27'))} 当前估值，最新身价点停在 ${esc(values[values.length - 1].season)}。`;
+    const note = `<div class="mv-chart-note">每赛季一个点：取该赛季最后一条 Transfermarkt 身价快照；有当前估值时，2026/27 用当前身价，否则最新点停在最后一个有数据的赛季。没有快照的赛季不补点、不插值。y 轴、节点和提示统一使用 Transfermarkt 原始欧元身价，不换算人民币；每个数值按自身大小选单位：≥1 亿欧用“亿”，1 亿以下用“万欧”，不随意改成“千万 / 百万”。${latestNote} 悬浮或点节点看具体身价与数据日。窄屏可在图内左右滑动查看全部赛季。</div>`;
+    return `<div class="mv-chart-shell"><div class="mv-chart-head"><strong>生涯身价波动</strong><span>原始欧元：亿 / 万 · 每赛季一个点</span></div><div class="mv-chart-scroll">${svg}</div><div class="mv-chart-tooltip" aria-live="polite"></div>${note}</div>`;
+  }
+  function careerTableHtml(player, entry) {
+    if (!entry || !entry.seasons || !entry.seasons.length) {
+      return `<div class="td-career-head"><strong>${esc(player.name)} · 过往赛季</strong><span>暂无 Transfermarkt 生涯数据</span></div><div class="td-career-empty">该球员未匹配到 Transfermarkt 生涯数据，只能显示上面的 2026/27 赛季数据。</div>`;
+    }
+    const rows = entry.seasons.map((r) => {
+      const clubName = careerClubName(r.club_id, r.club_name);
+      return `<tr class="${r.current ? 'current' : ''}"><td><span class="career-season">${esc(r.season)}</span>${r.current ? '<span class="career-cur-tag">本赛季</span>' : ''}</td><td class="club"><span class="career-club">${careerCrestHtml(r.club_id, r.club_name)}<span>${esc(clubName)}</span></span></td><td>${r.apps}</td><td>${r.goals}</td><td>${r.assists}</td><td>${r.yellow == null ? '—' : r.yellow}</td><td>${r.red == null ? '—' : r.red}</td></tr>`;
+    }).join('');
+    return `<div class="td-career-head"><strong>${esc(player.name)} · 过往赛季</strong><span>已收录 ${entry.totals.apps} 场 · ${entry.totals.goals} 球 · ${entry.totals.assists} 助</span></div>
+      <div class="td-career-scroll"><table class="td-career-table"><thead><tr><th>赛季</th><th>俱乐部</th><th>出场</th><th>进球</th><th>助攻</th><th>黄牌</th><th>红牌</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+  function playerDetailHtml(player) {
+    const entry = CAREERS.players && CAREERS.players[String(player.id)];
+    return `<div class="td-player-detail">${careerTableHtml(player, entry)}${marketValueChartHtml(entry)}</div>`;
+  }
+  function playerRowHtml(player, isOpen) {
+    const photo = player.photo_id ? PLAYER_PHOTOS[String(player.photo_id)] : '';
+    const pos = TD_POS[player.pos] || player.pos_name || '';
+    const meta = [pos, player.age == null ? '' : `${player.age} 岁`].filter(Boolean).join(' · ');
+    return `<div class="td-player-item ${isOpen ? 'is-open' : ''}">
+      <button type="button" class="td-player-row" data-player-row="${esc(player.id)}" aria-expanded="${isOpen ? 'true' : 'false'}">
+        <span class="tpr-num">${esc(player.jersey || '—')}</span>
+        <span class="tpr-avatar">${photo ? `<img src="${photo}" alt="" loading="lazy" draggable="false">` : esc((player.name || '?').slice(0, 1))}</span>
+        <span class="tpr-copy"><strong>${esc(player.name)}</strong><small>${esc(meta || '位置资料暂缺')}</small></span>
+        <span class="tpr-stat"><b>${player.apps}</b><small>出场</small></span>
+        <span class="tpr-stat"><b>${player.goals}</b><small>进球</small></span>
+        <span class="tpr-stat"><b>${player.assists}</b><small>助攻</small></span>
+        <span class="tpr-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
+      ${isOpen ? playerDetailHtml(player) : ''}
+    </div>`;
+  }
+  function playerDirectoryHtml(teamId) {
+    const list = (CAREERS.teams && CAREERS.teams[String(teamId)]) || [];
+    if (!list.length) return '';
+    const groupButtons = PLAYER_GROUPS.map((g) => {
+      const count = list.filter((p) => p.pos === g.code).length;
+      const open = playerGroupOpen === g.code;
+      return `<button type="button" class="td-player-group" data-player-group="${g.code}" aria-expanded="${open ? 'true' : 'false'}">
+        <span class="td-pg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${PLAYER_GROUP_ICONS[g.code]}</svg></span>
+        <span class="td-pg-copy"><small>${g.en}</small><strong>${g.name}</strong><em>${count} 人<span class="td-pg-hint"> · 点开查看</span></em></span>
+        <span class="td-pg-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>`;
+    }).join('');
+    let panel = '';
+    if (playerGroupOpen) {
+      const meta = PLAYER_GROUPS.find((g) => g.code === playerGroupOpen) || {name: '球员'};
+      const players = list.filter((p) => p.pos === playerGroupOpen);
+      if (players.length) {
+        const openDetail = playerDetailId && players.some((p) => p.id === playerDetailId) ? playerDetailId : null;
+        panel = `<div class="td-player-body"><div class="td-player-list-head"><span>${meta.name} · 按本赛季号码排序</span><span>出场 / 进球 / 助攻 · 点球员看生涯</span></div>${players.map((p) => playerRowHtml(p, p.id === openDetail)).join('')}</div>`;
+      } else {
+        panel = `<div class="td-player-body"><div class="td-player-empty">该位置暂无球员记录。</div></div>`;
+      }
+    } else {
+      panel = '<div class="td-player-closed-hint">常态折叠：点开上方一个位置块，查看该位置球员的 2026/27 赛季数据与生涯记录。</div>';
+    }
+    return `<section class="td-block td-player-section" id="playerDirectory">
+      <div class="td-block-head"><h3>主队球员</h3><small>按本赛季球衣号码排序 · 四个位置块默认折叠；点球员看过往赛季和身价</small></div>
+      <div class="td-player-groups" role="group" aria-label="按位置查看球员">${groupButtons}</div>${panel}
+      <div class="td-player-source">球员为当前主队 2026/27 阵容并集；本赛季进球/助攻/出场来自 ESPN 2026/27（联赛+国内杯赛+欧冠）。过往赛季来自 Transfermarkt player-scores 数据快照（俱乐部赛事，逐场汇总），目前匹配到 ${Object.keys(CAREERS.players || {}).length} 名球员；未匹配的球员只显示本赛季数据。身价和赛季表里的俱乐部为当时效力俱乐部，数据随 Transfermarkt 更新。</div>
+    </section>`;
+  }
+  function showMvTooltip(point) {
+    const shell = point.closest('.mv-chart-shell'); if (!shell) return;
+    const tip = shell.querySelector('.mv-chart-tooltip'); if (!tip) return;
+    tip.innerHTML = `<small>${esc(point.dataset.season)} · ${esc(point.dataset.club)}</small><strong>${esc(point.dataset.value)}</strong><span>Transfermarkt 原始欧元身价 · 数据日 ${esc(point.dataset.date)}</span>`;
+    tip.classList.add('show');
+  }
+  function hideMvTooltip(point) {
+    const shell = point && point.closest('.mv-chart-shell'); if (!shell) return;
+    const tip = shell.querySelector('.mv-chart-tooltip'); if (tip) tip.classList.remove('show');
+  }
+
   function renderTeamData() {
     const root = $('#teamDataContent'); if (!root) return;
     const home = getHomeTeam();
@@ -3267,7 +3952,8 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
           ${tdLeaderPanel('身价前三', '', t.leaders.value, 'value')}
         </div>
         <div class="td-value-note">身价：Transfermarkt 公开接口当前估值${valueDate ? `，更新于 ${valueDate}` : ''}；未匹配到身价的球员不参与该项排名。</div>
-      </section>`;
+      </section>
+      ${playerDirectoryHtml(id)}`;
   }
 
   function renderModuleHub(scoped) {
@@ -3335,9 +4021,9 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
   // ───────── v4.2 主队动态：所选主队最新热门报道 ─────────
   const HOT_TYPE_LABEL = {Story:'深度', Media:'视频', HeadlineNews:'快讯', Recap:'战报', Video:'视频', Preview:'前瞻'};
   function hotTime(iso) {
-    const time = new Date(iso); if (Number.isNaN(time.getTime())) return '';
-    const d = new Date(time.getTime() + 8 * 3600 * 1000); const pad = (n) => String(n).padStart(2, '0');
-    return `${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
+    if (Number.isNaN(Date.parse(iso))) return '';
+    const p = zoneParts(iso);
+    return `${pad(p.m)}-${pad(p.d)} ${pad(p.h)}:${pad(p.mi)}`;
   }
   function hotLink(url) { return /^https?:\/\//i.test(url || '') ? url.replace(/^http:\/\//i, 'https://') : '#'; }
   function renderHot() {
@@ -3354,7 +4040,7 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
     const items = (feed && Array.isArray(feed.items)) ? feed.items : [];
     $('#hotTitle').textContent = `${home.name} · 热点动态`;
     $('#hotLead').innerHTML = `当前主队 <strong>${esc(home.name)}</strong> 的 ESPN 球队新闻流，按发布时间从新到旧排列；标题与摘要保留原文英文，点击可查看 ESPN 原文。`;
-    $('#hotAsOf').textContent = `ESPN 球队新闻流 · ${items.length} 条 · 抓取于 ${HOTNEWS.generated_at_local}`;
+    $('#hotAsOf').textContent = `ESPN 球队新闻流 · ${items.length} 条 · 抓取于 ${HOTNEWS.generated_at_local} · ${timeZoneMeta().full}`;
     if (!items.length) { root.innerHTML = '<div class="hot-empty">这份快照里暂无该队的最新报道。</div>'; return; }
     const first = items[0]; const firstType = HOT_TYPE_LABEL[first.type] || '报道';
     const desc = (a) => a.description ? `<p>${esc(a.description)}</p>` : '';
@@ -3362,8 +4048,8 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
       const type = HOT_TYPE_LABEL[a.type] || '报道'; const cls = String(a.type || '').toLowerCase();
       return `<article class="hot-card"><div class="hot-card-top"><span class="hot-type ${esc(cls)}">${esc(type)}</span><time datetime="${esc(a.published)}">${esc(hotTime(a.published))}</time></div><h4>${esc(a.headline)}</h4>${desc(a)}<a class="hot-link" href="${esc(hotLink(a.url))}" target="_blank" rel="noopener noreferrer">查看 ESPN 原文 ↗</a></article>`;
     }).join('');
-    root.innerHTML = `<div class="hot-source-note"><i></i><span><strong>最新焦点</strong> · 共 ${items.length} 条报道，以下为第 1 条精选与其余 ${Math.max(0, items.length - 1)} 条动态 · 北京时间</span></div>
-      <article class="hot-feature"><span class="hot-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.8 7-7 0-2.7-1.6-5.2-4.5-7.5-.3 2-1.2 3-2.4 3.6.2-2.8-.6-5.4-3.1-7.6.2 2.7-.8 4.5-2 6.3C5.7 12 5 14 5 16c0 3.4 2.8 6 7 6Z"/><path d="M12 19c-1.8 0-3-1.2-3-2.7 0-1.3.8-2.3 2-3.3-.1 1.3.5 2 1.2 2.5.7-.9 1-1.8 1-2.8 1.1 1.1 1.8 2.4 1.8 3.7 0 1.5-1.3 2.6-3 2.6Z"/></svg></span><div class="hot-feature-copy"><span class="hot-badge"><i></i>最新 · ${esc(firstType)}</span><h3>${esc(first.headline)}</h3>${desc(first)}<div class="hot-meta"><time datetime="${esc(first.published)}">${esc(hotTime(first.published))} 北京时间</time>${first.label ? `<span class="hot-label">${esc(first.label)}</span>` : ''}<span>来源：ESPN</span><a class="hot-link" href="${esc(hotLink(first.url))}" target="_blank" rel="noopener noreferrer">查看 ESPN 原文 ↗</a></div></div></article>
+    root.innerHTML = `<div class="hot-source-note"><i></i><span><strong>最新焦点</strong> · 共 ${items.length} 条报道，以下为第 1 条精选与其余 ${Math.max(0, items.length - 1)} 条动态 · ${esc(timeZoneMeta().full)}</span></div>
+      <article class="hot-feature"><span class="hot-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.8 7-7 0-2.7-1.6-5.2-4.5-7.5-.3 2-1.2 3-2.4 3.6.2-2.8-.6-5.4-3.1-7.6.2 2.7-.8 4.5-2 6.3C5.7 12 5 14 5 16c0 3.4 2.8 6 7 6Z"/><path d="M12 19c-1.8 0-3-1.2-3-2.7 0-1.3.8-2.3 2-3.3-.1 1.3.5 2 1.2 2.5.7-.9 1-1.8 1-2.8 1.1 1.1 1.8 2.4 1.8 3.7 0 1.5-1.3 2.6-3 2.6Z"/></svg></span><div class="hot-feature-copy"><span class="hot-badge"><i></i>最新 · ${esc(firstType)}</span><h3>${esc(first.headline)}</h3>${desc(first)}<div class="hot-meta"><time datetime="${esc(first.published)}">${esc(hotTime(first.published))} ${esc(timeZoneMeta().name)}</time>${first.label ? `<span class="hot-label">${esc(first.label)}</span>` : ''}<span>来源：ESPN</span><a class="hot-link" href="${esc(hotLink(first.url))}" target="_blank" rel="noopener noreferrer">查看 ESPN 原文 ↗</a></div></div></article>
       ${cards ? `<div class="hot-grid">${cards}</div>` : ''}`;
   }
 
@@ -3418,6 +4104,13 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
     bgRoot.innerHTML = BG_PRESETS.map((p) => `<button type="button" class="bg-preset" data-bg="${p.key}"><span class="bg-swatch" style="background:${p.paper}"></span>${esc(p.name)}</button>`).join('');
     fRoot.innerHTML = FONT_PRESETS.map((p) => `<button type="button" class="setting-option" data-font="${p.key}" style="font-family:${p.font}">${esc(p.name)}<small style="display:block;font-size:9px;font-weight:500;opacity:.64;margin-top:2px">${esc(p.sample)}</small></button>`).join('');
     sRoot.innerHTML = FONT_SIZES.map((p) => `<button type="button" class="setting-option" data-size="${p.value}"><span style="font-family:var(--display);font-size:${p.value === 90 ? 13 : p.value === 100 ? 15 : 17}px">${p.name}</span><small style="display:block;font-size:9px;font-weight:500;opacity:.64;margin-top:1px">${esc(p.sample)}</small></button>`).join('');
+    const tzWheel = $('#tzWheel');
+    if (tzWheel) {
+      tzWheel.innerHTML = TIMEZONE_OFFSETS.map((offset, i) => {
+        const z = timeZoneMeta(offset);
+        return `<button type="button" class="tz-option" id="tzOpt${i}" role="option" aria-selected="false" data-tz-index="${i}" tabindex="-1"><span class="tz-name">${esc(z.name)}</span><span class="tz-utc">${esc(z.utc)}</span></button>`;
+      }).join('');
+    }
     const custom = $('#customBg'); if (custom) custom.value = /^#[0-9a-f]{6}$/i.test(displaySettings.customBg) ? displaySettings.customBg.toLowerCase() : '#eef3e8';
     syncSettingsSelection();
   }
@@ -3426,6 +4119,7 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
     $$('#fontOptions .setting-option').forEach((b) => { const on = b.dataset.font === displaySettings.font; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
     $$('#sizeOptions .setting-option').forEach((b) => { const on = Number(b.dataset.size) === displaySettings.fontScale; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
     const box = $('.custom-bg'); if (box) box.classList.toggle('active-custom', displaySettings.background === 'custom');
+    syncTimeZoneWheel(true);
     syncBackgroundImageUI();
   }
   function syncBackgroundImageUI() {
@@ -3604,6 +4298,7 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
   function initSettings() {
     renderSettingsUI(); applyDisplaySettings();
     initDataUpdateUI();
+    bindTimeZoneWheel();
     $('#openSettings').addEventListener('click', openSettings);
     $('#closeSettings').addEventListener('click', closeSettings);
     $('#settingsLayer').addEventListener('click', (event) => { if (event.target.closest('[data-settings-close]')) closeSettings(); });
@@ -3643,7 +4338,7 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
       displaySettings = {...DEFAULT_SETTINGS};
       backgroundImageData = '';
       try { localStorage.removeItem(BG_IMAGE_KEY); } catch (error) { /* ignore */ }
-      applyDisplaySettings(); saveDisplaySettings('已恢复默认设置'); renderSettingsUI();
+      applyDisplaySettings(); refreshTimeZoneDependentViews(); saveDisplaySettings('已恢复默认设置'); renderSettingsUI();
     });
     window.addEventListener('resize', applyDisplaySettings);
     document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeSettings(); });
@@ -3652,14 +4347,689 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
   // ───────── 下一场 · 随主队切换 ─────────
   let nextMatchId = null;
   let nextPainted = false;
+  // v4.12 开球后实时比赛：ESPN summary 每 15 秒轮询；页面自身不“重新计算”，失败时保留上次数据并重试。
+  const LIVE_SUMMARY_SLUG = {laliga: 'esp.1', epl: 'eng.1', bundesliga: 'ger.1', seriea: 'ita.1', ligue1: 'fra.1', ucl: 'uefa.champions'};
+  const LIVE_LIVE_INTERVAL = 15000;
+  const LIVE_WAIT_INTERVAL = 6000;
+  const LIVE_RETRY_INTERVAL = 4000;
+  const LIVE_POST_HOLD_MS = 24 * 60 * 60 * 1000;
+  const LIVE_HIDDEN_IDS = new Set();
+  let liveCallbackSeq = 0;
+  window.__liveCallbacks = Object.create(null);
+  const live = {
+    matchId: null, phase: 'idle', statusDesc: '', clock: '', period: '', homeScore: 0, awayScore: 0,
+    events: [], lastSuccessAt: 0, lastAttemptAt: 0, nextFetchAt: 0, fetching: false, error: '', postSince: 0, seq: 0
+  };
+  function resetLiveState() {
+    live.matchId = null; live.phase = 'idle'; live.statusDesc = ''; live.clock = ''; live.period = '';
+    live.homeScore = 0; live.awayScore = 0; live.events = []; live.lastSuccessAt = 0; live.lastAttemptAt = 0;
+    live.nextFetchAt = 0; live.fetching = false; live.error = ''; live.postSince = 0; live.seq += 1;
+  }
   function nextHomeMatch() {
     if (!getHomeTeam()) return null;
-    return ALL_MATCHES.find((m) => !m.is_past && !m.awaiting_result && (m.home.id === state.homeId || m.away.id === state.homeId));
+    const now = Date.now();
+    return ALL_MATCHES.find((m) => {
+      const keepPost = String(live.matchId) === String(m.id) && live.phase === 'post' && live.postSince
+        && Date.now() - live.postSince < LIVE_POST_HOLD_MS;
+      if ((m.is_past && !keepPost) || (m.home.id !== state.homeId && m.away.id !== state.homeId)) return false;
+      if (LIVE_HIDDEN_IDS.has(String(m.id))) return false;
+      if (m.awaiting_result) {
+        // 快照生成时刚过开球、还没拿到比分的场次：只在一个合理的直播窗口内当作“下一场”显示。
+        const t = Date.parse(m.start_utc);
+        return Number.isFinite(t) && now >= t && now - t < 4 * 3600 * 1000;
+      }
+      return true;
+    });
+  }
+  function liveFetchText(url) {
+    return new Promise((resolve, reject) => {
+      const bridge = window.AndroidCalendar;
+      if (bridge && typeof bridge.fetchLive === 'function') {
+        const token = 'lf' + (++liveCallbackSeq) + '_' + Date.now();
+        const timer = setTimeout(() => { delete window.__liveCallbacks[token]; reject(new Error('实时数据请求超时')); }, 20000);
+        window.__liveCallbacks[token] = {
+          resolve: (text) => {
+            clearTimeout(timer);
+            try {
+              const parsed = JSON.parse(text || '');
+              if (parsed && parsed.__liveError) return reject(new Error(String(parsed.__liveError)));
+            } catch (e) {}
+            resolve(text || '');
+          },
+          reject: (error) => { clearTimeout(timer); reject(error); }
+        };
+        try { bridge.fetchLive(url, token); } catch (error) { clearTimeout(timer); delete window.__liveCallbacks[token]; reject(error); }
+        return;
+      }
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
+      fetch(url, {cache: 'no-store', signal: controller.signal})
+        .then((response) => { if (!response.ok) throw new Error('HTTP ' + response.status); return response.text(); })
+        .then(resolve).catch(reject).finally(() => clearTimeout(timer));
+    });
+  }
+  window.onNativeLiveFetch = function(token, text) {
+    const callbacks = window.__liveCallbacks || {};
+    const cb = callbacks[token];
+    if (!cb) return;
+    delete callbacks[token];
+    cb.resolve(text || '');
+  };
+  function liveNum(value, fallback) {
+    const n = Number(value);
+    return Number.isFinite(n) ? n : fallback;
+  }
+  function livePeriodLabel(period) {
+    const n = Number(period);
+    return n === 1 ? '上半场' : n === 2 ? '下半场' : n === 3 ? '加时赛' : n === 4 ? '加时赛' : '';
+  }
+  function liveFullTimeMs(data) {
+    let latest = 0;
+    for (const event of (data.keyEvents || [])) {
+      const t = Date.parse(event.wallclock || '');
+      if (Number.isFinite(t) && t > latest) latest = t;
+    }
+    return latest;
+  }
+  const LIVE_ROW_MARK = {
+    goal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 7 3.8 2.7-1.4 4.6h-4.8L8.2 9.7Z"/></svg>',
+    sub: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20V5M4.5 8.5 8 5l3.5 3.5"/><path d="M16 4v15M12.5 15.5 16 19l3.5-3.5"/></svg>',
+    yellow: '<i class="nlev-card"></i>', red: '<i class="nlev-card"></i>',
+    'second-yellow': '<span class="nlev-two"><i class="yellow"></i><i class="red"></i></span>'
+  };
+  function liveEventKind(ev, yellows) {
+    const type = ev.type || {};
+    const tt = String(type.type || '').toLowerCase();
+    const label = String(type.text || '');
+    const text = label + ' ' + String(ev.text || '') + ' ' + String(ev.shortText || '');
+    if (tt.includes('sub')) return 'sub';
+    if (/second\s*yellow|2nd\s*yellow|yellow.{0,14}second/i.test(text)) return 'second-yellow';
+    if (tt.includes('yellow')) {
+      const pid = String(((ev.participants || [])[0] || {}).athlete?.id || '');
+      if (pid && yellows.has(pid)) return 'second-yellow';
+      if (pid) yellows.add(pid);
+      return 'yellow';
+    }
+    if (tt.includes('red')) return 'red';
+    const isGoal = ev.scoringPlay === true
+      || (/goal/i.test(tt) && !/disallow|cancel|no goal/i.test(text))
+      || /penalty.{0,4}scored/.test(tt);
+    if (!isGoal) return null;
+    if (tt.includes('own-goal')) return 'own-goal';
+    if (tt.includes('penalty')) return 'penalty-goal';
+    if (tt.includes('header')) return 'header-goal';
+    if (tt.includes('volley')) return 'volley-goal';
+    if (tt.includes('free-kick') || tt.includes('free_kick')) return 'free-kick-goal';
+    return 'goal';
+  }
+  function buildLiveEvents(m, rawEvents, competitors) {
+    const teamNames = new Map((competitors || []).map((c) => [String((c.team || {}).id || ''), (c.team || {}).displayName || '']));
+    teamNames.set(String(m.home.id), m.home.name);
+    teamNames.set(String(m.away.id), m.away.name);
+    const yellows = new Set();
+    const rows = [];
+    (rawEvents || []).forEach((ev, index) => {
+      const kind = liveEventKind(ev, yellows);
+      if (!kind) return;
+      const clock = ev.clock || {};
+      let minute = clock.displayValue || '';
+      if (!minute && Number.isFinite(Number(clock.value))) minute = Math.floor(Number(clock.value) / 60) + "'";
+      const parts = ev.participants || [];
+      const personName = (p) => String(((p || {}).athlete || {}).displayName || '').trim();
+      const scorer = personName(parts[0]);
+      const assist = personName(parts[1]);
+      const teamName = teamNames.get(String((ev.team || {}).id || '')) || '';
+      let action = '', title = '', detail = '';
+      if (kind === 'sub') {
+        action = '换人';
+        title = `${esc(scorer || '球员')} <em>上场</em>`;
+        detail = `换下 ${esc(assist || '—')}${teamName ? ' · ' + esc(teamName) : ''}`;
+      } else if (kind === 'yellow') {
+        action = '黄牌';
+        title = esc(scorer || '球员');
+        detail = teamName ? esc(teamName) : '';
+      } else if (kind === 'second-yellow') {
+        action = '两黄变一红';
+        title = esc(scorer || '球员');
+        detail = (teamName ? esc(teamName) : '') + ' · 本场第 2 张黄牌，罚下';
+      } else if (kind === 'red') {
+        action = '红牌';
+        title = esc(scorer || '球员');
+        detail = teamName ? esc(teamName) : '';
+      } else {
+        action = kind === 'own-goal' ? '乌龙球' : kind === 'penalty-goal' ? '点球破门'
+          : kind === 'header-goal' ? '头球破门' : kind === 'volley-goal' ? '凌空破门'
+          : kind === 'free-kick-goal' ? '任意球破门' : '进球';
+        title = esc(scorer || '未知球员');
+        if (assist && kind !== 'own-goal') detail = `<span class="nlev-assist">助攻 ${esc(assist)}</span>`;
+        else detail = kind === 'own-goal' ? '无助攻（对方乌龙送礼）' : kind === 'penalty-goal' ? '无助攻（点球判罚）' : '无助攻记录';
+        if (teamName) detail += ' · ' + esc(teamName);
+      }
+      const mark = LIVE_ROW_MARK[kind] || LIVE_ROW_MARK.goal;
+      rows.push({
+        kind, minute, order: index,
+        html: `<li class="nlev ev-${esc(kind)}"><span class="nlev-time">${esc(minute || "—")}</span><span class="nlev-mark ${esc(kind)}" aria-hidden="true">${mark}</span><div class="nlev-copy"><strong><span class="nlev-action">${esc(action)}</span>${title}</strong><small>${detail}</small></div></li>`
+      });
+    });
+    // 最新发生的事件放到最上面，卡片滚动区域不需要追着底部滚。
+    rows.reverse();
+    return rows;
+  }
+  function applyLiveSummary(m, data) {
+    const comp = data && data.header && data.header.competitions && data.header.competitions[0];
+    if (!comp || !comp.status) throw new Error('ESPN 返回缺少比赛状态');
+    const status = comp.status;
+    const st = status.type || {};
+    const state = st.state || 'pre';
+    const competitors = comp.competitors || [];
+    const hc = competitors.find((c) => c.homeAway === 'home') || competitors[0];
+    const ac = competitors.find((c) => c.homeAway === 'away') || competitors[1];
+    live.homeScore = liveNum(hc && hc.score, live.homeScore);
+    live.awayScore = liveNum(ac && ac.score, live.awayScore);
+    live.statusDesc = st.description || st.detail || '';
+    live.period = status.period || 0;
+    let phase = 'waiting';
+    if (state === 'post') phase = 'post';
+    else if (state === 'in') {
+      const isHalf = /half/i.test(String(st.name || '')) || /half/i.test(String(st.description || ''))
+        || /^HT$/i.test(String(status.displayClock || st.shortDetail || ''));
+      phase = isHalf ? 'halftime' : 'live';
+    }
+    live.phase = phase;
+    if (phase === 'halftime') live.clock = 'HT';
+    else if (phase === 'post') live.clock = st.shortDetail || 'FT';
+    else if (phase === 'live') live.clock = status.displayClock || st.shortDetail || st.detail || '';
+    else live.clock = '';
+    if (phase === 'post' && !live.postSince) {
+      // ESPN 的最后事件 wallclock 就是实际终场时间附近；没有 wallclock 时才用开球+115分钟估算。
+      live.postSince = liveFullTimeMs(data) || (Date.parse(m.start_utc) + 115 * 60 * 1000) || Date.now();
+    }
+    if (phase !== 'post') live.postSince = 0;
+    live.events = buildLiveEvents(m, data.keyEvents || [], competitors);
+    // 终场结果立即写回赛程（不等球员统计等网络同步完成）；24h 保留由 nextHomeMatch 的 keepPost 负责。
+    if (phase === 'post') markPostMatchFinal(m, {home: live.homeScore, away: live.awayScore});
+  }
+  function liveStamp(ts) {
+    if (!ts) return '等待首次更新';
+    return '更新于 ' + formatZoneTime(ts, {withSeconds: true});
+  }
+  function paintLiveNextCard(m) {
+    const card = $('#nextCard');
+    const home = getHomeTeam();
+    const info = ymdInfo(m.date_cst);
+    const lg = COMP[m.competition];
+    const labels = {kickoff: '比赛中', connecting: '比赛中', waiting: '等待开球', live: '比赛中', halftime: '中场休息', post: '已结束'};
+    const stateLabel = labels[live.phase] || '比赛中';
+    const started = live.phase === 'live' || live.phase === 'halftime' || live.phase === 'post';
+    const scoreKnown = started && live.lastSuccessAt > 0;
+    let subLabel = '';
+    if (live.phase === 'live') subLabel = livePeriodLabel(live.period) || '实时进行中';
+    else if (live.phase === 'halftime') subLabel = '中场休息';
+    else if (live.phase === 'post') subLabel = '全场结束 · 最终比分';
+    else if (live.phase === 'waiting') subLabel = '开球时间已到 · 等待 ESPN 开赛信号';
+    else subLabel = live.error ? '正在接入 ESPN 实时数据 · 自动重试中' : '正在接入 ESPN 实时数据…';
+    const goals = live.events.filter((e) => ['goal', 'own-goal', 'penalty-goal', 'header-goal', 'volley-goal', 'free-kick-goal'].includes(e.kind)).length;
+    const cards = live.events.filter((e) => ['yellow', 'red', 'second-yellow'].includes(e.kind)).length;
+    const subs = live.events.filter((e) => e.kind === 'sub').length;
+    let panelHead = `<div class="next-live-head"><strong>场上动态</strong><span>进球 ${goals} · 牌 ${cards} · 换人 ${subs}</span></div>`;
+    let panelBody = '';
+    if (live.phase === 'kickoff' || live.phase === 'connecting' || live.phase === 'waiting') {
+      const waiting = live.phase === 'waiting';
+      panelBody = `<div class="next-live-empty">${waiting ? '裁判尚未鸣哨，比赛开始后这里会自动出现实时事件。' : '比赛已到开球时间，正在接入 ESPN 实时数据；稍等片刻会自动出现进球、红黄牌与换人。'}</div>`;
+    } else if (!live.events.length) {
+      panelBody = `<div class="next-live-empty">${live.phase === 'post' ? '本场没有记录到进球、红黄牌或换人事件。' : '暂时没有进球、红黄牌或换人，比赛进行中。'}</div>`;
+    } else {
+      panelBody = `<ol class="next-live-events" aria-label="实时比赛事件">${live.events.map((e) => e.html).join('')}</ol><div class="next-live-more">最新事件在最上面 · 红黄牌 / 换人 / 进球实时更新</div>`;
+    }
+    const retry = live.error
+      ? `<span class="retry">· ${live.lastSuccessAt ? '网络波动，重试中（仍显示上次数据）' : '实时接口暂未响应，自动重试中'}</span>`
+      : '';
+    card.classList.add('is-live');
+    card.innerHTML = `
+      <div class="next-head"><span class="next-kicker live-kicker"><i></i>${stateLabel} · ${esc(home ? home.name : '')}</span><span class="next-comp">${leagueMark(m.competition, true)}<span>${esc(lg.name)}</span></span></div>
+      <div class="next-date live-date"><span class="live-state ${live.phase}"><i></i>${stateLabel}</span>${live.clock && live.phase !== 'kickoff' && live.phase !== 'connecting' && live.phase !== 'waiting' ? `<span class="live-clock">${esc(live.clock)}</span>` : ''}<small>${esc(subLabel)}</small></div>
+      <div class="next-venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>${esc(m.venue)}</div>
+      <div class="next-teams">
+        <div class="next-team">${crest(m.home, 'lg')}<div><strong>${esc(m.home.name)}</strong><small>主 · ${esc(lg.table_label)}第 ${m.home.rank}</small></div></div>
+        <span class="next-vs live-score ${scoreKnown ? '' : 'pending'}" aria-label="场上比分 ${scoreKnown ? live.homeScore + ' 比 ' + live.awayScore : '加载中'}"><b>${scoreKnown ? live.homeScore : '–'}</b><i>:</i><b>${scoreKnown ? live.awayScore : '–'}</b></span>
+        <div class="next-team away">${crest(m.away, 'lg')}<div><strong>${esc(m.away.name)}</strong><small>客 · ${esc(lg.table_label)}第 ${m.away.rank}</small></div></div>
+      </div>
+      <div class="next-live-panel">${panelHead}${panelBody}</div>
+      <div class="next-foot live-foot"><span class="next-reminder live-source"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.6-5.7M20 12a8 8 0 0 1-13.6 5.7"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>ESPN 实时数据 · ${live.phase === 'post' ? '已完赛' : '15 秒自动刷新'}${retry}</span><span class="live-updated">${esc(liveStamp(live.lastSuccessAt))}</span></div>`;
+  }
+  // ───────── v4.15 终场后同步：球员统计 / 阵容 / 常用十一人 / 排名 / 俱乐部雷达 ─────────
+  const POST_MATCH_SYNC = { done: new Set(), running: new Map(), lastAt: 0, lastError: '' };
+  const POST_ROSTER_SLUGS = {
+    laliga: ['esp.1', 'esp.copa_del_rey'],
+    epl: ['eng.1', 'eng.fa', 'eng.league_cup'],
+    bundesliga: ['ger.1', 'ger.dfb_pokal'],
+    seriea: ['ita.1', 'ita.coppa_italia'],
+    ligue1: ['fra.1', 'fra.coupe_de_france']
+  };
+  const POST_SLOT_NAMES = {GK:'门将',DEF_L:'左后卫',DEF_C:'中后卫',DEF_R:'右后卫',DM_C:'后腰',MID_L:'左中场',MID_C:'中场',MID_R:'右中场',AM_L:'左前腰',AM_C:'前腰',AM_R:'右前腰',FWD_L:'左边锋',FWD_C:'中锋',FWD_R:'右边锋'};
+  const POST_SLOT_WEIGHTS = {
+    GK:{G:1.0}, DEF_L:{LB:1.0,LWB:1.0,'CD-L':0.35,LM:0.2}, DEF_R:{RB:1.0,RWB:1.0,'CD-R':0.35,RM:0.2},
+    DEF_C:{CD:1.0,'CD-L':0.8,'CD-R':0.8,SW:0.6,LB:0.15,RB:0.15},
+    DM_C:{DM:1.0,SW:0.9,CM:0.85,'CM-L':0.8,'CM-R':0.8,M:0.7,LM:0.75,RM:0.75},
+    MID_L:{LM:1.0,'CM-L':0.75,'AM-L':0.5,LW:0.4,LB:0.2}, MID_C:{CM:1.0,'CM-L':0.9,'CM-R':0.9,M:0.9,AM:0.55,DM:0.5,LM:0.3,RM:0.3},
+    MID_R:{RM:1.0,'CM-R':0.75,'AM-R':0.5,RW:0.4,RB:0.2}, AM_L:{'AM-L':1.0,LM:0.6,LF:0.5,LW:0.6,AM:0.4},
+    AM_C:{AM:1.0,'AM-L':0.7,'AM-R':0.7,CM:0.5,'CM-L':0.4,'CM-R':0.4,F:0.3,ST:0.3}, AM_R:{'AM-R':1.0,RM:0.6,RF:0.5,RW:0.6,AM:0.4},
+    FWD_L:{LF:1.0,LW:0.9,'CF-L':0.8,'AM-L':0.35,LM:0.25}, FWD_C:{F:1.0,ST:1.0,CF:0.9,'CF-L':0.75,'CF-R':0.75,RCF:0.85,LF:0.4,RF:0.4},
+    FWD_R:{RF:1.0,RW:0.9,'CF-R':0.8,'AM-R':0.35,RM:0.25}
+  };
+  const POST_Y_BAND = {GK:89.0,DEF:72.0,DM:58.0,MID:45.0,AM:32.0,FWD:20.0};
+  function postRound(value, digits) { const n = Number(value); const p = Math.pow(10, digits); return Math.round((Number.isFinite(n) ? n : 0) * p) / p; }
+  function postNum(value, fallback) { const n = Number(value); return Number.isFinite(n) ? n : (fallback || 0); }
+  function postFetchJson(url) { return liveFetchText(url).then((text) => { try { return JSON.parse(text); } catch (error) { throw new Error('同步数据格式异常'); } }); }
+  function postRosterSlugs(tid) {
+    const ht = DATA.home_teams.find((t) => String(t.team_id) === String(tid));
+    const list = POST_ROSTER_SLUGS[ht && ht.league] ? POST_ROSTER_SLUGS[ht.league].slice() : [];
+    if (homeInUcl(String(tid))) list.push('uefa.champions');
+    return list;
+  }
+  function postCoreUrl(slug, season, tid) {
+    return `https://sports.core.api.espn.com/v2/sports/soccer/leagues/${slug}/seasons/${season}/types/1/teams/${tid}/statistics?lang=en&region=us`;
+  }
+  function postRosterStats(texts) {
+    const out = {};
+    for (const text of texts) {
+      const data = JSON.parse(text);
+      for (const a of (data.athletes || [])) {
+        const id = String(a.id || ''); if (!id) continue;
+        const vals = {};
+        for (const cat of (((a.statistics || {}).splits || {}).categories || [])) for (const st of (cat.stats || [])) if (st && st.name) vals[st.name] = st.value;
+        const p = out[id] || (out[id] = {id, name: a.displayName || a.fullName || '', jersey: String(a.jersey || ''), age: a.age == null ? null : Number(a.age), position: a.position && a.position.abbreviation || '', position_name: a.position && a.position.name || '', appearances: 0, goals: 0, assists: 0});
+        p.appearances += Math.round(postNum(vals.appearances)); p.goals += Math.round(postNum(vals.totalGoals)); p.assists += Math.round(postNum(vals.goalAssists));
+        if (!p.name) p.name = a.displayName || a.fullName || ''; if (!p.jersey && a.jersey) p.jersey = String(a.jersey); if (p.age == null) p.age = a.age == null ? null : Number(a.age);
+      }
+    }
+    return out;
+  }
+  async function fetchPostRosterStats(tid) {
+    const slugs = postRosterSlugs(tid); if (!slugs.length) throw new Error('未找到球队赛事列表');
+    const texts = [];
+    for (const slug of slugs) texts.push(await liveFetchText(`https://site.web.api.espn.com/apis/site/v2/sports/soccer/${slug}/teams/${tid}/roster?x=${Date.now()}`));
+    return postRosterStats(texts);
+  }
+  function postRosterMap(team) { return new Map((team.roster || []).map((p) => [String(p.id), p])); }
+  function applyPostRosterStats(tid, agg) {
+    const team = SQUADS.teams[String(tid)]; if (!team) return;
+    const roster = team.roster || (team.roster = []); const byId = postRosterMap(team);
+    for (const [id, a] of Object.entries(agg || {})) {
+      let p = byId.get(id);
+      if (!p) { p = {id, name: a.name, jersey: a.jersey, age: a.age, position: a.position, position_name: a.position_name, foot: 'unknown', photo_id: null, photo_edition: null}; roster.push(p); byId.set(id, p); }
+      Object.assign(p, {name: a.name || p.name, jersey: a.jersey || p.jersey, age: a.age == null ? p.age : a.age, position: a.position || p.position, position_name: a.position_name || p.position_name, appearances: a.appearances, goals: a.goals, assists: a.assists});
+    }
+    team.roster = roster;
+    for (const row of (CAREERS.teams[String(tid)] || [])) {
+      const a = (agg || {})[String(row.id)]; if (a) { row.apps = a.appearances; row.goals = a.goals; row.assists = a.assists; }
+    }
+  }
+  function postPublicPlayer(p) {
+    const q = {};
+    for (const k of ['id','name','jersey','age','position','position_name','foot','photo_id','photo_edition','appearances','goals','assists']) q[k] = p[k];
+    return q;
+  }
+  function postFormationBands(counts) {
+    const bands = ['DEF']; const body = counts.slice(1);
+    for (let i = 0; i < body.length; i++) {
+      const n = body[i], last = i === body.length - 1;
+      if (last) bands.push('FWD'); else if (n <= 2) bands.push('DM'); else if (n <= 3 && i === body.length - 2 && counts[counts.length - 1] === 1) bands.push('AM'); else bands.push('MID');
+    }
+    return bands;
+  }
+  function postBandSlots(band, n) {
+    if (band === 'GK') return [['C','GK']];
+    if (band === 'DEF') { if (n <= 1) return [['C','DEF_C']]; if (n === 2) return [['L','DEF_C'],['R','DEF_C']]; if (n === 3) return [['L','DEF_C'],['C','DEF_C'],['R','DEF_C']]; if (n === 4) return [['L','DEF_L'],['LC','DEF_C'],['RC','DEF_C'],['R','DEF_R']]; return [['L','DEF_L'],['LC','DEF_C'],['C','DEF_C'],['RC','DEF_C'],['R','DEF_R']]; }
+    const base = band;
+    if (n <= 1) return [['C', base === 'DM' ? 'DM_C' : `${base}_C`]];
+    if (base === 'DM') return [['L','DM_C'],['R','DM_C']];
+    if (n === 2) return [['L',`${base}_L`],['R',`${base}_R`]];
+    if (n === 3) return [['L',`${base}_L`],['C',`${base}_C`],['R',`${base}_R`]];
+    if (n === 4) return [['L',`${base}_L`],['LC',`${base}_C`],['RC',`${base}_C`],['R',`${base}_R`]];
+    return [['L',`${base}_L`],['LC',`${base}_C`],['C',`${base}_C`],['RC',`${base}_C`],['R',`${base}_R`]];
+  }
+  function postXFor(n, i) { if (n <= 1) return 50.0; let spacing = n === 2 ? 38.0 : n === 3 ? 30.0 : Math.min(30.0, 76.0 / (n - 1)); return Math.round((50.0 + (i - (n - 1) / 2) * spacing) * 10) / 10; }
+  function postDepth(pos) { const p = String(pos || '').toUpperCase(); if (['CD','CD-L','CD-R','LB','RB'].includes(p)) return 1; if (['DM','SW'].includes(p)) return 2; if (['LM','RM','CM','CM-L','CM-R','M'].includes(p)) return 3; if (p.startsWith('AM')) return 4; if (['CF-L','CF-R','LF','RF','RCF','LW','RW'].includes(p)) return 5; if (['F','ST','CF'].includes(p)) return 6; return 3; }
+  function postSide(pos) { const p = String(pos || '').toUpperCase(); if (p.endsWith('-L') || ['LB','LM','LF','LWB','LW'].includes(p)) return -1.0; if (p.endsWith('-R') || ['RB','RM','RF','RWB','RW'].includes(p)) return 1.0; return 0.0; }
+  function postJerseyCompare(a, b) { return String(a.jersey || '').localeCompare(String(b.jersey || ''), undefined, {numeric: true}); }
+  function postBestPermutation(pool, k, rowVals) {
+    let best = null, bestTotal = -1; const used = new Array(pool.length).fill(false); const cur = [];
+    const rec = (depth, total) => {
+      if (depth === k) { if (total > bestTotal + 0.001) { bestTotal = total; best = cur.slice(); } return; }
+      for (let i = 0; i < pool.length; i++) {
+        if (used[i]) continue; used[i] = true; cur.push(pool[i]);
+        const vals = rowVals[pool[i]] || []; rec(depth + 1, total + (Number(vals[depth]) || 0));
+        cur.pop(); used[i] = false;
+      }
+    };
+    rec(0, 0); return best;
+  }
+  function recomputePostCommonXI(team, tid) {
+    const hist = team.live; if (!hist) return;
+    let mode = '', bestCount = -1;
+    for (const [f, c] of Object.entries(hist.formations || {})) if (Number(c) > bestCount) { bestCount = Number(c); mode = f; }
+    let counts = String(mode || team.common_formation || '4-3-3').split('-').map(Number).filter((n) => Number.isInteger(n) && n > 0);
+    if (!counts.length || counts.reduce((a, b) => a + b, 0) !== 10) { counts = [4, 3, 3]; mode = '4-3-3'; }
+    const bands = ['GK', ...postFormationBands(counts)]; const countsFull = [1, ...counts];
+    const posMinutes = hist.pos_minutes || {}, posStarts = hist.pos_starts || {}, totalMinutes = hist.total_minutes || {};
+    const rosterMap = postRosterMap(team); const picked = new Set(); const byBand = [];
+    for (let bi = 0; bi < bands.length; bi++) {
+      const band = bands[bi], n = countsFull[bi], slots = postBandSlots(band, n), k = slots.length;
+      const rowVals = {}, rowBest = {};
+      for (const [pid, codes] of Object.entries(posMinutes)) {
+        if (picked.has(pid)) continue;
+        const vals = slots.map((sl) => { const w = POST_SLOT_WEIGHTS[sl[1]] || {}; let sum = 0; for (const [c, m] of Object.entries(codes || {})) sum += Number(m) * (w[c] || 0); return sum; });
+        if (Math.max(...vals) > 0) {
+          rowVals[pid] = vals;
+          rowBest[pid] = slots.map((sl) => { const w = POST_SLOT_WEIGHTS[sl[1]] || {}; return Object.keys(w).find((c) => (codes || {})[c] > 0) || ''; });
+        }
+      }
+      let pool = Object.keys(rowVals).map((pid) => [pid, Math.max(...rowVals[pid])]).sort((a, b) => b[1] - a[1] || (Number(totalMinutes[b[0]]) || 0) - (Number(totalMinutes[a[0]]) || 0)).map((x) => x[0]).slice(0, Math.max(6, k + 3));
+      if (pool.length < k) {
+        const extra = Object.keys(totalMinutes).filter((p) => !picked.has(p) && !pool.includes(p)).sort((a, b) => (Number(totalMinutes[b]) || 0) - (Number(totalMinutes[a]) || 0) || ((rosterMap.get(b) || {}).appearances || 0) - ((rosterMap.get(a) || {}).appearances || 0));
+        pool = pool.concat(extra.slice(0, k - pool.length));
+      }
+      if (pool.length < k) continue;
+      const perm = postBestPermutation(pool, k, rowVals); if (!perm) continue;
+      const bandPlayers = [];
+      for (let i = 0; i < k; i++) {
+        const pid = perm[i], slot = slots[i], slotCode = slot[1], hit = (rowBest[pid] || [])[i] || '';
+        picked.add(pid);
+        const info = rosterMap.get(pid) || {id: pid, name: '未知球员', jersey: '', age: null, position: '', position_name: '', foot: 'unknown', photo_id: null, photo_edition: null, appearances: 0, goals: 0, assists: 0};
+        const p = Object.assign({}, info);
+        const codes = POST_SLOT_WEIGHTS[slotCode] || {};
+        let slotMinutes = 0; for (const [c, m] of Object.entries(posMinutes[pid] || {})) if ((codes[c] || 0) >= 0.35) slotMinutes += Number(m);
+        let slotStarts = 0; for (const [c, st] of Object.entries(posStarts[pid] || {})) if ((codes[c] || 0) >= 0.35) slotStarts += Number(st);
+        p.band = band; p.slot = slotCode; p.slot_name = POST_SLOT_NAMES[slotCode] || slotCode; p.slot_code = hit;
+        p.slot_minutes = Math.round(slotMinutes); p.slot_starts = slotStarts; p.x = postXFor(n, i); p.y = POST_Y_BAND[band]; p.fallback = !(hit && (codes[hit] || 0) >= 0.7);
+        bandPlayers.push(p);
+      }
+      byBand.push(bandPlayers);
+    }
+    const common = [];
+    for (const row of byBand) for (const p of row) {
+      const q = postPublicPlayer(p);
+      q.starts = p.slot_starts; q.slot = p.band; q.slot_name = p.slot_name; q.slot_code = p.slot; q.slot_minutes = p.slot_minutes; q.slot_starts = p.slot_starts; q.fallback = p.fallback; q.x = p.x; q.y = p.y;
+      common.push(q);
+    }
+    team.common_formation = counts.join('-'); team.common_starters = common; team.common_matches = Number(hist.matches_count) || 0;
+  }
+  function buildPostMinuteRows(data, tid) {
+    const raw = data.keyEvents || []; const subs = {};
+    for (const ev of raw) {
+      if (((ev.type || {}).type || '') !== 'substitution') continue;
+      const clock = (ev.clock || {}).value, parts = ev.participants || []; if (clock == null || parts.length < 2) continue;
+      const inId = String(((parts[0] || {}).athlete || {}).id || ''), outId = String(((parts[1] || {}).athlete || {}).id || '');
+      if (inId) subs[inId] = Number(clock) / 60; if (outId) subs[outId] = Number(clock) / 60;
+    }
+    const rr = (data.rosters || []).find((r) => String(((r.team || {}).id) || '') === String(tid)); if (!rr) return [];
+    const players = rr.roster || []; const posOf = {};
+    for (const p of players) { const pid = String(((p.athlete || {}).id) || ''); const pos = ((p.position || {}).abbreviation || ''); if (pid && pos && pos !== 'SUB') posOf[pid] = pos; }
+    const rows = [];
+    for (const p of players) {
+      const pid = String(((p.athlete || {}).id) || ''); if (!pid) continue;
+      const pos = ((p.position || {}).abbreviation || ''), starter = !!p.starter;
+      if (starter) { const minute = Math.min(Math.max(subs[pid] == null ? 90 : Number(subs[pid]), 0), 120); rows.push({id: pid, pos, starter: true, minutes: postRound(minute, 1)}); }
+      else {
+        if (!(pid in subs)) continue;
+        let replaced = '';
+        for (const ev of raw) {
+          if (((ev.type || {}).type || '') !== 'substitution') continue;
+          const parts = ev.participants || []; if (parts.length >= 2 && String(((parts[0] || {}).athlete || {}).id || '') === pid) { const outId = String(((parts[1] || {}).athlete || {}).id || ''); replaced = posOf[outId] || ''; }
+        }
+        const minutes = Math.max(0, 90 - Number(subs[pid] || 0)); if (minutes <= 0) continue;
+        rows.push({id: pid, pos: replaced || 'SUB', starter: false, minutes: postRound(minutes, 1)});
+      }
+    }
+    return rows;
+  }
+  function postMatchPlayer(pl, rosterMap) {
+    const aid = String(((pl.athlete || {}).id) || ''); const base = rosterMap.get(aid) || {id: aid, name: (pl.athlete || {}).displayName || '', jersey: String(pl.jersey || ''), age: null, position: ((pl.position || {}).abbreviation || ''), position_name: ((pl.position || {}).displayName || ''), foot: 'unknown', photo_id: null, photo_edition: null, appearances: 0, goals: 0, assists: 0};
+    return Object.assign({}, base, {jersey: String(pl.jersey || base.jersey || '')});
+  }
+  function applyPostHistory(team, tid, m, data) {
+    const eventId = String(m.event_id || m.eventId || '');
+    if (String(((team.last_match || {}).meta || {}).event_id || '') === eventId) return false;
+    const hist = team.live; if (!hist) return false;
+    const rr = (data.rosters || []).find((r) => String(((r.team || {}).id) || '') === String(tid)); if (!rr) return false;
+    const rosterMap = postRosterMap(team);
+    const formation = String(rr.formation || '');
+    if (formation) { hist.formations = hist.formations || {}; hist.formations[formation] = (hist.formations[formation] || 0) + 1; }
+    const rows = buildPostMinuteRows(data, tid);
+    if (rows.length) {
+      hist.matches_count = (Number(hist.matches_count) || 0) + 1;
+      hist.pos_minutes = hist.pos_minutes || {}; hist.pos_starts = hist.pos_starts || {}; hist.total_minutes = hist.total_minutes || {};
+      for (const r of rows) {
+        if (!(r.minutes > 0)) continue;
+        hist.pos_minutes[r.id] = hist.pos_minutes[r.id] || {}; hist.pos_minutes[r.id][r.pos] = postRound((Number(hist.pos_minutes[r.id][r.pos]) || 0) + r.minutes, 1);
+        hist.total_minutes[r.id] = postRound((Number(hist.total_minutes[r.id]) || 0) + r.minutes, 1);
+        if (r.starter) { hist.pos_starts[r.id] = hist.pos_starts[r.id] || {}; hist.pos_starts[r.id][r.pos] = (Number(hist.pos_starts[r.id][r.pos]) || 0) + 1; }
+      }
+    }
+    const players = rr.roster || [];
+    const starters = players.filter((p) => p.starter), subs = players.filter((p) => !p.starter);
+    let counts = formation.split('-').map(Number).filter((n) => Number.isInteger(n) && n > 0);
+    const gk = starters.filter((p) => ((p.position || {}).abbreviation || '') === 'G' || String(p.formationPlace || '') === '1');
+    let outf = starters.filter((p) => !gk.includes(p));
+    if (counts.reduce((a, b) => a + b, 0) !== outf.length) counts = [outf.length];
+    outf = outf.slice().sort((a, b) => postDepth((a.position || {}).abbreviation) - postDepth((b.position || {}).abbreviation) || postSide((a.position || {}).abbreviation) - postSide((b.position || {}).abbreviation) || postJerseyCompare(a, b));
+    const rowGroups = []; let cursor = 0; for (const c of counts) { rowGroups.push(outf.slice(cursor, cursor + c)); cursor += c; }
+    const lastPos = [];
+    for (const p of gk) { const gp = postMatchPlayer(p, rosterMap); gp.x = 50.0; gp.y = 89.0; gp.slot = 'G'; gp.place = p.formationPlace || ''; lastPos.push(gp); }
+    for (let i = 0; i < rowGroups.length; i++) {
+      const row = rowGroups[i].slice().sort((a, b) => postSide((a.position || {}).abbreviation) - postSide((b.position || {}).abbreviation) || postJerseyCompare(a, b));
+      for (let j = 0; j < row.length; j++) {
+        const p = row[j]; const gp = postMatchPlayer(p, rosterMap);
+        gp.x = postXFor(row.length, j); gp.y = postRound(72 - (72 - 22) * i / Math.max(rowGroups.length - 1, 1), 1);
+        gp.slot = i === 0 ? 'DEF' : (i === rowGroups.length - 1 ? 'FWD' : 'MID'); gp.place = p.formationPlace || ''; lastPos.push(gp);
+      }
+    }
+    const lastOut = lastPos.map((p) => { const q = postPublicPlayer(p); q.x = p.x; q.y = p.y; q.slot = p.slot; return q; });
+    const subOut = subs.map((p) => { const gp = postMatchPlayer(p, rosterMap); const q = postPublicPlayer(gp); q.came_on = !!p.subbedIn; return q; });
+    const isHome = String(m.home.id) === String(tid);
+    const meta = {event_id: eventId, comp_key: m.competition, comp_name: m.competition_name || (COMP[m.competition] || {}).name || '', date_utc: m.start_utc, date_cst: `${m.date_cst} ${m.time_cst}`, home_id: String(m.home.id), away_id: String(m.away.id), home_name: m.home.name, away_name: m.away.name, home_score: Number(m.home_score), away_score: Number(m.away_score), slug: LIVE_SUMMARY_SLUG[m.competition] || '', formation: formation || '', is_home: isHome, opponent: isHome ? m.away.name : m.home.name, score: `${m.home_score}:${m.away_score}`};
+    team.last_match = {meta, formation: formation || '', starters: lastOut, subs: subOut};
+    recomputePostCommonXI(team, tid);
+    return true;
+  }
+  function applyPostCards(tid, data) {
+    const rows = CAREERS.teams[String(tid)]; if (!rows) return;
+    const byId = new Map(rows.map((p) => [String(p.id), p]));
+    for (const ev of (data.keyEvents || [])) {
+      if (String(((ev.team || {}).id) || '') !== String(tid)) continue;
+      const parts = ev.participants || []; const pid = String(((parts[0] || {}).athlete || {}).id || ''); if (!pid) continue;
+      const p = byId.get(pid); if (!p) continue; const type = String(((ev.type || {}).type) || '');
+      if (type === 'yellow-card') p.yellow = (Number(p.yellow) || 0) + 1;
+      else if (type === 'red-card' || type === 'second-yellow-card' || type === 'second-yellow') p.red = (Number(p.red) || 0) + 1;
+    }
+  }
+  function postTop3Roster(tid, field) {
+    const team = SQUADS.teams[String(tid)]; if (!team) return [];
+    const oldRows = (((TEAM_STATS[String(tid)] || {}).leaders || {})[field]) || []; const oldById = new Map(oldRows.map((p) => [String(p.id), p]));
+    return (team.roster || []).map((p) => ({p, value: Number(p[field]) || 0})).filter((x) => x.value > 0)
+      .sort((a, b) => b.value - a.value || (Number(b.p.age) || 0) - (Number(a.p.age) || 0) || String(a.p.name).localeCompare(String(b.p.name)))
+      .slice(0, 3).map(({p, value}) => { const old = oldById.get(String(p.id)) || {}; const career = (CAREERS.players || {})[String(p.id)] || {}; return {id: p.id, name: p.name, jersey: p.jersey, age: p.age, position: p.position, position_name: p.position_name, value, photo_id: p.photo_id || old.photo_id || null, market: old.market == null ? null : old.market, tm_id: old.tm_id || career.tm_id || null}; });
+  }
+  function postTop3Cards(tid, field) {
+    const team = SQUADS.teams[String(tid)]; const rmap = postRosterMap(team || {}); const oldRows = (((TEAM_STATS[String(tid)] || {}).leaders || {})[field]) || []; const oldById = new Map(oldRows.map((p) => [String(p.id), p]));
+    return (CAREERS.teams[String(tid)] || []).map((p) => ({p, value: Number(p[field]) || 0})).filter((x) => x.value > 0)
+      .sort((a, b) => b.value - a.value || (Number((rmap.get(String(b.p.id)) || {}).age) || 0) - (Number((rmap.get(String(a.p.id)) || {}).age) || 0) || String(a.p.name).localeCompare(String(b.p.name)))
+      .slice(0, 3).map(({p, value}) => { const info = rmap.get(String(p.id)) || {}; const old = oldById.get(String(p.id)) || {}; return {id: p.id, name: p.name, jersey: p.jersey, age: info.age == null ? null : info.age, position: info.position || '', position_name: info.position_name || '', value, photo_id: info.photo_id || old.photo_id || null, market: old.market == null ? null : old.market, tm_id: old.tm_id || null}; });
+  }
+  function postUpdateTeamLeaders(tid) {
+    const t = TEAM_STATS[String(tid)]; if (!t) return;
+    t.leaders = t.leaders || {};
+    t.leaders.goals = postTop3Roster(tid, 'goals'); t.leaders.assists = postTop3Roster(tid, 'assists');
+    t.leaders.yellow = postTop3Cards(tid, 'yellow'); t.leaders.red = postTop3Cards(tid, 'red');
+  }
+  function postLeagueAverage(rows) {
+    const n = rows.length || 1;
+    return {gf90: postRound(rows.reduce((s, r) => s + r.gf / Math.max(r.gp, 1), 0) / n, 2), ga90: postRound(rows.reduce((s, r) => s + r.ga / Math.max(r.gp, 1), 0) / n, 2), winRate: postRound(rows.reduce((s, r) => s + 100 * r.w / Math.max(r.gp, 1), 0) / n, 1), pts: postRound(rows.reduce((s, r) => s + r.pts, 0) / n, 1)};
+  }
+  function postStandingSummary(tid, comp) {
+    const rows = DATA.standings[comp] || []; const row = rows.find((r) => String(r.team_id) === String(tid)); if (!row) return null;
+    const gp = Math.max(row.gp, 1); const lg = COMP[comp] || {};
+    return {comp, name: lg.name || comp, table_label: lg.table_label || '', rank: row.rank, pts: row.pts, gp: row.gp, w: row.w, d: row.d, l: row.l, gf: row.gf, ga: row.ga, gd: row.gd, teams: rows.length, gf90: postRound(row.gf / gp, 2), ga90: postRound(row.ga / gp, 2), winRate: postRound(100 * row.w / gp, 1), avg: postLeagueAverage(rows)};
+  }
+  function applyPostStandings(comp, payload) {
+    const entries = (((payload || {}).children || [{}])[0].standings || {}).entries; if (!Array.isArray(entries) || !entries.length) throw new Error('积分榜响应异常');
+    const oldRows = DATA.standings[comp] || []; const oldById = new Map(oldRows.map((r) => [String(r.team_id), r]));
+    const rows = [];
+    for (const entry of entries) {
+      const team = entry.team || {}; const id = String(team.id || ''); const old = oldById.get(id); if (!old) continue;
+      const stats = {}; for (const st of (entry.stats || [])) if (st && st.name) stats[st.name] = Number(st.value) || 0;
+      rows.push(Object.assign({}, old, {rank: Number(stats.rank) || 0, team_id: id, gp: Number(stats.gamesPlayed) || 0, w: Number(stats.wins) || 0, d: Number(stats.ties) || 0, l: Number(stats.losses) || 0, gf: Number(stats.pointsFor) || 0, ga: Number(stats.pointsAgainst) || 0, gd: Number(stats.pointDifferential) || 0, pts: Number(stats.points) || 0, zoneNote: String(((entry.note || {}).description) || '')}));
+    }
+    if (rows.length !== oldRows.length) throw new Error('积分榜队数与当前快照不一致');
+    rows.sort((a, b) => a.rank - b.rank || b.pts - a.pts || b.gd - a.gd || b.gf - a.gf);
+    DATA.standings[comp] = rows;
+    const byId = new Map(rows.map((r) => [String(r.team_id), r]));
+    if (comp !== 'ucl') {
+      for (const ht of DATA.home_teams) if (ht.league === comp) { const r = byId.get(String(ht.team_id)); if (r) for (const k of ['rank','gp','w','d','l','gf','ga','gd','pts']) ht[k] = r[k]; }
+      for (const ht of HOME_TEAMS) if (ht.league === comp) { const r = byId.get(String(ht.team_id)); if (r) for (const k of ['rank','gp','w','d','l','gf','ga','gd','pts']) ht[k] = r[k]; }
+    }
+    for (const m of ALL_MATCHES) if (m.competition === comp) { const hr = byId.get(String(m.home.id)), ar = byId.get(String(m.away.id)); if (hr) m.home.rank = hr.rank; if (ar) m.away.rank = ar.rank; }
+    for (const ht of DATA.home_teams) {
+      const id = String(ht.team_id); const ts = TEAM_STATS[id]; if (!ts) continue;
+      if (comp === 'ucl') ts.standings.ucl = postStandingSummary(id, 'ucl');
+      else if (ht.league === comp) ts.standings.domestic = postStandingSummary(id, comp);
+    }
+  }
+  function postCoreStats(payload) {
+    const stats = {}; for (const cat of (((payload || {}).splits || {}).categories || [])) for (const st of (cat.stats || [])) if (st && st.name && typeof st.value === 'number') stats[st.name] = st.value;
+    for (const k of ['appearances','totalGoals','goalAssists','totalShots','shotsOnTarget','possessionPct','foulsCommitted']) if (!Number.isFinite(stats[k])) throw new Error(`俱乐部雷达统计缺少 ${k}`);
+    return stats;
+  }
+  function updatePostRadar(comp, teamIds, cores) {
+    if (!CLUB_RADAR || !CLUB_RADAR.scopes) return;
+    const scopeKey = comp === 'ucl' ? 'ucl' : 'league'; const scope = CLUB_RADAR.scopes[scopeKey]; if (!scope || !scope.teams) return;
+    const slug = LIVE_SUMMARY_SLUG[comp] || '';
+    const rows = DATA.standings[comp] || [];
+    teamIds.forEach((tid, index) => {
+      const old = scope.teams[String(tid)]; if (!old) return;
+      const st = postCoreStats(cores[index]);
+      const apps = Math.round(st.appearances); const row = rows.find((r) => String(r.team_id) === String(tid));
+      const gp = scopeKey === 'ucl' ? apps : Number((row || {}).gp || apps);
+      if (!(gp > 0)) throw new Error('俱乐部雷达赛程数为 0');
+      const goals = Math.round(st.totalGoals), assists = Math.round(st.goalAssists);
+      const values = {goals, assists, shots_pg: postRound(st.totalShots / gp, 2), shots_on_target_pg: postRound(st.shotsOnTarget / gp, 2), possession_pct: postRound(st.possessionPct, 2), fouls_pg: postRound(st.foulsCommitted / gp, 2)};
+      const totals = {shots: Math.round(st.totalShots), shots_on_target: Math.round(st.shotsOnTarget), fouls: Math.round(st.foulsCommitted)};
+      const rec = Object.assign({}, old, {values, totals, gp, rank: row ? row.rank : old.rank});
+      if (scopeKey === 'league') {
+        rec.espn_appearances = apps;
+        rec.competitions = [Object.assign({}, (old.competitions || [])[0] || {}, {key: slug, name: (COMP[comp] || {}).name || comp, gp: apps, goals, assists})];
+        scope.teams[tid] = rec; if (CLUB_RADAR.teams) CLUB_RADAR.teams[tid] = Object.assign({}, rec);
+      } else {
+        rec.competitions = [Object.assign({}, (old.competitions || [])[0] || {}, {key: slug, name: '欧冠', gp: apps, goals, assists, shots: totals.shots, shots_on_target: totals.shots_on_target, possession_pct: values.possession_pct, fouls: totals.fouls})];
+        scope.teams[tid] = rec;
+      }
+    });
+    if (scopeKey === 'ucl') {
+      for (const r of rows) { const rec = scope.teams[String(r.team_id)]; if (rec) rec.rank = r.rank; }
+    } else {
+      for (const r of rows) { const id = String(r.team_id); if (CLUB_RADAR.teams && CLUB_RADAR.teams[id]) CLUB_RADAR.teams[id].rank = r.rank; const rec = CLUB_RADAR.scopes.league && CLUB_RADAR.scopes.league.teams && CLUB_RADAR.scopes.league.teams[id]; if (rec) rec.rank = r.rank; }
+    }
+    const nowIso = new Date().toISOString();
+    CLUB_RADAR.generated_at_utc = nowIso; scope.generated_at_utc = nowIso;
+    clubRadarDerivedCache = {};
+  }
+  function markPostMatchFinal(m, finalScore) {
+    m.is_past = true; m.awaiting_result = false;
+    m.home_score = Number(finalScore.home); m.away_score = Number(finalScore.away);
+    const hs = Number(m.home_score), as = Number(m.away_score);
+    m.home_winner = hs > as; m.away_winner = as > hs; m.score_text = `${hs}:${as}`; m.match_status = 'full_time';
+    m.summary = `✅ ${(COMP[m.competition] || {}).name || ''}｜${m.home.name} ${hs}:${as} ${m.away.name}（已结束）`;
+  }
+  async function syncPostMatchData(m, data, capturedScore) {
+    const key = String(m.event_id || m.eventId || m.id);
+    if (POST_MATCH_SYNC.done.has(key)) return;
+    if (POST_MATCH_SYNC.running.has(key)) return POST_MATCH_SYNC.running.get(key);
+    // fetchLiveSummary may reset live state before the async sync finishes; keep the FT score captured now.
+    const finalScore = capturedScore || {home: Number(live.homeScore) || 0, away: Number(live.awayScore) || 0};
+    const job = (async () => {
+      try {
+        const teamIds = [String(m.home.id), String(m.away.id)];
+        const comp = m.competition, slug = LIVE_SUMMARY_SLUG[comp] || 'esp.1';
+        const season = Number(DATA.season_start_year) || new Date().getFullYear();
+        // Sequential requests are friendly to the Android single-thread bridge.
+        const standingsPayload = await postFetchJson(`https://site.web.api.espn.com/apis/v2/sports/soccer/${slug}/standings?season=${season}&x=${Date.now()}`);
+        const rosterAggs = [];
+        for (const tid of teamIds) rosterAggs.push(await fetchPostRosterStats(tid));
+        const cores = [];
+        for (const tid of teamIds) cores.push(await postFetchJson(postCoreUrl(slug, season, tid) + `&x=${Date.now()}`));
+        markPostMatchFinal(m, finalScore);
+        applyPostStandings(comp, standingsPayload);
+        teamIds.forEach((tid, i) => {
+          applyPostRosterStats(tid, rosterAggs[i]);
+          const team = SQUADS.teams[tid]; if (!team) return;
+          if (applyPostHistory(team, tid, m, data)) applyPostCards(tid, data);
+          postUpdateTeamLeaders(tid);
+        });
+        updatePostRadar(comp, teamIds, cores);
+        TEAM_DATA.generated_at_local = formatZoneDateTime(new Date());
+        POST_MATCH_SYNC.lastAt = Date.now(); POST_MATCH_SYNC.lastError = '';
+        refreshTimeZoneDependentViews();
+        renderStandings();
+        POST_MATCH_SYNC.done.add(key);
+      } catch (error) {
+        POST_MATCH_SYNC.lastError = String((error && error.message) || error || '同步失败');
+        POST_MATCH_SYNC.running.delete(key);
+        setTimeout(() => { syncPostMatchData(m, data, finalScore); }, 10000);
+      } finally { POST_MATCH_SYNC.running.delete(key); }
+    })();
+    POST_MATCH_SYNC.running.set(key, job);
+    return job;
+  }
+  function fetchLiveSummary(m) {
+    const seq = live.seq;
+    const slug = LIVE_SUMMARY_SLUG[m.competition] || 'esp.1';
+    const url = `https://site.web.api.espn.com/apis/site/v2/sports/soccer/${slug}/summary?event=${encodeURIComponent(m.event_id)}`;
+    live.fetching = true;
+    live.lastAttemptAt = Date.now();
+    live.nextFetchAt = Date.now() + 30000;
+    liveFetchText(url).then((text) => {
+      if (seq !== live.seq || String(live.matchId) !== String(m.id)) return;
+      let data;
+      try { data = JSON.parse(text); } catch (error) { throw new Error('实时数据格式异常'); }
+      applyLiveSummary(m, data);
+      live.lastSuccessAt = Date.now();
+      live.error = '';
+      live.fetching = false;
+      if (live.phase === 'post') syncPostMatchData(m, data);
+      live.nextFetchAt = Date.now() + (live.phase === 'live' || live.phase === 'halftime' ? LIVE_LIVE_INTERVAL : live.phase === 'post' ? 60000 : LIVE_WAIT_INTERVAL);
+      if (live.phase === 'post' && live.postSince && Date.now() - live.postSince >= LIVE_POST_HOLD_MS) {
+        LIVE_HIDDEN_IDS.add(String(m.id));
+        resetLiveState();
+        nextMatchId = null;
+        const nextM = nextHomeMatch();
+        if (nextM) { nextMatchId = nextM.id; paintNextCard(nextM); }
+        else { nextMatchId = '__no_match__'; paintNextCard(null); }
+        return;
+      }
+      if (String(nextMatchId) === String(m.id)) paintNextCard(m);
+    }).catch((error) => {
+      if (seq !== live.seq || String(live.matchId) !== String(m.id)) return;
+      live.fetching = false;
+      live.error = String((error && error.message) || error || '网络异常');
+      if (!live.lastSuccessAt) live.phase = 'connecting';
+      live.nextFetchAt = Date.now() + LIVE_RETRY_INTERVAL;
+      if (String(nextMatchId) === String(m.id)) {
+        const list = $('#nextCard .next-live-events');
+        const st = list ? list.scrollTop : 0;
+        paintNextCard(m);
+        const nextList = $('#nextCard .next-live-events');
+        if (nextList && st) nextList.scrollTop = st;
+      }
+    });
   }
   function paintNextCard(m) {
     const card = $('#nextCard');
     const home = getHomeTeam();
+    const list = card.querySelector('.next-live-events');
+    const listScroll = list ? list.scrollTop : 0;
     if (!home) {
+      card.classList.remove('is-live');
       card.innerHTML = `<div class="next-empty">
         <div class="next-empty-kicker"><i></i>下一场 · 尚未选择主队</div>
         <h3>先选一支主队</h3>
@@ -3670,13 +5040,22 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
       return;
     }
     if (!m) {
+      card.classList.remove('is-live');
       card.innerHTML = `<div class="next-head"><span class="next-kicker"><i></i>下一场 · ${esc(home.name)}</span></div><div class="next-date" style="font-size:26px;margin-top:25px">这份快照里暂无后续比赛</div><p style="color:#b8cec2;font-size:13px;line-height:1.8;margin:12px 0 0">请运行 python build_calendar.py 刷新最新赛季与排名。</p>`;
       return;
     }
+    if (String(live.matchId) === String(m.id) && live.phase !== 'idle') {
+      paintLiveNextCard(m);
+      const nextList = card.querySelector('.next-live-events');
+      if (nextList && listScroll) nextList.scrollTop = listScroll;
+      return;
+    }
+    card.classList.remove('is-live');
     const info = ymdInfo(m.date_cst);
     const lg = COMP[m.competition];
     const timeText = m.time_confirmed ? m.time_cst : '时间待定';
-    const reminder = m.time_confirmed ? (m.reminder_passed_at_generation ? '本场前一天提醒点已过' : '开球前一天 09:00 提醒') : '开球时间待官方公布';
+    const reminderTxt = m.time_confirmed ? reminderPhrase(m) : '';
+    const reminder = m.time_confirmed ? (m.reminder_passed_at_generation ? `本场${reminderTxt} 提醒点已过` : `开球${reminderTxt} 提醒`) : '开球时间待官方公布';
     card.innerHTML = `
       <div class="next-head"><span class="next-kicker"><i></i>下一场 · ${esc(home.name)}</span><span class="next-comp">${leagueMark(m.competition, true)}<span>${esc(lg.name)}</span></span></div>
       <div class="next-date">${info.m}月${info.d}日 <small>${info.weekday} · ${esc(timeText)}</small></div>
@@ -3692,18 +5071,41 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
       </div>`;
   }
   function tickCountdown() {
+    updateTimeZoneClock();
     const home = getHomeTeam();
     if (!home) {
+      resetLiveState();
       if (nextMatchId !== '__none_home__') { nextMatchId = '__none_home__'; nextPainted = false; paintNextCard(null); }
       return;
     }
-    const m = nextHomeMatch();
+    let m = nextHomeMatch();
     if (!m) {
+      resetLiveState();
       if (nextMatchId !== '__no_match__') { nextMatchId = '__no_match__'; nextPainted = false; paintNextCard(null); }
       return;
     }
+    if (String(live.matchId || '') !== String(m.id)) resetLiveState();
+    if (live.phase === 'post' && live.postSince && Date.now() - live.postSince > LIVE_POST_HOLD_MS) {
+      LIVE_HIDDEN_IDS.add(String(m.id));
+      resetLiveState();
+      nextMatchId = null;
+      m = nextHomeMatch();
+      if (!m) { nextMatchId = '__no_match__'; nextPainted = false; paintNextCard(null); return; }
+    }
     if (m.id !== nextMatchId) { nextMatchId = m.id; nextPainted = true; paintNextCard(m); }
     if (!m.time_confirmed) return;
+    const start = Date.parse(m.start_utc);
+    const now = Date.now();
+    if (now >= start) {
+      if (live.phase === 'idle') {
+        live.matchId = String(m.id);
+        live.phase = 'kickoff';
+        live.nextFetchAt = 0;
+        paintNextCard(m);
+      }
+      if (live.phase !== 'post' && !live.fetching && now >= live.nextFetchAt && !document.hidden) fetchLiveSummary(m);
+      return;
+    }
     const el = $('#countdown');
     if (!el) return;
     const diff = new Date(m.start_utc).getTime() - Date.now();
@@ -3850,12 +5252,12 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
       remindHtml = '<span class="remind tbd">⏳ 已开赛 · ESPN 尚未返回最终比分</span>';
     } else {
       timeHtml = m.time_confirmed
-        ? `<span class="clock">${esc(m.time_cst)}</span><span class="small">北京时间</span>`
+        ? `<span class="clock">${esc(m.time_cst)}</span><span class="small">${esc(timeZoneMeta().name)}</span>`
         : `<span class="clock">时间待定</span><span class="small">TBD</span>`;
       timeClass = m.time_confirmed ? '' : ' tbd';
       if (!m.time_confirmed) remindHtml = '<span class="remind tbd">⏳ 暂定全天 · 开球时间待公布</span>';
-      else if (m.reminder_passed_at_generation) remindHtml = '<span class="remind passed">前一天 09:00 提醒点已过</span>';
-      else remindHtml = '<span class="remind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>前一天 09:00 提醒</span>';
+      else if (m.reminder_passed_at_generation) remindHtml = '<span class="remind passed">' + esc(reminderPhrase(m)) + ' 提醒点已过</span>';
+      else remindHtml = '<span class="remind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>' + esc(reminderPhrase(m)) + ' 提醒</span>';
     }
     const middleHtml = isPast
       ? `<div class="match-score" aria-label="最终比分 ${m.home_score} 比 ${m.away_score}"><span class="score-numbers">${m.home_score} : ${m.away_score}</span><span class="score-caption">FT · 全场</span></div>`
@@ -4074,7 +5476,7 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
     state.homeId = id;
     try { localStorage.setItem(HOME_STORAGE_KEY, id); } catch (error) { /* ignore */ }
     state.comp = 'all'; state.status = 'all'; state.focus = 'all'; state.month = 'all'; state.selectedDay = null; state.expandedMatchId = null;
-    state.rankingComp = null; state.scheduleExpanded = false; state.activeModule = null; state.nearestMatchId = null; clubHonorsOpen = false; transferOpen.in = false; transferOpen.out = false;
+    state.rankingComp = null; state.scheduleExpanded = false; state.activeModule = null; state.nearestMatchId = null; clubHonorsOpen = false; transferOpen.in = false; transferOpen.out = false; playerGroupOpen = null; playerDetailId = null;
     clubRadarSelection = null; clubRadarCompareId = null; clubRadarCompareOpen = false; clubRadarScopeKey = 'league';
     hidePlayerPopover(); popoverPinned = false;
     nextMatchId = null; nextPainted = false;
@@ -4212,7 +5614,20 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
     document.addEventListener('click', (event) => { if (!event.target.closest('.squad-player,.bench-player') && !event.target.closest('#playerPopover')) { popoverPinned = false; if (activePopoverBtn) hidePlayerPopover(); } });
     document.addEventListener('scroll', () => { popoverPinned = false; if (activePopoverBtn) hidePlayerPopover(); requestScheduleJumpbarSync(); }, true);
     $('#clubContent').addEventListener('click', (event) => { if (event.target.closest('[data-honors-toggle]')) { clubHonorsOpen = !clubHonorsOpen; renderClubInfo(); } });
-    $('#teamDataContent').addEventListener('click', (event) => { const b = event.target.closest('[data-transfer-toggle]'); if (b) { const k = b.dataset.transferToggle; transferOpen[k] = !transferOpen[k]; renderTeamData(); } });
+    $('#teamDataContent').addEventListener('click', (event) => {
+      const b = event.target.closest('[data-transfer-toggle]');
+      if (b) { const k = b.dataset.transferToggle; transferOpen[k] = !transferOpen[k]; renderTeamData(); return; }
+      const groupBtn = event.target.closest('[data-player-group]');
+      if (groupBtn) { const code = groupBtn.dataset.playerGroup; playerGroupOpen = playerGroupOpen === code ? null : code; playerDetailId = null; renderTeamData(); return; }
+      const playerBtn = event.target.closest('[data-player-row]');
+      if (playerBtn) { const id = playerBtn.dataset.playerRow; playerDetailId = playerDetailId === id ? null : id; renderTeamData(); return; }
+      const mvPoint = event.target.closest('[data-mv-point]');
+      if (mvPoint) { showMvTooltip(mvPoint); return; }
+    });
+    $('#teamDataContent').addEventListener('mouseover', (event) => { const mvPoint = event.target.closest('[data-mv-point]'); if (mvPoint) showMvTooltip(mvPoint); });
+    $('#teamDataContent').addEventListener('mouseout', (event) => { const mvPoint = event.target.closest('[data-mv-point]'); if (mvPoint) hideMvTooltip(mvPoint); });
+    $('#teamDataContent').addEventListener('focusin', (event) => { const mvPoint = event.target.closest('[data-mv-point]'); if (mvPoint) showMvTooltip(mvPoint); });
+    $('#teamDataContent').addEventListener('focusout', (event) => { const mvPoint = event.target.closest('[data-mv-point]'); if (mvPoint) hideMvTooltip(mvPoint); });
     window.addEventListener('resize', () => { popoverPinned = false; hidePlayerPopover(); });
     document.addEventListener('keydown', (event) => { if (event.key === 'Escape') { popoverPinned = false; hidePlayerPopover(); } });
     const chooseComp = (e) => {
@@ -4364,8 +5779,8 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
       'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Five League Football Calendar//CN 4.0//ZH',
       'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
       `X-WR-CALNAME:${home.name} · 五大联赛 + 欧冠 全赛季`,
-      `X-WR-CALDESC:主队 ${home.name}；西甲/英超/德甲/意甲/法甲/欧冠全量赛历；含已结束赛果与未来赛程；北京时间；未来场次开球前一天09:00提醒`,
-      'X-WR-TIMEZONE:Asia/Shanghai', 'REFRESH-INTERVAL;VALUE=DURATION:PT12H', 'X-PUBLISHED-TTL:PT12H'
+      `X-WR-CALDESC:主队 ${home.name}；西甲/英超/德甲/意甲/法甲/欧冠全量赛历；含已结束赛果与未来赛程；${timeZoneMeta().full}；未来场次设开球前提醒`,
+      `X-WR-TIMEZONE:${timeZoneIana()}`, 'REFRESH-INTERVAL;VALUE=DURATION:PT12H', 'X-PUBLISHED-TTL:PT12H'
     ];
     for (const m of matches) {
       const lg = COMP[m.competition];
@@ -4386,7 +5801,7 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
       const categories = ['足球', lg.name];
       if (homeInMatch(m) || m.home.id === home.team_id || m.away.id === home.team_id) categories.push(home.name);
       if (m.is_big6_derby) categories.push('Big6内战');
-      lines.push(`SUMMARY:${icsEscape(m.summary)}`, `DESCRIPTION:${icsEscape(m.description)}`, `LOCATION:${icsEscape(m.venue)}`,
+      lines.push(`SUMMARY:${icsEscape(m.summary)}`, `DESCRIPTION:${icsEscape(matchDescriptionInZone(m))}`, `LOCATION:${icsEscape(m.venue)}`,
         `CATEGORIES:${categories.map(icsEscape).join(',')}`, `X-FOOTBALL-COMPETITION:${lg.name}`, `X-TIME-STATUS:${m.time_status}`,
         `X-MATCH-STATUS:${m.match_status}`,
         `X-HOME-RANK:${m.home.rank}`, `X-AWAY-RANK:${m.away.rank}`);
@@ -4404,10 +5819,10 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
       if (!m.is_past) {
         lines.push('BEGIN:VALARM', 'ACTION:DISPLAY');
         if (m.time_confirmed) {
-          const alarmText = `【比赛日前一天提醒】明天 ${m.time_cst}（北京时间），${m.home.name}（主）vs ${m.away.name}（客），${lg.name}。`;
+          const alarmText = `【比赛日前一天提醒】明天 ${m.time_cst}（${timeZoneMeta().full}），${m.home.name}（主）vs ${m.away.name}（客），${lg.name}。`;
           lines.push(`DESCRIPTION:${icsEscape(alarmText)}`, `TRIGGER:${icsDurationNegative(m.start_utc, m.reminder_at_utc)}`);
         } else {
-          const alarmText = `【比赛日提醒】${lg.name}本轮比赛暂列明天（北京时间），${m.home.name} vs ${m.away.name}。开球时间待定，请刷新赛程确认。`;
+          const alarmText = `【比赛日提醒】${lg.name}本轮比赛暂列明天（${timeZoneMeta().full}），${m.home.name} vs ${m.away.name}。开球时间待定，请刷新赛程确认。`;
           lines.push(`DESCRIPTION:${icsEscape(alarmText)}`, `TRIGGER;VALUE=DATE-TIME:${icsUtc(reminder)}`);
         }
         lines.push('END:VALARM');
@@ -4436,8 +5851,10 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
     }
   }
 
+  applyTimeZone();
   initEmbeddedLogoCss();
   initChrome();
+  refreshTimeZoneUI();
   refreshHomeChrome();
   renderPickerTabs();
   renderStandings();
@@ -4446,10 +5863,11 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
   renderAll();
   tickCountdown();
   setInterval(tickCountdown, 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { live.nextFetchAt = 0; tickCountdown(); } });
 
   // 方便自动化验证与二次开发读取只读状态；不参与日常界面逻辑。
   window.FootballCalendar = {
-    version: '4.11.1',
+    version: '4.17.0',
     getState: () => ({...state}),
     getHomeTeam: () => { const team = getHomeTeam(); return team ? {...team} : null; },
     getScope: (homeId = state.homeId) => scopeMatches(homeId),
@@ -4457,12 +5875,108 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
     getHeroPalette: (homeId = state.homeId) => heroPalette(HOME_BY_ID.get(String(homeId))),
     getSquad: (homeId = state.homeId) => SQUADS.teams[String(homeId)],
     getHotNews: (homeId = state.homeId) => HOTNEWS.teams[String(homeId)],
+    getTeamStats: (homeId = state.homeId) => { const t = TEAM_STATS[String(homeId)]; return t ? JSON.parse(JSON.stringify(t)) : null; },
+    getStandings: (comp) => (DATA.standings[comp] || []).map((r) => ({...r})),
+    getClubRadarRecord: (tid, scopeKey = 'league') => { const scope = CLUB_RADAR && CLUB_RADAR.scopes && CLUB_RADAR.scopes[scopeKey]; const rec = scope && scope.teams && scope.teams[String(tid)]; return rec ? JSON.parse(JSON.stringify(rec)) : null; },
+    getPostMatchSync: () => ({done: Array.from(POST_MATCH_SYNC.done), running: Array.from(POST_MATCH_SYNC.running.keys()), lastAt: POST_MATCH_SYNC.lastAt, lastError: POST_MATCH_SYNC.lastError}),
     getDisplaySettings: () => ({...displaySettings}),
+    getLiveState: () => ({...live, events: live.events.map((e) => ({kind: e.kind, minute: e.minute}))}),
+    getPlayerCareer: (id) => CAREERS.players[String(id)] || null,
+    getPlayerDirectory: (homeId = state.homeId) => CAREERS.teams[String(homeId)] || [],
     getHomeTeams: () => HOME_TEAMS.map((t) => ({...t})),
     selectHome,
     buildICS: buildTeamICS,
     downloadCurrentCalendar
   };
+};
+</script>
+<script>
+/* v4.17 桌面端日更：与 Android 使用同一个公开更新 feed；每日首次打开检查 manifest，有新版本下载 gzip 快照，
+   校验 SHA-256 后在主应用读取 football-data 之前替换。当天再次打开直接用当天缓存；失败回退到嵌入快照。
+   Android WebView 已有原生 getUpdatedSnapshot 替换逻辑，这里检测到 bridge 就直接启动，不重复联网。 */
+(async () => {
+  const started = () => { window.__startMatchdaySiu(); };
+  const info = { status: 'embedded', version: '', cached: false, downloaded: false, error: '', checkedDay: '' };
+  window.__dailyFeedInfo = info;
+  try {
+    if (window.AndroidCalendar) { info.status = 'android-native'; started(); return; }
+    const dataEl = document.getElementById('football-data');
+    const embeddedText = dataEl.textContent;
+    let embedded = {};
+    try { embedded = JSON.parse(embeddedText); } catch (error) {}
+    const embeddedVersion = String(embedded.generated_at_utc || embedded.generated_at_cst || '');
+    info.version = embeddedVersion;
+    const CACHE_KEY = 'footballCalendar.dailySnapshot.v1';
+    const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+    const today = todayKey();
+    const readCache = () => { try { const c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); return c && typeof c === 'object' ? c : null; } catch (error) { return null; } };
+    const writeCache = (c) => { try { localStorage.setItem(CACHE_KEY, JSON.stringify(c)); return true; } catch (error) { return false; } };
+    const b64ToBytes = (b64) => { const bin = atob(b64); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; };
+    const bytesToB64 = (u) => { let out = ''; const chunk = 0x8000; for (let i = 0; i < u.length; i += chunk) out += String.fromCharCode.apply(null, u.subarray(i, i + chunk)); return btoa(out); };
+    const gunzip = async (bytes) => {
+      if (typeof DecompressionStream === 'undefined') throw new Error('浏览器不支持 gzip 解压');
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return await new Response(stream).text();
+    };
+    const fetchWithTimeout = async (url, ms) => {
+      const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), ms);
+      try { const response = await fetch(url, {cache: 'no-store', signal: controller.signal}); if (!response.ok) throw new Error('HTTP ' + response.status); return response; }
+      finally { clearTimeout(timer); }
+    };
+    let cache = readCache();
+    let currentVersion = embeddedVersion;
+    // 当天或以前缓存的较新快照先在本地恢复，离线也能用。
+    if (cache && cache.version && cache.gzBase64 && cache.version > embeddedVersion) {
+      try {
+        const text = await gunzip(b64ToBytes(cache.gzBase64));
+        const parsed = JSON.parse(text);
+        if (parsed && parsed.generated_at_utc === cache.version && Array.isArray(parsed.matches)) {
+          dataEl.textContent = text; currentVersion = cache.version; info.version = currentVersion; info.cached = true; info.status = 'cached';
+        }
+      } catch (error) { info.error = 'cache:' + String(error && error.message || error); }
+    }
+    if (cache && cache.checkedDay === today && String(cache.version || '') >= embeddedVersion) { info.checkedDay = today; info.status = info.cached ? 'cached-fresh' : 'embedded-fresh'; started(); return; }
+    let manifest = null, usedBase = '';
+    const bases = ['https://cdn.jsdelivr.net/gh/HyperPML/MatchdaySiuu-updates@main/', 'https://raw.githubusercontent.com/HyperPML/MatchdaySiuu-updates/main/'];
+    for (const base of bases) {
+      try {
+        const response = await fetchWithTimeout(base + 'manifest.json?x=' + Date.now(), 7000);
+        const m = await response.json();
+        if (m && m.schema === 1 && m.version) { manifest = m; usedBase = base; break; }
+      } catch (error) { /* 尝试下一个源 */ }
+    }
+    if (!manifest) { info.status = info.cached ? 'cached' : 'embedded'; started(); return; }
+    const remoteVersion = String(manifest.generated_at_utc || manifest.version || '');
+    let latestCache = cache;
+    if (remoteVersion && remoteVersion > currentVersion) {
+      const response = await fetchWithTimeout(usedBase + (manifest.snapshot_file || 'snapshot.json.gz') + '?x=' + Date.now(), 30000);
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      if (manifest.snapshot_gz_sha256 && window.crypto && crypto.subtle) {
+        const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+        const hex = Array.from(hash).map((b) => b.toString(16).padStart(2, '0')).join('');
+        if (hex !== manifest.snapshot_gz_sha256) throw new Error('日更快照 gzip 校验失败');
+      }
+      const text = await gunzip(bytes);
+      const parsed = JSON.parse(text);
+      if (!parsed.generated_at_utc || parsed.generated_at_utc !== remoteVersion || !Array.isArray(parsed.matches) || parsed.matches.length < 100) throw new Error('日更快照格式异常');
+      dataEl.textContent = text; currentVersion = remoteVersion; info.version = currentVersion; info.downloaded = true; info.status = 'updated';
+      latestCache = Object.assign({}, cache || {}, {version: remoteVersion, checkedDay: today, savedAt: new Date().toISOString(), gzBase64: bytesToB64(bytes), generatedLocal: manifest.generated_local || ''});
+    } else {
+      const keep = cache && cache.version && cache.version > embeddedVersion && info.cached;
+      latestCache = keep ? cache : {version: embeddedVersion, savedAt: new Date().toISOString(), gzBase64: ''};
+      latestCache.checkedDay = today;
+      info.status = keep ? 'cached-fresh' : 'embedded-fresh';
+    }
+    latestCache.checkedDay = today;
+    info.checkedDay = today;
+    if (!writeCache(latestCache)) info.error = (info.error ? info.error + '; ' : '') + 'cache-write-failed';
+    started();
+  } catch (error) {
+    info.status = info.cached ? 'cached-fallback' : 'embedded-fallback';
+    info.error = String(error && error.message || error);
+    // 更新失败时仍用当前 DOM 中已有快照（缓存或嵌入）正常启动。
+    try { started(); } catch (fatal) { console.error(fatal); }
+  }
 })();
 </script>
 </body>

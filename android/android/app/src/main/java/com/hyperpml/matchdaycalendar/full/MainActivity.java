@@ -46,7 +46,7 @@ import java.util.concurrent.Executors;
 import java.util.zip.GZIPInputStream;
 
 /**
- * Offline WebView shell for the original full-featured "MatchdaySiu" v4.11.1.
+ * Offline WebView shell for the original full-featured "MatchdaySiu" v4.12.0.
  *
  * The single-file page (with the original portraits, crests, news and full modules)
  * is loaded from assets/index.html. The INTERNET permission is used only by the native
@@ -79,6 +79,7 @@ public final class MainActivity extends Activity {
     private ValueCallback<Uri[]> pendingFileCallback;
     private final Object updateLock = new Object();
     private final ExecutorService updateExecutor = Executors.newSingleThreadExecutor();
+    private final ExecutorService liveExecutor = Executors.newSingleThreadExecutor();
     private boolean updateCheckRunning = false;
     private volatile String updatedSnapshotJson;
     /** JSON payload for the daily-first-open update flash, read by the page via the JS bridge. */
@@ -563,12 +564,72 @@ public final class MainActivity extends Activity {
             pendingFileCallback = null;
         }
         updateExecutor.shutdownNow();
+        liveExecutor.shutdownNow();
         if (webView != null) {
             webView.removeJavascriptInterface(BRIDGE_NAME);
             webView.destroy();
             webView = null;
         }
         super.onDestroy();
+    }
+
+    /** Live-match / post-match sync bridge: only ESPN soccer summary, roster, standings and Core stats HTTPS requests are allowed. */
+    private static boolean isAllowedLiveUrl(String address) {
+        try {
+            URL url = new URL(address);
+            if (!"https".equalsIgnoreCase(url.getProtocol())) return false;
+            if ("site.web.api.espn.com".equalsIgnoreCase(url.getHost())) {
+                String path = url.getPath();
+                return path.startsWith("/apis/site/v2/sports/soccer/")
+                        || path.startsWith("/apis/v2/sports/soccer/");
+            }
+            if ("sports.core.api.espn.com".equalsIgnoreCase(url.getHost())) {
+                return url.getPath().startsWith("/v2/sports/soccer/");
+            }
+            return false;
+        } catch (Exception error) {
+            return false;
+        }
+    }
+
+    private void deliverLiveFetch(final String token, final String payload) {
+        final String script = "window.onNativeLiveFetch && window.onNativeLiveFetch("
+                + JSONObject.quote(token == null ? "" : token) + ","
+                + JSONObject.quote(payload == null ? "" : payload) + ");";
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (webView != null) webView.evaluateJavascript(script, null);
+            }
+        });
+    }
+
+    /** Called by the page's JavaScript bridge for a live-match refresh. Runs off the UI thread. */
+    private void requestLiveFetch(final String address, final String token) {
+        if (!isAllowedLiveUrl(address)) {
+            deliverLiveFetch(token, "{\"__liveError\":\"只允许 ESPN 实时足球数据地址\"}");
+            return;
+        }
+        liveExecutor.execute(new Runnable() {
+            @Override
+            public void run() {
+                String payload;
+                try {
+                    byte[] bytes = downloadBytes(address, 2500000);
+                    payload = new String(bytes, StandardCharsets.UTF_8);
+                } catch (Exception error) {
+                    JSONObject failure = new JSONObject();
+                    try {
+                        failure.put("__liveError", describeError(error));
+                    } catch (Exception ignored) {
+                        // Fall through with the generic message below.
+                    }
+                    payload = failure.optString("__liveError", "").isEmpty()
+                            ? "{\"__liveError\":\"实时数据请求失败\"}" : failure.toString();
+                }
+                deliverLiveFetch(token, payload);
+            }
+        });
     }
 
     /**
@@ -623,6 +684,16 @@ public final class MainActivity extends Activity {
                 ((MainActivity) activity).requestUpdateCheck(true);
             } catch (Exception ignored) {
                 // The WebView status text is updated by the activity on failure.
+            }
+        }
+
+        @JavascriptInterface
+        public void fetchLive(String address, String token) {
+            try {
+                ((MainActivity) activity).requestLiveFetch(address, token);
+            } catch (Exception error) {
+                ((MainActivity) activity).deliverLiveFetch(token,
+                        "{\"__liveError\":\"实时数据请求失败\"}");
             }
         }
 

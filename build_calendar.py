@@ -47,7 +47,7 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 
-VERSION = "4.11.1"
+VERSION = "4.17.0"
 ROOT = Path(__file__).resolve().parent
 RAW_DIR = ROOT / "data" / "raw"
 SNAPSHOT_PATH = ROOT / "data" / "snapshot.json"
@@ -59,6 +59,7 @@ INJURIES_PATH = ROOT / "data" / "injuries.json"
 TEAM_STATS_PATH = ROOT / "data" / "team_stats.json"
 CLUB_INFO_PATH = ROOT / "data" / "club_info.json"
 TRANSFERS_PATH = ROOT / "data" / "transfers.json"
+PLAYER_CAREERS_PATH = ROOT / "data" / "player_careers.json"
 RADAR_PATH = ROOT / "data" / "radar_single.html"
 ICS_PATH = ROOT / "足球比赛日历.ics"
 HTML_PATH = ROOT / "足球比赛日历.html"
@@ -1228,7 +1229,8 @@ def render_html(snapshot: dict[str, Any]) -> str:
     team_stats_marker = "__TEAM_STATS_JSON__"
     club_marker = "__CLUB_INFO_JSON__"
     transfers_marker = "__TRANSFERS_JSON__"
-    for token in (marker, team_marker, league_marker, squad_marker, hotnews_marker, photos_marker, injuries_marker, team_stats_marker, club_marker, transfers_marker):
+    careers_marker = "__PLAYER_CAREERS_JSON__"
+    for token in (marker, team_marker, league_marker, squad_marker, hotnews_marker, photos_marker, injuries_marker, team_stats_marker, club_marker, transfers_marker, careers_marker):
         if template.count(token) != 1:
             raise BuildError(f"看板模板必须且只能包含一个 {token} 占位符")
     data_json = json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -1298,6 +1300,12 @@ def render_html(snapshot: dict[str, Any]) -> str:
     transfers = json.loads(TRANSFERS_PATH.read_text(encoding="utf-8"))
     html = html.replace(club_marker, json.dumps(club_info, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     html = html.replace(transfers_marker, json.dumps(transfers, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+    if not PLAYER_CAREERS_PATH.exists():
+        raise BuildError(f"缺少球员生涯缓存：{PLAYER_CAREERS_PATH}")
+    player_careers = json.loads(PLAYER_CAREERS_PATH.read_text(encoding="utf-8"))
+    if not player_careers.get("players") or not player_careers.get("teams"):
+        raise BuildError("球员生涯缓存为空")
+    html = html.replace(careers_marker, json.dumps(player_careers, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     if not RADAR_PATH.exists():
         raise BuildError(f"缺少球员雷达单文件：{RADAR_PATH}")
     radar_json = json.dumps(RADAR_PATH.read_text(encoding="utf-8"), ensure_ascii=False).replace("</", "<\\/")

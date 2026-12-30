@@ -1,0 +1,2025 @@
+{
+ "283892": {
+  "team": "244",
+  "name": "Álvaro Valles",
+  "tm_id": "417913",
+  "tm_name": "Álvaro Valles",
+  "reason": "name+dob"
+ },
+ "213050": {
+  "team": "244",
+  "name": "Fran García",
+  "tm_id": "341264",
+  "tm_name": "Fran García",
+  "reason": "name+dob"
+ },
+ "301526": {
+  "team": "244",
+  "name": "Natan",
+  "tm_id": "735568",
+  "tm_name": "Natan",
+  "reason": "name+dob"
+ },
+ "145078": {
+  "team": "244",
+  "name": "Marc Bartra",
+  "tm_id": "99922",
+  "tm_name": "Marc Bartra",
+  "reason": "name+dob"
+ },
+ "178978": {
+  "team": "244",
+  "name": "Héctor Bellerín",
+  "tm_id": "191217",
+  "tm_name": "Héctor Bellerín",
+  "reason": "name+dob"
+ },
+ "242008": {
+  "team": "244",
+  "name": "Marc Roca",
+  "tm_id": "336869",
+  "tm_name": "Marc Roca",
+  "reason": "name+dob"
+ },
+ "227714": {
+  "team": "244",
+  "name": "Pablo Fornals",
+  "tm_id": "357885",
+  "tm_name": "Pablo Fornals",
+  "reason": "name+dob"
+ },
+ "300912": {
+  "team": "244",
+  "name": "Abde Ezzalzouli",
+  "tm_id": "724520",
+  "tm_name": "Abde Ezzalzouli",
+  "reason": "name+dob"
+ },
+ "143564": {
+  "team": "244",
+  "name": "Isco",
+  "tm_id": "85288",
+  "tm_name": "Isco",
+  "reason": "name+dob"
+ },
+ "281558": {
+  "team": "244",
+  "name": "Antony",
+  "tm_id": "602105",
+  "tm_name": "Antony",
+  "reason": "name+dob"
+ },
+ "279790": {
+  "team": "244",
+  "name": "Troy Parrott",
+  "tm_id": "552655",
+  "tm_name": "Troy Parrott",
+  "reason": "name+dob"
+ },
+ "390091": {
+  "team": "244",
+  "name": "Manu González",
+  "tm_id": "1225038",
+  "tm_name": "Manu González",
+  "reason": "name+dob"
+ },
+ "181530": {
+  "team": "244",
+  "name": "Diego Llorente",
+  "tm_id": "246291",
+  "tm_name": "Diego Llorente",
+  "reason": "name+dob"
+ },
+ "283827": {
+  "team": "244",
+  "name": "Álvaro Fidalgo",
+  "tm_id": "261503",
+  "tm_name": "Álvaro Fidalgo",
+  "reason": "name+dob"
+ },
+ "359912": {
+  "team": "244",
+  "name": "Facundo Bernal",
+  "tm_id": "898350",
+  "tm_name": "Facundo Bernal",
+  "reason": "name+dob"
+ },
+ "268601": {
+  "team": "244",
+  "name": "Aitor Ruibal",
+  "tm_id": "378139",
+  "tm_name": "Aitor Ruibal",
+  "reason": "name+dob"
+ },
+ "322908": {
+  "team": "244",
+  "name": "Nelson Deossa",
+  "tm_id": "907559",
+  "tm_name": "Nelson Deossa",
+  "reason": "name+dob"
+ },
+ "411284": {
+  "team": "244",
+  "name": "José Morante",
+  "tm_id": "1335870",
+  "tm_name": "José Antonio Morante",
+  "reason": "dob+surname+club"
+ },
+ "395941": {
+  "team": "244",
+  "name": "Ángel Ortiz",
+  "tm_id": "933908",
+  "tm_name": "Ángel Ortiz",
+  "reason": "name+dob"
+ },
+ "292222": {
+  "team": "244",
+  "name": "Iker Losada",
+  "tm_id": "632741",
+  "tm_name": "Iker Losada",
+  "reason": "name+dob"
+ },
+ "70224": {
+  "team": "244",
+  "name": "Rodrigo Riquelme",
+  "tm_id": "461617",
+  "tm_name": "Rodrigo Riquelme",
+  "reason": "name+dob"
+ },
+ "279660": {
+  "team": "244",
+  "name": "Diego Conde",
+  "tm_id": "341713",
+  "tm_name": "Diego Conde",
+  "reason": "name+dob"
+ },
+ "336809": {
+  "team": "244",
+  "name": "Cucho Hernández",
+  "tm_id": "459463",
+  "tm_name": "Cucho Hernández",
+  "reason": "name+dob"
+ },
+ "159135": {
+  "team": "243",
+  "name": "Odisseas Vlachodimos",
+  "tm_id": "124419",
+  "tm_name": "Odysseas Vlachodimos",
+  "reason": "dob+surname+club"
+ },
+ "222037": {
+  "team": "243",
+  "name": "Gabriel Suazo",
+  "tm_id": "385105",
+  "tm_name": "Gabriel Suazo",
+  "reason": "name+dob"
+ },
+ "334163": {
+  "team": "243",
+  "name": "Enrique Salas",
+  "tm_id": "766583",
+  "tm_name": "Kike Salas",
+  "reason": "dob+surname+club"
+ },
+ "332246": {
+  "team": "243",
+  "name": "Andrés Castrín",
+  "tm_id": "719999",
+  "tm_name": "Andrés Castrín",
+  "reason": "name+dob"
+ },
+ "279738": {
+  "team": "243",
+  "name": "Juan Iglesias",
+  "tm_id": "390688",
+  "tm_name": "Juan Iglesias",
+  "reason": "name+dob"
+ },
+ "282289": {
+  "team": "243",
+  "name": "Lucien Agoumé",
+  "tm_id": "569384",
+  "tm_name": "Lucien Agoumé",
+  "reason": "name+dob"
+ },
+ "277307": {
+  "team": "243",
+  "name": "Youssouf Fofana",
+  "tm_id": "569598",
+  "tm_name": "Youssouf Fofana",
+  "reason": "name+dob"
+ },
+ "288900": {
+  "team": "243",
+  "name": "Felix Correia",
+  "tm_id": "479648",
+  "tm_name": "Félix Correia",
+  "reason": "name+dob"
+ },
+ "259513": {
+  "team": "243",
+  "name": "Rubén Vargas",
+  "tm_id": "345886",
+  "tm_name": "Rubén Vargas",
+  "reason": "name+dob"
+ },
+ "375514": {
+  "team": "243",
+  "name": "Miguel Sierra",
+  "tm_id": "1064105",
+  "tm_name": "Miguel Sierra",
+  "reason": "name+dob"
+ },
+ "322993": {
+  "team": "243",
+  "name": "Robbie Ure",
+  "tm_id": "783373",
+  "tm_name": "Robbie Ure",
+  "reason": "name+dob"
+ },
+ "254320": {
+  "team": "243",
+  "name": "Jon Guridi",
+  "tm_id": "289257",
+  "tm_name": "Jon Guridi",
+  "reason": "name+dob"
+ },
+ "365821": {
+  "team": "243",
+  "name": "Isaac Romero",
+  "tm_id": "687609",
+  "tm_name": "Isaac Romero",
+  "reason": "name+dob"
+ },
+ "254270": {
+  "team": "243",
+  "name": "Chidera Ejuke",
+  "tm_id": "500067",
+  "tm_name": "Chidera Ejuke",
+  "reason": "name+dob"
+ },
+ "304213": {
+  "team": "243",
+  "name": "Arouna Sangante",
+  "tm_id": "768380",
+  "tm_name": "Arouna Sangante",
+  "reason": "name+dob"
+ },
+ "323033": {
+  "team": "243",
+  "name": "Lucas Stassin",
+  "tm_id": "655012",
+  "tm_name": "Lucas Stassin",
+  "reason": "name+dob"
+ },
+ "258923": {
+  "team": "243",
+  "name": "Giorgi Kochorashvili",
+  "tm_id": "405564",
+  "tm_name": "Giorgi Kochorashvili",
+  "reason": "name+dob"
+ },
+ "362874": {
+  "team": "243",
+  "name": "Fran González",
+  "tm_id": "1055220",
+  "tm_name": "Fran González",
+  "reason": "name+dob"
+ },
+ "356228": {
+  "team": "243",
+  "name": "Manu Bueno",
+  "tm_id": "766723",
+  "tm_name": "Manu Bueno",
+  "reason": "name+dob"
+ },
+ "387493": {
+  "team": "243",
+  "name": "Julio Díaz",
+  "tm_id": "945753",
+  "tm_name": "Julio Díaz",
+  "reason": "name+dob"
+ },
+ "119620": {
+  "team": "102",
+  "name": "Péter Gulácsi",
+  "tm_id": "57071",
+  "tm_name": "Péter Gulácsi",
+  "reason": "name+dob"
+ },
+ "289072": {
+  "team": "102",
+  "name": "Sergi Cardona",
+  "tm_id": "678406",
+  "tm_name": "Sergi Cardona",
+  "reason": "name+dob"
+ },
+ "337011": {
+  "team": "102",
+  "name": "Renato Veiga",
+  "tm_id": "805714",
+  "tm_name": "Renato Veiga",
+  "reason": "name+dob"
+ },
+ "368878": {
+  "team": "102",
+  "name": "Pau Navarro",
+  "tm_id": "1061336",
+  "tm_name": "Pau Navarro",
+  "reason": "name+dob"
+ },
+ "248276": {
+  "team": "102",
+  "name": "Alex Freeman",
+  "tm_id": "985806",
+  "tm_name": "Alex Freeman",
+  "reason": "name+dob"
+ },
+ "255889": {
+  "team": "102",
+  "name": "Pape Gueye",
+  "tm_id": "485963",
+  "tm_name": "Pape Gueye",
+  "reason": "name+dob"
+ },
+ "240623": {
+  "team": "102",
+  "name": "Santi Comesaña",
+  "tm_id": "380598",
+  "tm_name": "Santi Comesaña",
+  "reason": "name+dob"
+ },
+ "415438": {
+  "team": "102",
+  "name": "Carlos Macià",
+  "tm_id": "1453066",
+  "tm_name": "Carlos Macià",
+  "reason": "name+dob"
+ },
+ "210397": {
+  "team": "102",
+  "name": "Nicolas Pépé",
+  "tm_id": "343052",
+  "tm_name": "Nicolas Pépé",
+  "reason": "name+dob"
+ },
+ "300002": {
+  "team": "102",
+  "name": "Georges Mikautadze",
+  "tm_id": "729814",
+  "tm_name": "Georges Mikautadze",
+  "reason": "name+dob"
+ },
+ "156172": {
+  "team": "102",
+  "name": "Gerard Moreno",
+  "tm_id": "177467",
+  "tm_name": "Gerard Moreno",
+  "reason": "name+dob"
+ },
+ "307648": {
+  "team": "102",
+  "name": "Luiz Júnior",
+  "tm_id": "712107",
+  "tm_name": "Luiz Júnior",
+  "reason": "name+dob"
+ },
+ "271129": {
+  "team": "102",
+  "name": "Logan Costa",
+  "tm_id": "484988",
+  "tm_name": "Logan Costa",
+  "reason": "name+dob"
+ },
+ "318098": {
+  "team": "102",
+  "name": "Santiago Mouriño",
+  "tm_id": "953901",
+  "tm_name": "Santiago Mouriño",
+  "reason": "name+dob"
+ },
+ "271904": {
+  "team": "102",
+  "name": "Carlos Romero",
+  "tm_id": "709372",
+  "tm_name": "Carlos Romero",
+  "reason": "name+dob"
+ },
+ "307390": {
+  "team": "102",
+  "name": "Alberto Moleiro",
+  "tm_id": "733576",
+  "tm_name": "Alberto Moleiro",
+  "reason": "name+dob"
+ },
+ "192133": {
+  "team": "102",
+  "name": "Ayoze Pérez",
+  "tm_id": "246968",
+  "tm_name": "Ayoze Pérez",
+  "reason": "name+dob"
+ },
+ "242710": {
+  "team": "102",
+  "name": "Juan Foyth",
+  "tm_id": "480763",
+  "tm_name": "Juan Foyth",
+  "reason": "name+dob"
+ },
+ "343640": {
+  "team": "102",
+  "name": "Rubén Gómez",
+  "tm_id": "709336",
+  "tm_name": "Rubén Gómez",
+  "reason": "name+dob"
+ },
+ "294039": {
+  "team": "102",
+  "name": "Tani Oluwaseyi",
+  "tm_id": "972465",
+  "tm_name": "Tani Oluwaseyi",
+  "reason": "name+dob"
+ },
+ "410486": {
+  "team": "89",
+  "name": "Ibai Aguirre",
+  "tm_id": "1354775",
+  "tm_name": "Ibai Aguirre",
+  "reason": "name+dob"
+ },
+ "387496": {
+  "team": "89",
+  "name": "Daniel Díaz",
+  "tm_id": "937945",
+  "tm_name": "Dani Díaz",
+  "reason": "dob+surname+club"
+ },
+ "222375": {
+  "team": "93",
+  "name": "Unai Simón",
+  "tm_id": "262396",
+  "tm_name": "Unai Simón",
+  "reason": "name+dob"
+ },
+ "133768": {
+  "team": "93",
+  "name": "Yuri Berchiche",
+  "tm_id": "61812",
+  "tm_name": "Yuri Berchiche",
+  "reason": "name+dob"
+ },
+ "159317": {
+  "team": "93",
+  "name": "Aymeric Laporte",
+  "tm_id": "176553",
+  "tm_name": "Aymeric Laporte",
+  "reason": "name+dob"
+ },
+ "308254": {
+  "team": "93",
+  "name": "Aitor Paredes",
+  "tm_id": "591916",
+  "tm_name": "Aitor Paredes",
+  "reason": "name+dob"
+ },
+ "362572": {
+  "team": "93",
+  "name": "Hugo Rincón",
+  "tm_id": "834487",
+  "tm_name": "Hugo Rincón",
+  "reason": "name+dob"
+ },
+ "157708": {
+  "team": "93",
+  "name": "Iñigo Ruiz de Galarreta",
+  "tm_id": "126751",
+  "tm_name": "Iñigo Ruiz de Galarreta",
+  "reason": "name+dob"
+ },
+ "312146": {
+  "team": "93",
+  "name": "Nico Williams",
+  "tm_id": "709187",
+  "tm_name": "Nico Williams",
+  "reason": "name+dob"
+ },
+ "291616": {
+  "team": "93",
+  "name": "Oihan Sancet",
+  "tm_id": "571020",
+  "tm_name": "Oihan Sancet",
+  "reason": "name+dob"
+ },
+ "209579": {
+  "team": "93",
+  "name": "Álex Berenguer",
+  "tm_id": "338425",
+  "tm_name": "Álex Berenguer",
+  "reason": "name+dob"
+ },
+ "214412": {
+  "team": "93",
+  "name": "Iñaki Williams",
+  "tm_id": "255508",
+  "tm_name": "Iñaki Williams",
+  "reason": "name+dob"
+ },
+ "347411": {
+  "team": "93",
+  "name": "Álex Padilla",
+  "tm_id": "834483",
+  "tm_name": "Álex Padilla",
+  "reason": "name+dob"
+ },
+ "403371": {
+  "team": "93",
+  "name": "Alejandro Rego",
+  "tm_id": "834491",
+  "tm_name": "Alejandro Rego",
+  "reason": "name+dob"
+ },
+ "274016": {
+  "team": "93",
+  "name": "Dani Vivian",
+  "tm_id": "524000",
+  "tm_name": "Dani Vivian",
+  "reason": "name+dob"
+ },
+ "377792": {
+  "team": "93",
+  "name": "Mikel Jauregizar",
+  "tm_id": "938729",
+  "tm_name": "Mikel Jauregizar",
+  "reason": "name+dob"
+ },
+ "276996": {
+  "team": "93",
+  "name": "Robert Navarro",
+  "tm_id": "563137",
+  "tm_name": "Robert Navarro",
+  "reason": "name+dob"
+ },
+ "388805": {
+  "team": "93",
+  "name": "Peio Canales",
+  "tm_id": "1056966",
+  "tm_name": "Peio Canales",
+  "reason": "name+dob"
+ },
+ "333214": {
+  "team": "93",
+  "name": "Johaneko Louis Jean",
+  "tm_id": "926766",
+  "tm_name": "Johaneko Louis-Jean",
+  "reason": "name+dob"
+ },
+ "300876": {
+  "team": "93",
+  "name": "Jesús Areso",
+  "tm_id": "488626",
+  "tm_name": "Jesús Areso",
+  "reason": "name+dob"
+ },
+ "323971": {
+  "team": "93",
+  "name": "Nico Serrano",
+  "tm_id": "668183",
+  "tm_name": "Nico Serrano",
+  "reason": "name+dob"
+ },
+ "393762": {
+  "team": "93",
+  "name": "Maroan Sannadi",
+  "tm_id": "1054934",
+  "tm_name": "Maroan Sannadi",
+  "reason": "name+dob"
+ },
+ "318785": {
+  "team": "93",
+  "name": "Beñat Prados",
+  "tm_id": "625047",
+  "tm_name": "Beñat Prados",
+  "reason": "name+dob"
+ },
+ "373796": {
+  "team": "96",
+  "name": "Rúben Montero",
+  "tm_id": "948253",
+  "tm_name": "Rubén Montero",
+  "reason": "name+dob"
+ },
+ "346534": {
+  "team": "96",
+  "name": "Grégoire Swiderski",
+  "tm_id": "1063990",
+  "tm_name": "Grégoire Swiderski",
+  "reason": "name+dob"
+ },
+ "403704": {
+  "team": "97",
+  "name": "Rafa Fernández",
+  "tm_id": "929864",
+  "tm_name": "Rafa Fernández",
+  "reason": "name+dob"
+ },
+ "165334": {
+  "team": "94",
+  "name": "Stole Dimitrievski",
+  "tm_id": "165467",
+  "tm_name": "Stole Dimitrievski",
+  "reason": "name+dob"
+ },
+ "178747": {
+  "team": "94",
+  "name": "José Gayà",
+  "tm_id": "221322",
+  "tm_name": "José Gayà",
+  "reason": "name+dob"
+ },
+ "330552": {
+  "team": "94",
+  "name": "César Tárrega",
+  "tm_id": "707274",
+  "tm_name": "César Tárrega",
+  "reason": "name+dob"
+ },
+ "231603": {
+  "team": "94",
+  "name": "Pepelu",
+  "tm_id": "328480",
+  "tm_name": "Pepelu",
+  "reason": "name+dob"
+ },
+ "222661": {
+  "team": "94",
+  "name": "Pablo Maffeo",
+  "tm_id": "251876",
+  "tm_name": "Pablo Maffeo",
+  "reason": "name+dob"
+ },
+ "16340": {
+  "team": "94",
+  "name": "Javi Guerra",
+  "tm_id": "834764",
+  "tm_name": "Javi Guerra",
+  "reason": "name+dob"
+ },
+ "212185": {
+  "team": "94",
+  "name": "Guido Rodríguez",
+  "tm_id": "342385",
+  "tm_name": "Guido Rodríguez",
+  "reason": "name+dob"
+ },
+ "248681": {
+  "team": "94",
+  "name": "Filip Ugrinic",
+  "tm_id": "394236",
+  "tm_name": "Filip Ugrinic",
+  "reason": "name+dob"
+ },
+ "377768": {
+  "team": "94",
+  "name": "David Otorbi",
+  "tm_id": "1009766",
+  "tm_name": "David Otorbi",
+  "reason": "name+dob"
+ },
+ "231618": {
+  "team": "94",
+  "name": "Arnaut Danjuma",
+  "tm_id": "355861",
+  "tm_name": "Arnaut Danjuma",
+  "reason": "name+dob"
+ },
+ "280806": {
+  "team": "94",
+  "name": "Harvey Elliott",
+  "tm_id": "565822",
+  "tm_name": "Harvey Elliott",
+  "reason": "name+dob"
+ },
+ "300927": {
+  "team": "94",
+  "name": "Copete",
+  "tm_id": "520840",
+  "tm_name": "José Copete",
+  "reason": "dob+surname+club"
+ },
+ "264177": {
+  "team": "94",
+  "name": "Luis Rioja",
+  "tm_id": "278837",
+  "tm_name": "Luis Rioja",
+  "reason": "name+dob"
+ },
+ "211770": {
+  "team": "94",
+  "name": "Umar Sadiq",
+  "tm_id": "337715",
+  "tm_name": "Umar Sadiq",
+  "reason": "name+dob"
+ },
+ "419048": {
+  "team": "94",
+  "name": "Aaron Mayol",
+  "tm_id": "1515724",
+  "tm_name": "Aaron Mayol",
+  "reason": "name+club"
+ },
+ "241117": {
+  "team": "94",
+  "name": "Mouctar Diakhaby",
+  "tm_id": "346289",
+  "tm_name": "Mouctar Diakhaby",
+  "reason": "name+dob"
+ },
+ "189804": {
+  "team": "94",
+  "name": "Jesús Vázquez",
+  "tm_id": "623024",
+  "tm_name": "Jesús Vázquez",
+  "reason": "name+dob"
+ },
+ "282086": {
+  "team": "94",
+  "name": "Justin de Haas",
+  "tm_id": "420196",
+  "tm_name": "Justin de Haas",
+  "reason": "name+dob"
+ },
+ "253763": {
+  "team": "94",
+  "name": "Dani Raba",
+  "tm_id": "413262",
+  "tm_name": "Dani Raba",
+  "reason": "name+dob"
+ },
+ "324582": {
+  "team": "94",
+  "name": "Kayne Van Oevelen",
+  "tm_id": "790669",
+  "tm_name": "Kayne van Oevelen",
+  "reason": "name+dob"
+ },
+ "308728": {
+  "team": "94",
+  "name": "Arnau Martínez",
+  "tm_id": "826224",
+  "tm_name": "Arnau Martínez",
+  "reason": "name+dob"
+ },
+ "157739": {
+  "team": "94",
+  "name": "Dimitri Foulquier",
+  "tm_id": "170472",
+  "tm_name": "Dimitri Foulquier",
+  "reason": "name+dob"
+ },
+ "409380": {
+  "team": "94",
+  "name": "Aimar Blázquez",
+  "tm_id": "1254646",
+  "tm_name": "Aimar Blázquez",
+  "reason": "name+dob"
+ },
+ "388898": {
+  "team": "2922",
+  "name": "Diego Ferrer",
+  "tm_id": "1298885",
+  "tm_name": "Diego Ferrer",
+  "reason": "name+dob"
+ },
+ "415036": {
+  "team": "85",
+  "name": "Ángel Arcos",
+  "tm_id": "1064465",
+  "tm_name": "Ángel Arcos",
+  "reason": "name+dob"
+ },
+ "414292": {
+  "team": "85",
+  "name": "Andrés Antañón",
+  "tm_id": "1293040",
+  "tm_name": "Andrés Antañón",
+  "reason": "name+dob"
+ },
+ "414294": {
+  "team": "1538",
+  "name": "Pablo Rosón",
+  "tm_id": "1049278",
+  "tm_name": "Pablo Rosón",
+  "reason": "name+dob"
+ },
+ "340744": {
+  "team": "1538",
+  "name": "Alejandro Primo",
+  "tm_id": "939445",
+  "tm_name": "Álex Primo",
+  "reason": "dob+surname+club"
+ },
+ "359158": {
+  "team": "367",
+  "name": "Luca Gunter",
+  "tm_id": "888637",
+  "tm_name": "Luca Gunter",
+  "reason": "name+dob"
+ },
+ "243578": {
+  "team": "366",
+  "name": "Jenson Arron Jones",
+  "tm_id": "990997",
+  "tm_name": "Jenson Jones",
+  "reason": "dob+surname+club"
+ },
+ "236211": {
+  "team": "366",
+  "name": "Jack Whittaker",
+  "tm_id": "1018830",
+  "tm_name": "Jack Whittaker",
+  "reason": "name+dob"
+ },
+ "323790": {
+  "team": "132",
+  "name": "Jonas Urbig",
+  "tm_id": "607720",
+  "tm_name": "Jonas Urbig",
+  "reason": "name+dob"
+ },
+ "236721": {
+  "team": "132",
+  "name": "Alphonso Davies",
+  "tm_id": "424204",
+  "tm_name": "Alphonso Davies",
+  "reason": "name+dob"
+ },
+ "222793": {
+  "team": "132",
+  "name": "Dayot Upamecano",
+  "tm_id": "344695",
+  "tm_name": "Dayot Upamecano",
+  "reason": "name+dob"
+ },
+ "188052": {
+  "team": "132",
+  "name": "Jonathan Tah",
+  "tm_id": "196357",
+  "tm_name": "Jonathan Tah",
+  "reason": "name+dob"
+ },
+ "276329": {
+  "team": "132",
+  "name": "Josip Stanisic",
+  "tm_id": "483046",
+  "tm_name": "Josip Stanisic",
+  "reason": "name+dob"
+ },
+ "190161": {
+  "team": "132",
+  "name": "Joshua Kimmich",
+  "tm_id": "161056",
+  "tm_name": "Joshua Kimmich",
+  "reason": "name+dob"
+ },
+ "359370": {
+  "team": "132",
+  "name": "Aleksandar Pavlovic",
+  "tm_id": "792380",
+  "tm_name": "Aleksandar Pavlovic",
+  "reason": "name+dob"
+ },
+ "257390": {
+  "team": "132",
+  "name": "Luis Díaz",
+  "tm_id": "480692",
+  "tm_name": "Luis Díaz",
+  "reason": "name+dob"
+ },
+ "402841": {
+  "team": "132",
+  "name": "Lennart Karl",
+  "tm_id": "1075147",
+  "tm_name": "Lennart Karl",
+  "reason": "name+dob"
+ },
+ "286831": {
+  "team": "132",
+  "name": "Michael Olise",
+  "tm_id": "566723",
+  "tm_name": "Michael Olise",
+  "reason": "name+dob"
+ },
+ "142200": {
+  "team": "132",
+  "name": "Harry Kane",
+  "tm_id": "132098",
+  "tm_name": "Harry Kane",
+  "reason": "name+dob"
+ },
+ "157688": {
+  "team": "132",
+  "name": "Kim Min-Jae",
+  "tm_id": "503482",
+  "tm_name": "Min-jae Kim",
+  "reason": "dob+surname+club"
+ },
+ "120829": {
+  "team": "132",
+  "name": "Nathaniel Brown",
+  "tm_id": "691892",
+  "tm_name": "Nathaniel Brown",
+  "reason": "name+dob"
+ },
+ "324660": {
+  "team": "132",
+  "name": "Tom Bischof",
+  "tm_id": "822959",
+  "tm_name": "Tom Bischof",
+  "reason": "name+dob"
+ },
+ "178980": {
+  "team": "132",
+  "name": "Serge Gnabry",
+  "tm_id": "159471",
+  "tm_name": "Serge Gnabry",
+  "reason": "name+dob"
+ },
+ "417373": {
+  "team": "132",
+  "name": "Maycon Cardozo",
+  "tm_id": "1352339",
+  "tm_name": "Maycon Cardozo",
+  "reason": "name+dob"
+ },
+ "97111": {
+  "team": "132",
+  "name": "Hiroki Ito",
+  "tm_id": "353892",
+  "tm_name": "Hiroki Ito",
+  "reason": "name+dob"
+ },
+ "113733": {
+  "team": "132",
+  "name": "Sven Ulreich",
+  "tm_id": "40680",
+  "tm_name": "Sven Ulreich",
+  "reason": "name+dob"
+ },
+ "405585": {
+  "team": "132",
+  "name": "David Daiber",
+  "tm_id": "1118495",
+  "tm_name": "David Santos Daiber",
+  "reason": "dob+surname+club"
+ },
+ "409016": {
+  "team": "132",
+  "name": "Bara Sapoko Ndiaye",
+  "tm_id": "1497653",
+  "tm_name": "Bara Sapoko Ndiaye",
+  "reason": "name+dob"
+ },
+ "287225": {
+  "team": "132",
+  "name": "Sacha Boey",
+  "tm_id": "475413",
+  "tm_name": "Sacha Boey",
+  "reason": "name+dob"
+ },
+ "228507": {
+  "team": "3841",
+  "name": "Finn Dahmen",
+  "tm_id": "251299",
+  "tm_name": "Finn Dahmen",
+  "reason": "name+dob"
+ },
+ "297165": {
+  "team": "3841",
+  "name": "Chrislain Matsima",
+  "tm_id": "569383",
+  "tm_name": "Chrislain Matsima",
+  "reason": "name+dob"
+ },
+ "266657": {
+  "team": "3841",
+  "name": "Yannik Keitel",
+  "tm_id": "342039",
+  "tm_name": "Yannik Keitel",
+  "reason": "name+dob"
+ },
+ "399214": {
+  "team": "3841",
+  "name": "Hennes Behrens",
+  "tm_id": "829838",
+  "tm_name": "Hennes Behrens",
+  "reason": "name+dob"
+ },
+ "308908": {
+  "team": "3841",
+  "name": "Fabian Rieder",
+  "tm_id": "507341",
+  "tm_name": "Fabian Rieder",
+  "reason": "name+dob"
+ },
+ "282885": {
+  "team": "3841",
+  "name": "Han-Noah Massengo",
+  "tm_id": "536508",
+  "tm_name": "Han-Noah Massengo",
+  "reason": "name+dob"
+ },
+ "207623": {
+  "team": "3841",
+  "name": "Marius Wolf",
+  "tm_id": "193900",
+  "tm_name": "Marius Wolf",
+  "reason": "name+dob"
+ },
+ "306928": {
+  "team": "3841",
+  "name": "Robin Fellhauer",
+  "tm_id": "264960",
+  "tm_name": "Robin Fellhauer",
+  "reason": "name+dob"
+ },
+ "146804": {
+  "team": "3841",
+  "name": "Michael Gregoritsch",
+  "tm_id": "120205",
+  "tm_name": "Michael Gregoritsch",
+  "reason": "name+dob"
+ },
+ "370703": {
+  "team": "3841",
+  "name": "Juma Bah",
+  "tm_id": "1121298",
+  "tm_name": "Juma Bah",
+  "reason": "name+dob"
+ },
+ "228503": {
+  "team": "3841",
+  "name": "Alexis Claude-Maurice",
+  "tm_id": "384593",
+  "tm_name": "Alexis Claude-Maurice",
+  "reason": "name+dob"
+ },
+ "333837": {
+  "team": "3841",
+  "name": "Anton Kade",
+  "tm_id": "654234",
+  "tm_name": "Anton Kade",
+  "reason": "name+dob"
+ },
+ "416416": {
+  "team": "3841",
+  "name": "Tim Schnitzer",
+  "tm_id": "1162968",
+  "tm_name": "Tim Schnitzer",
+  "reason": "name+dob"
+ },
+ "406851": {
+  "team": "3841",
+  "name": "Uchenna Ogundu",
+  "tm_id": "1309324",
+  "tm_name": "Uchenna Ogundu",
+  "reason": "name+dob"
+ },
+ "333400": {
+  "team": "3841",
+  "name": "Arijon Ibrahimovic",
+  "tm_id": "744728",
+  "tm_name": "Arijon Ibrahimovic",
+  "reason": "name+dob"
+ },
+ "140624": {
+  "team": "3841",
+  "name": "Jeffrey Gouweleeuw",
+  "tm_id": "106405",
+  "tm_name": "Jeffrey Gouweleeuw",
+  "reason": "name+dob"
+ },
+ "359207": {
+  "team": "3841",
+  "name": "Mert Kömür",
+  "tm_id": "777005",
+  "tm_name": "Mert Kömür",
+  "reason": "name+dob"
+ },
+ "322693": {
+  "team": "3841",
+  "name": "Nediljko Labrovic",
+  "tm_id": "610190",
+  "tm_name": "Nediljko Labrovic",
+  "reason": "name+dob"
+ },
+ "332689": {
+  "team": "3841",
+  "name": "Rodrigo Ribeiro",
+  "tm_id": "726701",
+  "tm_name": "Rodrigo Ribeiro",
+  "reason": "name+dob"
+ },
+ "418789": {
+  "team": "7911",
+  "name": "Valentin Lässig",
+  "tm_id": "553539",
+  "tm_name": "Valentin Lässig",
+  "reason": "name+dob"
+ },
+ "282646": {
+  "team": "137",
+  "name": "Karl Hein",
+  "tm_id": "493513",
+  "tm_name": "Karl Hein",
+  "reason": "name+dob"
+ },
+ "282388": {
+  "team": "137",
+  "name": "Olivier Deman",
+  "tm_id": "621802",
+  "tm_name": "Olivier Deman",
+  "reason": "name+dob"
+ },
+ "275844": {
+  "team": "137",
+  "name": "Amos Pieper",
+  "tm_id": "334221",
+  "tm_name": "Amos Pieper",
+  "reason": "name+dob"
+ },
+ "232477": {
+  "team": "137",
+  "name": "Marco Friedl",
+  "tm_id": "156990",
+  "tm_name": "Marco Friedl",
+  "reason": "name+dob"
+ },
+ "334374": {
+  "team": "137",
+  "name": "Arthur",
+  "tm_id": "977464",
+  "tm_name": "Arthur",
+  "reason": "name+dob"
+ },
+ "261363": {
+  "team": "137",
+  "name": "Ludovit Reis",
+  "tm_id": "490884",
+  "tm_name": "Ludovit Reis",
+  "reason": "name+dob"
+ },
+ "297292": {
+  "team": "137",
+  "name": "Youri Regeer",
+  "tm_id": "559324",
+  "tm_name": "Youri Regeer",
+  "reason": "name+dob"
+ },
+ "305853": {
+  "team": "137",
+  "name": "Marco Grüll",
+  "tm_id": "391766",
+  "tm_name": "Marco Grüll",
+  "reason": "name+dob"
+ },
+ "371689": {
+  "team": "137",
+  "name": "Chuki",
+  "tm_id": "926763",
+  "tm_name": "Chuki",
+  "reason": "name+dob"
+ },
+ "312112": {
+  "team": "137",
+  "name": "Eren Dinkci",
+  "tm_id": "645774",
+  "tm_name": "Eren Dinkçi",
+  "reason": "name+dob"
+ },
+ "170257": {
+  "team": "137",
+  "name": "Niclas Füllkrug",
+  "tm_id": "75489",
+  "tm_name": "Niclas Füllkrug",
+  "reason": "name+dob"
+ },
+ "399865": {
+  "team": "137",
+  "name": "Mick Schmetgens",
+  "tm_id": "1045986",
+  "tm_name": "Mick Schmetgens",
+  "reason": "name+dob"
+ },
+ "305821": {
+  "team": "137",
+  "name": "Oskar Wójcik",
+  "tm_id": "821350",
+  "tm_name": "Oskar Wójcik",
+  "reason": "name+dob"
+ },
+ "270389": {
+  "team": "137",
+  "name": "Senne Lynen",
+  "tm_id": "338668",
+  "tm_name": "Senne Lynen",
+  "reason": "name+dob"
+ },
+ "340639": {
+  "team": "137",
+  "name": "Justin Njinmah",
+  "tm_id": "596153",
+  "tm_name": "Justin Njinmah",
+  "reason": "name+dob"
+ },
+ "186026": {
+  "team": "137",
+  "name": "Niklas Stark",
+  "tm_id": "162434",
+  "tm_name": "Niklas Stark",
+  "reason": "name+dob"
+ },
+ "234153": {
+  "team": "137",
+  "name": "Cedric Itten",
+  "tm_id": "243856",
+  "tm_name": "Cedric Itten",
+  "reason": "name+dob"
+ },
+ "419946": {
+  "team": "137",
+  "name": "Mats Heitmann",
+  "tm_id": "1032924",
+  "tm_name": "Mats Heitmann",
+  "reason": "name+dob"
+ },
+ "195082": {
+  "team": "137",
+  "name": "Alexander Schlager",
+  "tm_id": "186374",
+  "tm_name": "Alexander Schlager",
+  "reason": "name+dob"
+ },
+ "279961": {
+  "team": "137",
+  "name": "Felix Agu",
+  "tm_id": "393512",
+  "tm_name": "Felix Agu",
+  "reason": "name+dob"
+ },
+ "206114": {
+  "team": "2950",
+  "name": "Robin Zentner",
+  "tm_id": "160963",
+  "tm_name": "Robin Zentner",
+  "reason": "name+dob"
+ },
+ "238906": {
+  "team": "2950",
+  "name": "Stefan Posch",
+  "tm_id": "223974",
+  "tm_name": "Stefan Posch",
+  "reason": "name+dob"
+ },
+ "399746": {
+  "team": "2950",
+  "name": "Fabio Gruber",
+  "tm_id": "594731",
+  "tm_name": "Fabio Gruber",
+  "reason": "name+dob"
+ },
+ "154603": {
+  "team": "2950",
+  "name": "Danny da Costa",
+  "tm_id": "85906",
+  "tm_name": "Danny da Costa",
+  "reason": "name+dob"
+ },
+ "239574": {
+  "team": "2950",
+  "name": "Phillipp Mwene",
+  "tm_id": "127573",
+  "tm_name": "Phillipp Mwene",
+  "reason": "name+dob"
+ },
+ "210818": {
+  "team": "2950",
+  "name": "Nadiem Amiri",
+  "tm_id": "232454",
+  "tm_name": "Nadiem Amiri",
+  "reason": "name+dob"
+ },
+ "134103": {
+  "team": "2950",
+  "name": "Lee Jae-Sung",
+  "tm_id": "314398",
+  "tm_name": "Jae-sung Lee",
+  "reason": "dob+surname+club"
+ },
+ "357030": {
+  "team": "2950",
+  "name": "Kaishu Sano",
+  "tm_id": "643574",
+  "tm_name": "Kaishu Sano",
+  "reason": "name+dob"
+ },
+ "241297": {
+  "team": "2950",
+  "name": "Anthony Caci",
+  "tm_id": "453016",
+  "tm_name": "Anthony Caci",
+  "reason": "name+dob"
+ },
+ "234376": {
+  "team": "2950",
+  "name": "Phillip Tietz",
+  "tm_id": "288340",
+  "tm_name": "Phillip Tietz",
+  "reason": "name+dob"
+ },
+ "195027": {
+  "team": "2950",
+  "name": "Sheraldo Becker",
+  "tm_id": "188888",
+  "tm_name": "Sheraldo Becker",
+  "reason": "name+dob"
+ },
+ "290398": {
+  "team": "2950",
+  "name": "Eric Martel",
+  "tm_id": "597000",
+  "tm_name": "Eric Martel",
+  "reason": "name+dob"
+ },
+ "175905": {
+  "team": "2950",
+  "name": "Silvan Widmer",
+  "tm_id": "168989",
+  "tm_name": "Silvan Widmer",
+  "reason": "name+dob"
+ },
+ "144620": {
+  "team": "2950",
+  "name": "Stefan Bell",
+  "tm_id": "82350",
+  "tm_name": "Stefan Bell",
+  "reason": "name+dob"
+ },
+ "333646": {
+  "team": "2950",
+  "name": "Sota Kawasaki",
+  "tm_id": "733371",
+  "tm_name": "Sota Kawasaki",
+  "reason": "name+dob"
+ },
+ "307282": {
+  "team": "2950",
+  "name": "Paul Nebel",
+  "tm_id": "503160",
+  "tm_name": "Paul Nebel",
+  "reason": "name+dob"
+ },
+ "267798": {
+  "team": "2950",
+  "name": "Lennard Maloney",
+  "tm_id": "392710",
+  "tm_name": "Lennard Maloney",
+  "reason": "name+dob"
+ },
+ "307515": {
+  "team": "2950",
+  "name": "Benedict Hollerbach",
+  "tm_id": "453870",
+  "tm_name": "Benedict Hollerbach",
+  "reason": "name+dob"
+ },
+ "156416": {
+  "team": "2950",
+  "name": "Alexander Schwolow",
+  "tm_id": "93763",
+  "tm_name": "Alexander Schwolow",
+  "reason": "name+dob"
+ },
+ "409052": {
+  "team": "110",
+  "name": "Leonardo Bovo",
+  "tm_id": "884228",
+  "tm_name": "Leonardo Bovo",
+  "reason": "name+dob"
+ },
+ "407906": {
+  "team": "103",
+  "name": "Matteo Pittarella",
+  "tm_id": "1185980",
+  "tm_name": "Matteo Pittarella",
+  "reason": "name+dob"
+ },
+ "414987": {
+  "team": "103",
+  "name": "Emanuele Borsani",
+  "tm_id": "1301514",
+  "tm_name": "Emanuele Borsani",
+  "reason": "name+dob"
+ },
+ "422244": {
+  "team": "2572",
+  "name": "Riccardo Cassano",
+  "tm_id": "1433289",
+  "tm_name": "Riccardo Cassano",
+  "reason": "name+club"
+ },
+ "421471": {
+  "team": "105",
+  "name": "Piotr Pardel",
+  "tm_id": "970683",
+  "tm_name": "Piotr Pardel",
+  "reason": "name+dob"
+ },
+ "228707": {
+  "team": "176",
+  "name": "Jeffrey de Lange",
+  "tm_id": "315253",
+  "tm_name": "Jeffrey de Lange",
+  "reason": "name+dob"
+ },
+ "159051": {
+  "team": "176",
+  "name": "Emerson",
+  "tm_id": "181778",
+  "tm_name": "Emerson",
+  "reason": "name+dob"
+ },
+ "307115": {
+  "team": "176",
+  "name": "CJ Egan-Riley",
+  "tm_id": "581669",
+  "tm_name": "CJ Egan-Riley",
+  "reason": "name+dob"
+ },
+ "245243": {
+  "team": "176",
+  "name": "Nayef Aguerd",
+  "tm_id": "361914",
+  "tm_name": "Nayef Aguerd",
+  "reason": "name+dob"
+ },
+ "266027": {
+  "team": "176",
+  "name": "Timothy Weah",
+  "tm_id": "370846",
+  "tm_name": "Timothy Weah",
+  "reason": "name+dob"
+ },
+ "159543": {
+  "team": "176",
+  "name": "Pierre-Emile Højbjerg",
+  "tm_id": "167799",
+  "tm_name": "Pierre-Emile Højbjerg",
+  "reason": "name+dob"
+ },
+ "343114": {
+  "team": "176",
+  "name": "Tochukwu Nnadi",
+  "tm_id": "920470",
+  "tm_name": "Tochukwu Nnadi",
+  "reason": "name+dob"
+ },
+ "289114": {
+  "team": "176",
+  "name": "Igor Paixão",
+  "tm_id": "653610",
+  "tm_name": "Igor Paixão",
+  "reason": "name+dob"
+ },
+ "277525": {
+  "team": "176",
+  "name": "Himad Abdelli",
+  "tm_id": "592979",
+  "tm_name": "Himad Abdelli",
+  "reason": "name+dob"
+ },
+ "238917": {
+  "team": "176",
+  "name": "Amine Harit",
+  "tm_id": "372711",
+  "tm_name": "Amine Harit",
+  "reason": "name+dob"
+ },
+ "259743": {
+  "team": "176",
+  "name": "Amine Gouiri",
+  "tm_id": "418659",
+  "tm_name": "Amine Gouiri",
+  "reason": "name+dob"
+ },
+ "389351": {
+  "team": "176",
+  "name": "Alexi Koum",
+  "tm_id": "955449",
+  "tm_name": "Alexi Koum",
+  "reason": "name+dob"
+ },
+ "280650": {
+  "team": "176",
+  "name": "Théo Vermot",
+  "tm_id": "620912",
+  "tm_name": "Théo Vermot",
+  "reason": "name+dob"
+ },
+ "384005": {
+  "team": "176",
+  "name": "Keyliane Abdallah",
+  "tm_id": "1183719",
+  "tm_name": "Keyliane Abdallah",
+  "reason": "name+dob"
+ },
+ "178760": {
+  "team": "176",
+  "name": "Neal Maupay",
+  "tm_id": "217115",
+  "tm_name": "Neal Maupay",
+  "reason": "name+dob"
+ },
+ "152270": {
+  "team": "176",
+  "name": "Geoffrey Kondogbia",
+  "tm_id": "127189",
+  "tm_name": "Geoffrey Kondogbia",
+  "reason": "name+dob"
+ },
+ "421851": {
+  "team": "176",
+  "name": "Nouhoum Kamissoko",
+  "tm_id": "1164662",
+  "tm_name": "Nouhoum Kamissoko",
+  "reason": "name+dob"
+ },
+ "422095": {
+  "team": "176",
+  "name": "Kelyann Bezahaf",
+  "tm_id": "1183715",
+  "tm_name": "Kelyann Bezahaf",
+  "reason": "name+dob"
+ },
+ "324960": {
+  "team": "176",
+  "name": "Bamo Meïté",
+  "tm_id": "807165",
+  "tm_name": "Bamo Meïté",
+  "reason": "name+dob"
+ },
+ "221278": {
+  "team": "167",
+  "name": "Dominik Greif",
+  "tm_id": "316884",
+  "tm_name": "Dominik Greif",
+  "reason": "name+dob"
+ },
+ "285088": {
+  "team": "167",
+  "name": "Abner",
+  "tm_id": "646402",
+  "tm_name": "Abner",
+  "reason": "name+dob"
+ },
+ "320945": {
+  "team": "167",
+  "name": "Felix Bacher",
+  "tm_id": "394134",
+  "tm_name": "Felix Bacher",
+  "reason": "name+dob"
+ },
+ "213181": {
+  "team": "167",
+  "name": "Moussa Niakhaté",
+  "tm_id": "291200",
+  "tm_name": "Moussa Niakhaté",
+  "reason": "name+dob"
+ },
+ "370758": {
+  "team": "167",
+  "name": "Zachary Athekame",
+  "tm_id": "990637",
+  "tm_name": "Zachary Athekame",
+  "reason": "name+dob"
+ },
+ "192060": {
+  "team": "167",
+  "name": "Corentin Tolisso",
+  "tm_id": "190393",
+  "tm_name": "Corentin Tolisso",
+  "reason": "name+dob"
+ },
+ "303308": {
+  "team": "167",
+  "name": "Tanner Tessmann",
+  "tm_id": "670096",
+  "tm_name": "Tanner Tessmann",
+  "reason": "name+dob"
+ },
+ "290401": {
+  "team": "167",
+  "name": "Mads Bidstrup",
+  "tm_id": "462832",
+  "tm_name": "Mads Bidstrup",
+  "reason": "name+dob"
+ },
+ "265953": {
+  "team": "167",
+  "name": "Keito Nakamura",
+  "tm_id": "405397",
+  "tm_name": "Keito Nakamura",
+  "reason": "name+dob"
+ },
+ "408345": {
+  "team": "167",
+  "name": "Khalis Merah",
+  "tm_id": "1187942",
+  "tm_name": "Khalis Merah",
+  "reason": "name+dob"
+ },
+ "333310": {
+  "team": "167",
+  "name": "Ernest Nuamah",
+  "tm_id": "955070",
+  "tm_name": "Ernest Nuamah",
+  "reason": "name+dob"
+ },
+ "301354": {
+  "team": "167",
+  "name": "Ruben Kluivert",
+  "tm_id": "578421",
+  "tm_name": "Ruben Kluivert",
+  "reason": "name+dob"
+ },
+ "365562": {
+  "team": "167",
+  "name": "Noah Nartey",
+  "tm_id": "802515",
+  "tm_name": "Noah Nartey",
+  "reason": "name+dob"
+ },
+ "379066": {
+  "team": "167",
+  "name": "Kail Boudache",
+  "tm_id": "1097113",
+  "tm_name": "Kaïl Boudache",
+  "reason": "name+dob"
+ },
+ "403842": {
+  "team": "167",
+  "name": "Rémi Himbert",
+  "tm_id": "1200423",
+  "tm_name": "Rémi Himbert",
+  "reason": "name+dob"
+ },
+ "145190": {
+  "team": "167",
+  "name": "Nicolás Tagliafico",
+  "tm_id": "131225",
+  "tm_name": "Nicolás Tagliafico",
+  "reason": "name+dob"
+ },
+ "415054": {
+  "team": "167",
+  "name": "Adil Hamdani",
+  "tm_id": "1301102",
+  "tm_name": "Adil Hamdani",
+  "reason": "name+dob"
+ },
+ "403110": {
+  "team": "167",
+  "name": "Noham Kamara",
+  "tm_id": "1275040",
+  "tm_name": "Noham Kamara",
+  "reason": "name+dob"
+ },
+ "419943": {
+  "team": "167",
+  "name": "Steeve Kango",
+  "tm_id": "1119391",
+  "tm_name": "Steeve Kango",
+  "reason": "name+dob"
+ },
+ "341375": {
+  "team": "167",
+  "name": "Julien Duranville",
+  "tm_id": "819215",
+  "tm_name": "Julien Duranville",
+  "reason": "name+dob"
+ },
+ "409480": {
+  "team": "273",
+  "name": "Lucas Leaudais",
+  "tm_id": "1180573",
+  "tm_name": "Lucas Leaudais",
+  "reason": "name+dob"
+ },
+ "388421": {
+  "team": "6997",
+  "name": "Ibrahim Kanté",
+  "tm_id": "1131159",
+  "tm_name": "Ibrahim Yayiya Kanté",
+  "reason": "dob+surname+club"
+ },
+ "304256": {
+  "team": "180",
+  "name": "Filip Jørgensen",
+  "tm_id": "585323",
+  "tm_name": "Filip Jørgensen",
+  "reason": "name+dob"
+ },
+ "377782": {
+  "team": "180",
+  "name": "Oso",
+  "tm_id": "1032280",
+  "tm_name": "Oso",
+  "reason": "name+dob"
+ },
+ "224074": {
+  "team": "180",
+  "name": "Karim Coulibaly",
+  "tm_id": "1084638",
+  "tm_name": "Karim Coulibaly",
+  "reason": "name+dob"
+ },
+ "362926": {
+  "team": "180",
+  "name": "Jeyland Mitchell",
+  "tm_id": "856068",
+  "tm_name": "Jeyland Mitchell",
+  "reason": "name+dob"
+ },
+ "374221": {
+  "team": "180",
+  "name": "Genesis Antwi",
+  "tm_id": "1045121",
+  "tm_name": "Genesis Antwi",
+  "reason": "name+dob"
+ },
+ "378491": {
+  "team": "180",
+  "name": "Samir El Mourabet",
+  "tm_id": "1130514",
+  "tm_name": "Samir El Mourabet",
+  "reason": "name+dob"
+ },
+ "348301": {
+  "team": "180",
+  "name": "Martial Godo",
+  "tm_id": "992686",
+  "tm_name": "Martial Godo",
+  "reason": "name+dob"
+ },
+ "303787": {
+  "team": "180",
+  "name": "Sebastian Nanasi",
+  "tm_id": "579928",
+  "tm_name": "Sebastian Nanasi",
+  "reason": "name+dob"
+ },
+ "379012": {
+  "team": "180",
+  "name": "Gessime Yassine",
+  "tm_id": "1151929",
+  "tm_name": "Gessime Yassine",
+  "reason": "name+dob"
+ },
+ "362794": {
+  "team": "180",
+  "name": "Conrad Harder",
+  "tm_id": "807386",
+  "tm_name": "Conrad Harder",
+  "reason": "name+dob"
+ },
+ "359934": {
+  "team": "180",
+  "name": "Lucas Høgsberg",
+  "tm_id": "926978",
+  "tm_name": "Lucas Høgsberg",
+  "reason": "name+dob"
+ },
+ "418506": {
+  "team": "180",
+  "name": "Tyrese Noubissie",
+  "tm_id": "1170718",
+  "tm_name": "Tyrese Noubissie",
+  "reason": "name+dob"
+ },
+ "380238": {
+  "team": "180",
+  "name": "Benjamin Brantlind",
+  "tm_id": "1172441",
+  "tm_name": "Benjamin Brantlind",
+  "reason": "name+dob"
+ },
+ "335877": {
+  "team": "180",
+  "name": "Mateo Del Blanco",
+  "tm_id": "984529",
+  "tm_name": "Mateo Del Blanco",
+  "reason": "name+dob"
+ },
+ "418786": {
+  "team": "180",
+  "name": "Yoann Becker",
+  "tm_id": "1338830",
+  "tm_name": "Yoann Becker",
+  "reason": "name+dob"
+ },
+ "371556": {
+  "team": "180",
+  "name": "Yaya Diémé",
+  "tm_id": "1133733",
+  "tm_name": "Yaya Diémé",
+  "reason": "name+dob"
+ },
+ "331082": {
+  "team": "180",
+  "name": "Omari Kellyman",
+  "tm_id": "926135",
+  "tm_name": "Omari Kellyman",
+  "reason": "name+dob"
+ },
+ "368325": {
+  "team": "180",
+  "name": "Diogo Sousa",
+  "tm_id": "937729",
+  "tm_name": "Diogo Sousa",
+  "reason": "name+dob"
+ },
+ "159312": {
+  "team": "172",
+  "name": "Paul Nardi",
+  "tm_id": "189744",
+  "tm_name": "Paul Nardi",
+  "reason": "name+dob"
+ },
+ "229524": {
+  "team": "172",
+  "name": "Axel Tuanzebe",
+  "tm_id": "342046",
+  "tm_name": "Axel Tuanzebe",
+  "reason": "name+dob"
+ },
+ "302862": {
+  "team": "172",
+  "name": "Sinaly Diomande",
+  "tm_id": "702441",
+  "tm_name": "Sinaly Diomandé",
+  "reason": "name+dob"
+ },
+ "362476": {
+  "team": "172",
+  "name": "Christ Makosso",
+  "tm_id": "1113528",
+  "tm_name": "Christ Makosso",
+  "reason": "name+dob"
+ },
+ "310134": {
+  "team": "172",
+  "name": "Fredrik Oppegard",
+  "tm_id": "539665",
+  "tm_name": "Fredrik Oppegård",
+  "reason": "name+dob"
+ },
+ "297775": {
+  "team": "172",
+  "name": "Naouirou Ahamada",
+  "tm_id": "538971",
+  "tm_name": "Naouirou Ahamada",
+  "reason": "name+dob"
+ },
+ "323722": {
+  "team": "172",
+  "name": "Kévin Danois",
+  "tm_id": "743496",
+  "tm_name": "Kévin Danois",
+  "reason": "name+dob"
+ },
+ "335320": {
+  "team": "172",
+  "name": "Lamine Sy",
+  "tm_id": "796865",
+  "tm_name": "Lamine Sy",
+  "reason": "name+dob"
+ },
+ "307159": {
+  "team": "172",
+  "name": "Pierre Ekwah",
+  "tm_id": "538994",
+  "tm_name": "Pierre Ekwah",
+  "reason": "name+dob"
+ },
+ "359360": {
+  "team": "172",
+  "name": "Arthur Piedfort",
+  "tm_id": "775981",
+  "tm_name": "Arthur Piedfort",
+  "reason": "name+dob"
+ },
+ "293347": {
+  "team": "172",
+  "name": "Cameron Archer",
+  "tm_id": "533662",
+  "tm_name": "Cameron Archer",
+  "reason": "name+dob"
+ },
+ "321097": {
+  "team": "172",
+  "name": "Bryan Okoh",
+  "tm_id": "539795",
+  "tm_name": "Bryan Okoh",
+  "reason": "name+dob"
+ },
+ "416458": {
+  "team": "172",
+  "name": "Lamfia Dioubaté",
+  "tm_id": "1291922",
+  "tm_name": "Lamfia Dioubaté",
+  "reason": "name+dob"
+ },
+ "392126": {
+  "team": "172",
+  "name": "Aristide Zossou",
+  "tm_id": "1310513",
+  "tm_name": "Aristide Zossou",
+  "reason": "name+dob"
+ },
+ "349185": {
+  "team": "172",
+  "name": "Remy Labeau Lascary",
+  "tm_id": "917778",
+  "tm_name": "Rémy Labeau Lascary",
+  "reason": "name+dob"
+ },
+ "415461": {
+  "team": "172",
+  "name": "Mamoudou Cissokho",
+  "tm_id": "1367596",
+  "tm_name": "Mamoudou Cissokho",
+  "reason": "name+dob"
+ },
+ "309638": {
+  "team": "172",
+  "name": "Marvin Senaya",
+  "tm_id": "830890",
+  "tm_name": "Marvin Senaya",
+  "reason": "name+dob"
+ },
+ "344520": {
+  "team": "172",
+  "name": "Clément Akpa",
+  "tm_id": "806793",
+  "tm_name": "Clément Akpa",
+  "reason": "name+dob"
+ },
+ "403125": {
+  "team": "172",
+  "name": "Telli Siwe",
+  "tm_id": "1091353",
+  "tm_name": "Telli Siwe",
+  "reason": "name+dob"
+ },
+ "415742": {
+  "team": "243",
+  "name": "Iker Ortín",
+  "tm_id": "803003",
+  "tm_name": "Iker Muñoz",
+  "reason": "dob+club"
+ },
+ "302793": {
+  "team": "3841",
+  "name": "Seol Young-Woo",
+  "tm_id": "639414",
+  "tm_name": "Young-woo Seol",
+  "reason": "dob+surname"
+ },
+ "300961": {
+  "team": "2950",
+  "name": "Ransford-Yeboah Königsdörffer",
+  "tm_id": "470038",
+  "tm_name": "Ransford Königsdörffer",
+  "reason": "dob+surname"
+ },
+ "362971": {
+  "team": "167",
+  "name": "Justin Bengui Joao",
+  "tm_id": "802986",
+  "tm_name": "Justin Bengui",
+  "reason": "dob+surname"
+ },
+ "371973": {
+  "team": "180",
+  "name": "Milosz Piekutowski",
+  "tm_id": "965043",
+  "tm_name": "Miłosz Piekutowski",
+  "reason": "dob+surname"
+ },
+ "353378": {
+  "team": "180",
+  "name": "Pape Diop",
+  "tm_id": "949113",
+  "tm_name": "Pape Demba Diop",
+  "reason": "dob+surname"
+ }
+}
