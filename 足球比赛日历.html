@@ -1668,8 +1668,8 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
       <div class="section-head">
         <div>
           <div class="section-kicker">Team hub · 八选一折叠</div>
-          <h2>排名、阵容、球员雷达、俱乐部雷达、信息、数据、动态、赛程，想看哪个点开哪个。</h2>
-          <p class="section-lead">八个模块并列收起，初始不铺开长内容。<strong>点击任一模块展开对应内容</strong>，再点一次收起或直接切换另一模块；切换主队后自动回到八项折叠状态。</p>
+          <h2>想看哪个，点开哪个。</h2>
+          <p class="section-lead">点击展开，再点收起；切换主队后自动折叠。</p>
         </div>
       </div>
       <div class="module-options" id="moduleOptions" role="tablist" aria-label="选择要展开的主队模块">
@@ -3982,7 +3982,7 @@ window.__startMatchdaySiu = () => {
     const home = getHomeTeam();
     const rm = $('#moduleRankMeta'), sm = $('#moduleSquadMeta'), hm = $('#moduleHotMeta'), tm = $('#moduleScheduleMeta'), dm = $('#moduleTeamMeta'), cm = $('#moduleClubMeta');
     const crm = $('#moduleClubRadarMeta');
-    if (rm) rm.textContent = '西甲·英超·德甲·意甲·法甲·欧冠';
+    if (rm) rm.textContent = '西甲·英超·德甲·意甲·法甲·欧冠·英冠';
     if (tm) tm.textContent = `五大联赛 + 欧冠 · ${scoped.length} 场`;
     if (!home) {
       if (sm) sm.textContent = '先选择主队 · 常用首发 / 上一场';
@@ -5889,7 +5889,7 @@ window.__startMatchdaySiu = () => {
 
   // 方便自动化验证与二次开发读取只读状态；不参与日常界面逻辑。
   window.FootballCalendar = {
-    version: '4.18.0',
+    version: '4.18.1',
     getState: () => ({...state}),
     getHomeTeam: () => { const team = getHomeTeam(); return team ? {...team} : null; },
     getScope: (homeId = state.homeId) => scopeMatches(homeId),
