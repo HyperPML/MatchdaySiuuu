@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.hyperpml.matchdaycalendar.full"
-    android:versionCode="41801"
-    android:versionName="4.18.1">
+    android:versionCode="41900"
+    android:versionName="4.19.0">
 
     <!-- 只有原生数据更新器使用网络（HTTPS 拉取每日快照）；WebView 仍禁止网络加载。 -->
     <uses-permission android:name="android.permission.INTERNET" />

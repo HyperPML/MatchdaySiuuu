@@ -1,4 +1,4 @@
-# MatchdaySiu v4.18.1 · 足球比赛日历
+# MatchdaySiu v4.19.0 · 足球比赛日历
 
 2026/27 赛季 · 离线中文足球看板（ESPN 公开数据）。
 
@@ -33,6 +33,7 @@
 - **HTML / EXE 每日首次更新（v4.17 新增）**：与 APK 共用同一公开更新 feed（`manifest.json` + `snapshot.json.gz`）。每天第一次打开时先读取 `manifest`，若远端 `generated_at_utc` 比内嵌或本机缓存新，就下载 gzip 快照、校验 SHA-256、解压并在主应用启动前替换 `football-data`；随后所有页面顶部“数据截至”、赛程、积分榜、俱乐部雷达等都会使用日更快照。当天再次打开直接复用 localStorage 中压缩缓存（约 1.1MB），不重复联网；离线或 feed 校验失败时回退到嵌入/缓存快照，不影响离线使用。Android WebView 检测到原生 bridge 时仍走原生 `getUpdatedSnapshot`，不重复请求。
 - **英冠排名（v4.18 新增，仅赛事排名）**：赛事排名模块在原有六项之后新增「英冠」，沿用相同的 10 列积分榜格式、区域色条/图例、球队徽章与英格兰足球冠军联赛标识。英冠数据独立存放于 `data/extra_rankings.json`，不进入赛程、主队选择、赛程筛选、主队高亮或其它模块；主赛程仍 1896 场、主队仍 96 支。区域为：1–2 名直接升级区、3–8 名升级附加赛区（2026/27 赛季升级附加赛由 4 队扩至 6 队）、22–24 名降级区。每日主快照更新替换后英冠排名仍保留。
 - **Team hub 文案精简（v4.18.1）**：模块总览标题由罗列八项的长句改为「想看哪个，点开哪个。」，说明由两行长句改为「点击展开，再点收起；切换主队后自动折叠。」；同时赛事排名卡片副标题补上「英冠」。
+- **赛程日历主队优先定位（v4.19 新增）**：打开赛程日历或点悬浮条定位按钮时，若已选主队且当前筛选结果里有该队未开赛比赛，直接滚动并高亮其最近一场，徽章显示「主队下一场」，按钮同步显示「主队下一场」。若该主队暂无未开赛比赛（如只看已结束筛选），回到主队最近一场已开赛/已结束比赛（「主队最近一场」）。未选主队，或当前筛选结果不含主队，才回退到当前结果里最近一场未开赛/最近已结束（「最近一场」）。判定“未开赛”不含 `awaiting_result`（已开赛、等待最终比分），不会把进行中的比赛当作下一场。
 - **品牌与图标**：界面、页面标题、EXE 元数据、APK 应用名统一为 `MatchdaySiu`；透明轮廓应用图标。
 
 ### 主队与首次使用
@@ -76,9 +77,9 @@
 
 | 文件 | 说明 | 大小 |
 |---|---|---:|
-| [MatchdaySiu-v4.18.1.apk](MatchdaySiu-v4.18.1.apk) | Android 手机版（Android 10 / API 29 及以上） | 16,995,048 字节 |
-| [MatchdaySiu.exe](MatchdaySiu.exe) | Windows 单文件程序，内嵌 HTML，双击用默认浏览器打开 | 41,522,176 字节 |
-| [足球比赛日历.html](足球比赛日历.html) | 单文件看板，数据/队徽/头像/生涯/历史队徽均内嵌；实时比分需联网 | 41,361,480 字节 |
+| [MatchdaySiu-v4.19.0.apk](MatchdaySiu-v4.19.0.apk) | Android 手机版（Android 10 / API 29 及以上） | 16,995,048 字节 |
+| [MatchdaySiu.exe](MatchdaySiu.exe) | Windows 单文件程序，内嵌 HTML，双击用默认浏览器打开 | 41,524,736 字节 |
+| [足球比赛日历.html](足球比赛日历.html) | 单文件看板，数据/队徽/头像/生涯/历史队徽均内嵌；实时比分需联网 | 41,363,846 字节 |
 | [足球比赛日历.ics](足球比赛日历.ics) | 全量 1896 场赛历与提醒 | 3,319,611 字节 |
 | [data/snapshot.json](data/snapshot.json) | 主快照：1896 场、积分榜、主队、时间线、俱乐部雷达等 | 8,394,694 字节 |
 | [data/extra_rankings.json](data/extra_rankings.json) | 英冠额外排名（仅赛事排名；独立于主快照） | 7,364 字节 |
@@ -88,9 +89,9 @@
 
 SHA-256：
 
-- `MatchdaySiu-v4.18.1.apk`：`a86b891ff93460d94902da98434b153e5f66fe7fc9f0199686abc4759430b478`
-- `MatchdaySiu.exe`：`e34b4738e2eb4bce008f5cb86739b55aba4e48bdff44241e63a88d01a2d6c493`
-- `足球比赛日历.html`：`f048f332f6870bc1774ce5f27a00a3806758671d3078060a725eaced4ba75843`
+- `MatchdaySiu-v4.19.0.apk`：`e4235a5eb9f4d225d0ebd236ba003bf7c503a062cfa283033168401b7a3af9c1`
+- `MatchdaySiu.exe`：`4dad6e7a97f2ef647f5989b87e2e15b4b5a7cf56770b35b5fa138db6530f613b`
+- `足球比赛日历.html`：`76f6adc6b98e54163b5513f693bc6584d6034f773aa6e4160388a1e760740125`
 - `足球比赛日历.ics`：`438728adadb5c54d9950ddff774368cffb60ac5d9b16eeb8a3e20f738f95b297`
 - `data/snapshot.json`：`48f225652e1c52cd8f72a880149f1cc9dcd84b4b57aa787ad25c3e8430a60a4a`
 - `data/extra_rankings.json`：`ea25242b0c8b7b97f904f334a52d6e2435fc8b9157a2b00436910a1789001996`
@@ -142,7 +143,7 @@ SHA-256：
 
 ### 安装提示
 
-- APK 包名 `com.hyperpml.matchdaycalendar.full`，`versionName 4.18.1`（`versionCode 41801`），minSdk 29 / targetSdk 34。
+- APK 包名 `com.hyperpml.matchdaycalendar.full`，`versionName 4.19.0`（`versionCode 41900`），minSdk 29 / targetSdk 34。
 - 使用调试证书签名，每次重新构建证书都会变化；若设备上已有旧测试版导致覆盖安装失败，请先卸载旧版再安装。
 - 本仓库为公开项目仓库；APK / 页面包含 ESPN 队徽与数据、EA/Sofifa 球员头像、Transfermarkt 资料等第三方内容，版权归各自权利人所有，并非本项目授权；公开可见不等于可以再分发或商用，如需再利用请自行取得许可。
 
@@ -166,7 +167,7 @@ python tools/build_player_careers.py --bulk <player-scores.zip>
 python exe-build/build_exe.py
 
 # 5) Android APK（需要 Android SDK platform 34、build-tools 34.0.0、JDK 17）
-python android/tools/build_full_apk.py --html 足球比赛日历.html --sdk <Android-SDK> --jdk <JDK17> --out dist/MatchdaySiu-v4.18.1.apk
+python android/tools/build_full_apk.py --html 足球比赛日历.html --sdk <Android-SDK> --jdk <JDK17> --out dist/MatchdaySiu-v4.19.0.apk
 ```
 
 `build_calendar.py` 的生成器只使用 Python 标准库。`exe-build/` 是 EXE 启动器、图标与打包脚本；`android/` 是 Android WebView 壳源码与打包脚本。生成物 `exe-build/payload.html`、`android/*/build/` 与 `android/dist/` 不提交。
@@ -192,3 +193,4 @@ python android/tools/build_full_apk.py --html 足球比赛日历.html --sdk <And
 - 桌面日更（v4.18.1）：真实 Edge 无头浏览器验证——首次打开读取 manifest 并显示“数据截至 12-30 06:49”（865 场已结束）；同日刷新无 feed 请求；把嵌入快照模拟为旧版 12-27 后自动下载 807KB gzip、校验 SHA-256、解压替换，页面变为 12-30 06:49 且旧场 401878736 已是 1:3 已完赛，localStorage gzip 缓存约 1.1MB；断网重载仍从缓存显示 12-30 快照；0 个 JS 异常。新快照下积分榜区域标记回归通过。
 - 英冠排名（v4.18.1）：真实 Edge 无头浏览器验证——排名选项从 6 项变为 7 项且仅在末尾新增「英冠 24 队」；赛程筛选与主队选择仍为原六/五个联赛、1896 场、96 支主队；英冠显示 24 行×10列、24 个真实队徽及联赛标识，区域徽章 1–2 直接升级区 / 3–8 升级附加赛区 / 22–24 降级区（9–21 无徽章）；模拟日更下载不含英冠的远端主快照后，英冠排名仍完整保留；0 个 JS 异常。
 - 文案精简（v4.18.1）：真实 Edge 无头浏览器验证——Team hub 大标题「想看哪个，点开哪个。」与说明「点击展开，再点收起；切换主队后自动折叠。」在 1440px 桌面与 430px 手机宽度均单行显示、无横向溢出；8 个模块按钮不变；排名副标题更新为「西甲·英超·德甲·意甲·法甲·欧冠·英冠」；0 个 JS 异常。
+- 主队优先定位（v4.19.0）：真实 Edge 无头浏览器验证——未选主队时打开赛程仍定位全局最近一场（利兹联 vs 埃弗顿）；选考文垂后打开赛程定位到「利物浦 vs 考文垂」（2027-01-02 15:00 UTC），而不是全局更早的利兹联那场；高亮唯一、卡片居中、徽章「我的主队 / 主队下一场」、定位按钮「主队下一场」。切到没有考文垂的西甲筛选回退到西甲最近一场并显示「最近一场」，重置后恢复主队下一场；已结束筛选点定位按钮回到主队最近已结束（2026-12-30 考文垂 vs 布伦特福德，徽章「主队最近一场」）；展开已结束比赛时间线重绘后，主队下一场高亮与标签仍保留。模拟考文垂下一场已开赛 awaiting_result 时，自动跳到再下一场伊普斯维奇 vs 考文垂，不把进行中比赛当下一场；0 个 JS 异常。

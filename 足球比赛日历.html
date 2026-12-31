@@ -1938,7 +1938,7 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
 <div class="schedule-jumpbar" id="scheduleJumpbar" aria-label="快速切换赛事并定位最近一场" aria-hidden="true">
   <span class="jump-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg><span>快速切换赛事</span></span>
   <div class="jump-chips" id="jumpCompFilters" role="group" aria-label="快速切换赛事"></div>
-  <button type="button" class="jump-locate" id="locateNearestBtn" title="回到接下来最近的一场比赛"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>最近一场</button>
+  <button type="button" class="jump-locate" id="locateNearestBtn" title="回到所选主队的下一场比赛；未选主队时为最近一场"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span id="locateNearestLabel">最近一场</span></button>
   <button type="button" class="jump-top" id="scheduleJumpTop" title="回到页面顶部" aria-label="回到页面顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 </div>
 
@@ -2139,7 +2139,7 @@ window.__startMatchdaySiu = () => {
   const state = {
     homeId: null, comp: 'all', status: 'all', focus: 'all', month: 'all',
     view: 'list', confirmedOnly: false, selectedDay: null, expandedMatchId: null, pickerLeague: 'all', pickerQuery: '',
-    rankingComp: null, scheduleExpanded: false, activeModule: null, nearestMatchId: null
+    rankingComp: null, scheduleExpanded: false, activeModule: null, nearestMatchId: null, nearestMatchMode: null
   };
   try {
     const saved = localStorage.getItem(HOME_STORAGE_KEY);
@@ -4025,7 +4025,7 @@ window.__startMatchdaySiu = () => {
     state.activeModule = next; state.scheduleExpanded = next === 'schedule';
     if (next !== 'schedule') {
       state.expandedMatchId = null;
-      state.nearestMatchId = null;
+      state.nearestMatchId = null; state.nearestMatchMode = null;
       if ($('#listView').childElementCount) $('#listView').innerHTML = '';
       if ($('#monthView').childElementCount) $('#monthView').innerHTML = '';
     }
@@ -4036,7 +4036,7 @@ window.__startMatchdaySiu = () => {
     if (next === 'clubinfo') renderClubInfo();
     if (next === 'hot') renderHot();
     if (next === 'teamdata') renderTeamData();
-    if (next === 'schedule') { state.nearestMatchId = null; renderAll(); locateNearestMatch(); requestScheduleJumpbarSync(); }
+    if (next === 'schedule') { state.nearestMatchId = null; state.nearestMatchMode = null; renderAll(); locateNearestMatch(); requestScheduleJumpbarSync(); }
     else renderScheduleFold(scopeMatches());
   }
 
@@ -5255,7 +5255,7 @@ window.__startMatchdaySiu = () => {
     if (m.is_big6_derby) tags.push('<span class="mini-tag derby">Big6 内战</span>');
     if (!isHome && m.competition === 'epl' && m.is_big6_side) tags.push('<span class="mini-tag">Big6 赛程</span>');
     if (!isHome && m.competition === 'ucl' && m.is_big6_side) tags.push('<span class="mini-tag ucl">欧冠焦点</span>');
-    if (state.nearestMatchId === String(m.id)) tags.push('<span class="mini-tag nearest-match">最近一场</span>');
+    if (state.nearestMatchId === String(m.id)) tags.push(`<span class="mini-tag nearest-match">${state.nearestMatchMode === 'home-next' ? '主队下一场' : state.nearestMatchMode === 'home-last' ? '主队最近一场' : '最近一场'}</span>`);
     let timeHtml;
     let timeClass = '';
     let versusClass = '';
@@ -5320,25 +5320,46 @@ window.__startMatchdaySiu = () => {
     }).join('');
   }
 
-  // v4.3 最近一场定位：优先接下来最早一场；若当前筛选全是已结束，则回到最近结束的一场。
+  // v4.19 主队优先定位：打开赛程 / 点“最近一场”时，若所选主队在当前可见比赛里还有未开赛比赛，
+  // 跳到它最近的一场；没有则回到该主队最近一场已开赛/已结束比赛。
+  // 只有未选主队、或当前筛选结果不含主队比赛时，才回退到“全部比赛”的最近未开赛 → 最近已结束。
+  // “未开赛”不含 awaiting_result（已开赛、等待最终比分），避免把进行中的比赛当成下一场。
+  function updateLocateButton(mode) {
+    const label = $('#locateNearestLabel'), btn = $('#locateNearestBtn');
+    if (!label || !btn) return;
+    const text = mode === 'home-next' ? '主队下一场' : mode === 'home-last' ? '主队最近一场' : '最近一场';
+    const title = mode === 'home-next' ? '回到所选主队下一场未开赛比赛'
+      : mode === 'home-last' ? '所选主队暂无未开赛比赛，回到主队最近一场已开赛/已结束比赛'
+      : mode === 'all-last' ? '回到最近已结束的一场比赛' : '回到接下来最近的一场比赛';
+    label.textContent = text; btn.title = title;
+  }
   function locateNearestMatch() {
     const list = $('#listView');
     if (!list || state.activeModule !== 'schedule' || state.view !== 'list' || !state.scheduleExpanded) return null;
     const cards = Array.from(list.querySelectorAll('.match-card'));
     if (!cards.length) return null;
-    let target = null;
-    for (const card of cards) {
-      const m = MATCH_BY_ID.get(card.dataset.match); if (!m) continue;
-      if (!m.is_past && (!target || m.start_utc < target.start_utc)) target = m;
+    const matches = cards.map((card) => MATCH_BY_ID.get(card.dataset.match)).filter(Boolean);
+    const unstarted = (m) => m.is_past !== true && m.awaiting_result !== true;
+    const started = (m) => m.is_past === true || m.awaiting_result === true;
+    const earliest = (pool, pred) => { let best = null; for (const m of pool) { if (!pred(m)) continue; if (!best || m.start_utc < best.start_utc) best = m; } return best; };
+    const latest = (pool, pred) => { let best = null; for (const m of pool) { if (!pred(m)) continue; if (!best || m.start_utc > best.start_utc) best = m; } return best; };
+    const home = getHomeTeam();
+    const homeMatches = home ? matches.filter(homeInMatch) : [];
+    let target = null, mode = '';
+    if (home) {
+      target = earliest(homeMatches, unstarted);
+      if (target) mode = 'home-next';
+      else { target = latest(homeMatches, started); if (target) mode = 'home-last'; }
     }
     if (!target) {
-      for (const card of cards) {
-        const m = MATCH_BY_ID.get(card.dataset.match); if (!m || !m.is_past) continue;
-        if (!target || m.start_utc > target.start_utc) target = m;
-      }
+      target = earliest(matches, unstarted);
+      mode = target ? 'all-next' : 'all-last';
+      if (!target) target = latest(matches, started);
     }
     if (!target) return null;
     state.nearestMatchId = String(target.id);
+    state.nearestMatchMode = mode;
+    updateLocateButton(mode);
     let targetEl = null;
     for (const card of cards) {
       card.classList.remove('is-nearest-match');
@@ -5348,7 +5369,7 @@ window.__startMatchdaySiu = () => {
     if (!targetEl) return null;
     targetEl.classList.add('is-nearest-match');
     const tagRow = targetEl.querySelector('.tag-row');
-    if (tagRow) tagRow.insertAdjacentHTML('beforeend', '<span class="mini-tag nearest-match">最近一场</span>');
+    if (tagRow) tagRow.insertAdjacentHTML('beforeend', `<span class="mini-tag nearest-match">${mode === 'home-next' ? '主队下一场' : mode === 'home-last' ? '主队最近一场' : '最近一场'}</span>`);
     targetEl.scrollIntoView({behavior: 'instant', block: 'center', inline: 'nearest'});
     return target;
   }
@@ -5498,7 +5519,7 @@ window.__startMatchdaySiu = () => {
     state.homeId = id;
     try { localStorage.setItem(HOME_STORAGE_KEY, id); } catch (error) { /* ignore */ }
     state.comp = 'all'; state.status = 'all'; state.focus = 'all'; state.month = 'all'; state.selectedDay = null; state.expandedMatchId = null;
-    state.rankingComp = null; state.scheduleExpanded = false; state.activeModule = null; state.nearestMatchId = null; clubHonorsOpen = false; transferOpen.in = false; transferOpen.out = false; playerGroupOpen = null; playerDetailId = null;
+    state.rankingComp = null; state.scheduleExpanded = false; state.activeModule = null; state.nearestMatchId = null; state.nearestMatchMode = null; clubHonorsOpen = false; transferOpen.in = false; transferOpen.out = false; playerGroupOpen = null; playerDetailId = null;
     clubRadarSelection = null; clubRadarCompareId = null; clubRadarCompareOpen = false; clubRadarScopeKey = 'league';
     hidePlayerPopover(); popoverPinned = false;
     nextMatchId = null; nextPainted = false;
@@ -5657,7 +5678,7 @@ window.__startMatchdaySiu = () => {
       if (!b) return;
       state.comp = b.dataset.comp;
       state.expandedMatchId = null;
-      state.nearestMatchId = null;
+      state.nearestMatchId = null; state.nearestMatchMode = null;
       renderAll();
       if (state.activeModule === 'schedule' && state.view === 'list') locateNearestMatch();
       requestScheduleJumpbarSync();
@@ -5672,7 +5693,7 @@ window.__startMatchdaySiu = () => {
       state.status = b.dataset.status;
       state.selectedDay = null;
       state.expandedMatchId = null;
-      state.nearestMatchId = null;
+      state.nearestMatchId = null; state.nearestMatchMode = null;
       renderAll();
     });
     $('#focusFilters').addEventListener('click', (e) => {
@@ -5680,7 +5701,7 @@ window.__startMatchdaySiu = () => {
       if (!b || b.disabled) return;
       state.focus = b.dataset.focus;
       state.expandedMatchId = null;
-      state.nearestMatchId = null;
+      state.nearestMatchId = null; state.nearestMatchMode = null;
       renderAll();
     });
     $('#monthFilters').addEventListener('click', (e) => {
@@ -5689,14 +5710,14 @@ window.__startMatchdaySiu = () => {
       state.month = b.dataset.month;
       state.selectedDay = null;
       state.expandedMatchId = null;
-      state.nearestMatchId = null;
+      state.nearestMatchId = null; state.nearestMatchMode = null;
       renderAll();
     });
     $('#confirmedOnly').addEventListener('change', (e) => {
       state.confirmedOnly = e.target.checked;
       state.selectedDay = null;
       state.expandedMatchId = null;
-      state.nearestMatchId = null;
+      state.nearestMatchId = null; state.nearestMatchMode = null;
       renderAll();
     });
     $$('.view-btn').forEach((btn) => btn.addEventListener('click', () => {
@@ -5707,7 +5728,7 @@ window.__startMatchdaySiu = () => {
       }
       state.selectedDay = null;
       state.expandedMatchId = null;
-      state.nearestMatchId = null;
+      state.nearestMatchId = null; state.nearestMatchMode = null;
       renderAll();
       if (state.view === 'month') $('#monthView').scrollIntoView({behavior: 'smooth', block: 'nearest'});
       else if (state.scheduleExpanded) locateNearestMatch();
@@ -5733,7 +5754,7 @@ window.__startMatchdaySiu = () => {
       container.addEventListener('keydown', (event) => activateMatch(event, true));
     }
     $('#resetFilters').addEventListener('click', () => {
-      state.comp = 'all'; state.status = 'all'; state.focus = 'all'; state.month = 'all'; state.confirmedOnly = false; state.selectedDay = null; state.expandedMatchId = null; state.nearestMatchId = null;
+      state.comp = 'all'; state.status = 'all'; state.focus = 'all'; state.month = 'all'; state.confirmedOnly = false; state.selectedDay = null; state.expandedMatchId = null; state.nearestMatchId = null; state.nearestMatchMode = null;
       $('#confirmedOnly').checked = false;
       renderAll();
       if (state.activeModule === 'schedule' && state.view === 'list') locateNearestMatch();
@@ -5889,7 +5910,7 @@ window.__startMatchdaySiu = () => {
 
   // 方便自动化验证与二次开发读取只读状态；不参与日常界面逻辑。
   window.FootballCalendar = {
-    version: '4.18.1',
+    version: '4.19.0',
     getState: () => ({...state}),
     getHomeTeam: () => { const team = getHomeTeam(); return team ? {...team} : null; },
     getScope: (homeId = state.homeId) => scopeMatches(homeId),
