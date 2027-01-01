@@ -1575,6 +1575,69 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
   .match-card,.standing-card,.note-card{break-inside:avoid;box-shadow:none}
   .agenda{gap:20px}
 }
+
+/* v4.20 主队动态 · 页内原文阅读 */
+.hot-card.is-clickable,.hot-feature.is-clickable{cursor:pointer}
+.hot-card.is-clickable:focus-visible,.hot-feature.is-clickable:focus-visible{outline:3px solid #2e8b6c;outline-offset:3px}
+.hot-feature.is-clickable:hover{border-color:#b9c7b5;box-shadow:0 12px 28px rgba(18,35,29,.09)}
+.hot-reader{position:fixed;inset:0;z-index:1150;display:flex;align-items:center;justify-content:center;padding:24px}
+.hot-reader[hidden]{display:none}
+.hot-reader-backdrop{position:absolute;inset:0;background:rgba(4,17,13,.76);backdrop-filter:blur(9px)}
+.hot-reader-dialog{position:relative;display:flex;flex-direction:column;width:min(900px,100%);max-height:min(92vh,980px);overflow:hidden;border-radius:26px;background:#fbf8ef;box-shadow:0 38px 110px rgba(0,0,0,.46);animation:pickerIn .22s ease;outline:none}
+.hot-reader-head{position:relative;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 20px 15px 26px;background:radial-gradient(560px 200px at 88% -70%,rgba(185,224,164,.28),transparent 70%),linear-gradient(135deg,#123c30,#1d5642);color:#fff}
+.hot-reader-head::after{content:"";position:absolute;right:80px;top:-160px;width:240px;height:240px;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
+.hot-reader-eyebrow{position:relative;z-index:1;display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0}
+.hot-reader-eyebrow .hot-badge{margin-bottom:0;background:rgba(255,255,255,.13);color:#f7f4e8}
+.hot-reader-eyebrow .hot-badge i{background:#ffb28f;box-shadow:0 0 0 3px rgba(255,178,143,.16)}
+.hot-reader-kicker{font-family:var(--display);font-size:11px;font-weight:750;letter-spacing:.12em;color:rgba(246,248,239,.68)}
+.hot-reader-close{position:relative;z-index:2;display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;transition:background .15s ease,transform .15s ease}
+.hot-reader-close:hover{background:rgba(255,255,255,.17);transform:rotate(4deg)}
+.hot-reader-close svg{width:16px;height:16px}
+.hot-reader-close:focus-visible,.hot-reader-done:focus-visible,.hot-reader-retry:focus-visible{outline:3px solid #8fd6ba;outline-offset:2px}
+.hot-reader-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:28px clamp(22px,4.6vw,48px) 34px;scrollbar-width:thin;outline:none}
+.hot-reader-title{margin:0 0 12px;font-family:var(--display);font-size:clamp(24px,3vw,32px);line-height:1.3;letter-spacing:-.018em;font-weight:760;color:#123a2d}
+.hot-reader-byline{display:flex;flex-wrap:wrap;gap:5px 14px;margin:0 0 9px;font-size:12.5px;font-weight:650;color:#365c4d}
+.hot-reader-meta{display:flex;align-items:center;gap:8px 11px;flex-wrap:wrap;color:#76877d;font-size:11.5px}
+.hot-reader-meta time{font-family:var(--display);font-weight:650;color:#39584b}
+.hot-reader-meta .hot-label{padding:2px 8px;border-radius:6px;background:#fff;border:1px solid #e0dacb}
+.hot-reader-lead{margin:20px 0 0;padding:0 0 20px;border-bottom:1px solid #e0dacb;color:#3d6052;font-family:var(--display);font-size:16px;line-height:1.75;font-weight:500}
+.hot-reader-lead:empty,.hot-reader-status:empty,.hot-reader-content:empty,.hot-reader-byline:empty{display:none}
+.hot-reader-status{margin-top:20px}
+.hot-reader-loading{display:flex;align-items:center;gap:10px;padding:18px;border:1px solid #e0dacb;border-radius:14px;background:#fffdf7;color:#4e6c5f;font-size:13px}
+.hot-reader-spinner{width:18px;height:18px;flex:none;border-radius:50%;border:2px solid rgba(28,104,80,.18);border-top-color:#1c684f;animation:hotSpin .8s linear infinite}
+@keyframes hotSpin{to{transform:rotate(360deg)}}
+.hot-reader-error{padding:18px;border:1px solid #e8c9bc;border-radius:14px;background:#fff5ef;color:#7a4132;font-size:13px;line-height:1.75}
+.hot-reader-error strong{display:block;margin-bottom:3px;color:#66301f}
+.hot-reader-retry{margin-top:11px;padding:7px 15px;border:1px solid #c98c76;border-radius:999px;background:#fff;color:#7a3d2a;font:inherit;font-weight:700;cursor:pointer}
+.hot-reader-video-note{padding:18px;border:1px dashed #d8cba9;border-radius:14px;background:#fffdf7;color:#5b6d61;font-size:13px;line-height:1.8}
+.hot-reader-video-note strong{color:#284f3e}
+.hot-reader-content{margin-top:22px;color:#223e34;font-family:var(--display);font-size:16px;line-height:1.85;overflow-wrap:anywhere}
+.hot-reader-content p{margin:0 0 1.1em}
+.hot-reader-content h1,.hot-reader-content h2,.hot-reader-content h3,.hot-reader-content h4{margin:1.5em 0 .55em;color:#143b2d;line-height:1.35;font-weight:760;letter-spacing:-.01em}
+.hot-reader-content h1{font-size:1.45em}.hot-reader-content h2{font-size:1.3em}.hot-reader-content h3,.hot-reader-content h4{font-size:1.12em}
+.hot-reader-content strong,.hot-reader-content b{color:#12372a;font-weight:780}
+.hot-reader-content blockquote{margin:1.3em 0;padding:2px 0 2px 18px;border-left:4px solid #2b7a5d;color:#36594a;font-style:italic}
+.hot-reader-content ul,.hot-reader-content ol{margin:0 0 1.1em;padding-left:1.5em}
+.hot-reader-content li{margin:.32em 0}
+.hot-reader-content hr{margin:1.7em 0;border:0;border-top:1px solid #ddd5c1}
+.hot-reader-content table{width:100%;margin:1.2em 0;border-collapse:collapse;font-size:.9em}
+.hot-reader-content th,.hot-reader-content td{padding:7px 9px;border:1px solid #d9d2c0;text-align:left;vertical-align:top}
+.hot-reader-content .hot-reader-caption{display:block;margin:1.2em 0;padding:7px 12px;border-left:3px solid #b6c7ae;background:#f4f1e6;border-radius:0 8px 8px 0;color:#61766b;font-family:inherit;font-size:12px;line-height:1.65}
+.hot-reader-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 20px 11px 26px;border-top:1px solid #e1d9c6;background:#f3efe2;color:#677a6e;font-size:11px;line-height:1.5}
+.hot-reader-foot span{min-width:0}
+.hot-reader-done{flex:none;padding:7px 18px;border-radius:999px;border:1px solid #b9c7b5;background:#fffdf8;color:#23493a;font:inherit;font-weight:750;cursor:pointer}
+.hot-reader-done:hover{background:#eff5e9}
+body.hot-reader-open{overflow:hidden}
+@media(max-width:720px){
+ .hot-reader{padding:0;align-items:stretch}
+ .hot-reader-dialog{width:100%;height:100%;max-height:100%;border-radius:0}
+ .hot-reader-head{padding:12px 14px 12px 20px}
+ .hot-reader-scroll{padding:22px 18px 28px}
+ .hot-reader-title{font-size:23px}
+ .hot-reader-lead{font-size:14.5px;line-height:1.7}
+ .hot-reader-content{font-size:15.5px;line-height:1.8}
+ .hot-reader-foot{padding:9px 14px 9px 18px}
+}
 </style>
 </head>
 <body>
@@ -1940,6 +2003,28 @@ footer{padding:27px 0 37px;color:#7b8881;font-size:11.5px}
   <div class="jump-chips" id="jumpCompFilters" role="group" aria-label="快速切换赛事"></div>
   <button type="button" class="jump-locate" id="locateNearestBtn" title="回到所选主队的下一场比赛；未选主队时为最近一场"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span id="locateNearestLabel">最近一场</span></button>
   <button type="button" class="jump-top" id="scheduleJumpTop" title="回到页面顶部" aria-label="回到页面顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+</div>
+
+<div class="hot-reader" id="hotReader" hidden role="dialog" aria-modal="true" aria-labelledby="hotReaderTitle" aria-describedby="hotReaderMeta">
+  <div class="hot-reader-backdrop" data-hot-reader-close></div>
+  <section class="hot-reader-dialog" id="hotReaderDialog" role="document" tabindex="-1">
+    <header class="hot-reader-head">
+      <div class="hot-reader-eyebrow"><span class="hot-badge"><i></i>ESPN 原文</span><span class="hot-type" id="hotReaderKind"></span><span class="hot-reader-kicker">READ IN PAGE</span></div>
+      <button type="button" class="hot-reader-close" id="closeHotReader" aria-label="关闭原文阅读"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="hot-reader-scroll" id="hotReaderScroll" tabindex="-1">
+      <h2 class="hot-reader-title" id="hotReaderTitle"></h2>
+      <div class="hot-reader-byline" id="hotReaderByline"></div>
+      <div class="hot-reader-meta" id="hotReaderMeta"></div>
+      <p class="hot-reader-lead" id="hotReaderLead"></p>
+      <div class="hot-reader-status" id="hotReaderStatus" role="status" aria-live="polite"></div>
+      <div class="hot-reader-content" id="hotReaderContent"></div>
+    </div>
+    <footer class="hot-reader-foot">
+      <span>来源：ESPN · 正文为原文英文 · 页内直接阅读，不跳转外部页面</span>
+      <button type="button" class="hot-reader-done" id="hotReaderDone">关闭阅读</button>
+    </footer>
+  </section>
 </div>
 
 <div class="team-picker" id="teamPicker" hidden role="dialog" aria-modal="true" aria-labelledby="teamPickerTitle">
@@ -4047,7 +4132,6 @@ window.__startMatchdaySiu = () => {
     const p = zoneParts(iso);
     return `${pad(p.m)}-${pad(p.d)} ${pad(p.h)}:${pad(p.mi)}`;
   }
-  function hotLink(url) { return /^https?:\/\//i.test(url || '') ? url.replace(/^http:\/\//i, 'https://') : '#'; }
   function renderHot() {
     const root = $('#hotContent'); if (!root) return;
     const home = getHomeTeam();
@@ -4061,18 +4145,176 @@ window.__startMatchdaySiu = () => {
     const id = String(home.team_id || home.id); const feed = HOTNEWS.teams[id];
     const items = (feed && Array.isArray(feed.items)) ? feed.items : [];
     $('#hotTitle').textContent = `${home.name} · 热点动态`;
-    $('#hotLead').innerHTML = `当前主队 <strong>${esc(home.name)}</strong> 的 ESPN 球队新闻流，按发布时间从新到旧排列；标题与摘要保留原文英文，点击可查看 ESPN 原文。`;
+    $('#hotLead').innerHTML = `当前主队 <strong>${esc(home.name)}</strong> 的 ESPN 球队新闻流，按发布时间从新到旧排列；标题与摘要保留原文英文，<strong>点击任一报道，可在当前页面直接阅读 ESPN 原文</strong>。`;
     $('#hotAsOf').textContent = `ESPN 球队新闻流 · ${items.length} 条 · 抓取于 ${HOTNEWS.generated_at_local} · ${timeZoneMeta().full}`;
     if (!items.length) { root.innerHTML = '<div class="hot-empty">这份快照里暂无该队的最新报道。</div>'; return; }
     const first = items[0]; const firstType = HOT_TYPE_LABEL[first.type] || '报道';
     const desc = (a) => a.description ? `<p>${esc(a.description)}</p>` : '';
     const cards = items.slice(1).map((a) => {
       const type = HOT_TYPE_LABEL[a.type] || '报道'; const cls = String(a.type || '').toLowerCase();
-      return `<article class="hot-card"><div class="hot-card-top"><span class="hot-type ${esc(cls)}">${esc(type)}</span><time datetime="${esc(a.published)}">${esc(hotTime(a.published))}</time></div><h4>${esc(a.headline)}</h4>${desc(a)}<a class="hot-link" href="${esc(hotLink(a.url))}" target="_blank" rel="noopener noreferrer">查看 ESPN 原文 ↗</a></article>`;
+      return `<article class="hot-card is-clickable" data-hot-id="${esc(a.id)}" role="button" tabindex="0" aria-haspopup="dialog" aria-label="阅读原文：${esc(a.headline)}"><div class="hot-card-top"><span class="hot-type ${esc(cls)}">${esc(type)}</span><time datetime="${esc(a.published)}">${esc(hotTime(a.published))}</time></div><h4>${esc(a.headline)}</h4>${desc(a)}<span class="hot-link">阅读原文 →</span></article>`;
     }).join('');
     root.innerHTML = `<div class="hot-source-note"><i></i><span><strong>最新焦点</strong> · 共 ${items.length} 条报道，以下为第 1 条精选与其余 ${Math.max(0, items.length - 1)} 条动态 · ${esc(timeZoneMeta().full)}</span></div>
-      <article class="hot-feature"><span class="hot-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.8 7-7 0-2.7-1.6-5.2-4.5-7.5-.3 2-1.2 3-2.4 3.6.2-2.8-.6-5.4-3.1-7.6.2 2.7-.8 4.5-2 6.3C5.7 12 5 14 5 16c0 3.4 2.8 6 7 6Z"/><path d="M12 19c-1.8 0-3-1.2-3-2.7 0-1.3.8-2.3 2-3.3-.1 1.3.5 2 1.2 2.5.7-.9 1-1.8 1-2.8 1.1 1.1 1.8 2.4 1.8 3.7 0 1.5-1.3 2.6-3 2.6Z"/></svg></span><div class="hot-feature-copy"><span class="hot-badge"><i></i>最新 · ${esc(firstType)}</span><h3>${esc(first.headline)}</h3>${desc(first)}<div class="hot-meta"><time datetime="${esc(first.published)}">${esc(hotTime(first.published))} ${esc(timeZoneMeta().name)}</time>${first.label ? `<span class="hot-label">${esc(first.label)}</span>` : ''}<span>来源：ESPN</span><a class="hot-link" href="${esc(hotLink(first.url))}" target="_blank" rel="noopener noreferrer">查看 ESPN 原文 ↗</a></div></div></article>
+      <article class="hot-feature is-clickable" data-hot-id="${esc(first.id)}" role="button" tabindex="0" aria-haspopup="dialog" aria-label="阅读原文：${esc(first.headline)}"><span class="hot-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.8 7-7 0-2.7-1.6-5.2-4.5-7.5-.3 2-1.2 3-2.4 3.6.2-2.8-.6-5.4-3.1-7.6.2 2.7-.8 4.5-2 6.3C5.7 12 5 14 5 16c0 3.4 2.8 6 7 6Z"/><path d="M12 19c-1.8 0-3-1.2-3-2.7 0-1.3.8-2.3 2-3.3-.1 1.3.5 2 1.2 2.5.7-.9 1-1.8 1-2.8 1.1 1.1 1.8 2.4 1.8 3.7 0 1.5-1.3 2.6-3 2.6Z"/></svg></span><div class="hot-feature-copy"><span class="hot-badge"><i></i>最新 · ${esc(firstType)}</span><h3>${esc(first.headline)}</h3>${desc(first)}<div class="hot-meta"><time datetime="${esc(first.published)}">${esc(hotTime(first.published))} ${esc(timeZoneMeta().name)}</time>${first.label ? `<span class="hot-label">${esc(first.label)}</span>` : ''}<span>来源：ESPN</span><span class="hot-link">阅读原文 →</span></div></div></article>
       ${cards ? `<div class="hot-grid">${cards}</div>` : ''}`;
+  }
+
+  // ───────── v4.20 主队动态 · 页内原文阅读 ─────────
+  // 点任意报道卡片，在当前页面的阅读弹层中显示 ESPN 文章正文；正文通过公开原文接口按需获取，
+  // 桌面浏览器直接 fetch，Android 走既有原生 bridge。正文经 DOM 白名单清洗后渲染，不执行外部 HTML/脚本，
+  // 文章中的链接改为纯文本，避免误点跳转到 ESPN；历史缓存未命中或断网时显示摘要与重试入口，不自动跳转。
+  const HOT_READER_CACHE = new Map();
+  const hotReaderState = {open: false, itemId: null, status: 'closed', error: ''};
+  let hotReaderSession = 0;
+  let hotReaderReturnFocus = null;
+
+  function hotReaderItem(id) {
+    const home = getHomeTeam(); if (!home) return null;
+    const feed = HOTNEWS.teams[String(home.team_id || home.id)];
+    if (!feed || !Array.isArray(feed.items)) return null;
+    return feed.items.find((a) => String(a.id) === String(id)) || null;
+  }
+  function sanitizeHotStory(html) {
+    const doc = new DOMParser().parseFromString(`<div id="hotStoryRoot">${String(html || '')}</div>`, 'text/html');
+    const root = doc.getElementById('hotStoryRoot');
+    if (!root) return '';
+    const allowed = new Set(['P','BR','HR','H1','H2','H3','H4','STRONG','B','EM','I','U','BLOCKQUOTE','UL','OL','LI','SPAN','DIV','TABLE','THEAD','TBODY','TR','TH','TD','CAPTION','SUP','SUB','FIGURE','FIGCAPTION']);
+    const dropped = new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','FORM','INPUT','BUTTON','TEXTAREA','SELECT','SVG','VIDEO','AUDIO','CANVAS','NOSCRIPT','TEMPLATE','LINK','META']);
+    const clean = (parent) => {
+      for (const child of Array.from(parent.childNodes)) {
+        if (child.nodeType === 3) continue;
+        if (child.nodeType !== 1) { child.remove(); continue; }
+        const tag = child.tagName.toUpperCase();
+        if (tag === 'PHOTO') {
+          const caption = child.getAttribute('caption') || '';
+          const span = doc.createElement('span'); span.className = 'hot-reader-caption';
+          span.textContent = caption ? `图：${caption}` : '（原文此处有配图）';
+          child.replaceWith(span); continue;
+        }
+        if (dropped.has(tag)) { child.remove(); continue; }
+        clean(child);
+        if (!allowed.has(tag)) { child.replaceWith(...Array.from(child.childNodes)); continue; }
+        for (const attr of Array.from(child.attributes)) child.removeAttribute(attr.name);
+      }
+    };
+    clean(root);
+    for (const para of Array.from(root.querySelectorAll('p'))) {
+      if (!para.textContent.trim() && !para.querySelector('br,span')) para.remove();
+    }
+    return root.innerHTML.trim();
+  }
+  function parseHotArticle(text, item) {
+    let payload;
+    try { payload = JSON.parse(text || ''); } catch (error) { throw new Error('原文数据格式异常'); }
+    const list = Array.isArray(payload && payload.headlines) ? payload.headlines : [];
+    const h = list.find((x) => String(x.id) === String(item.id)) || list[0];
+    if (!h) throw new Error('原文接口没有返回这篇报道');
+    return {
+      id: String(h.id || item.id),
+      headline: h.headline || h.title || item.headline || '',
+      description: h.description || item.description || '',
+      byline: h.byline || item.byline || '',
+      published: item.published || h.published || '',
+      type: h.type || item.type || '',
+      storyHtml: sanitizeHotStory(h.story || '')
+    };
+  }
+  function hotReaderErrorMessage(error) {
+    const raw = String((error && error.message) || error || '');
+    if (error && error.name === 'AbortError') return '请求超时，请检查网络后重试。';
+    if (/Failed to fetch|NetworkError|Load failed/i.test(raw)) return '网络连接失败，请检查网络后重试。';
+    if (/^HTTP 404/.test(raw)) return 'ESPN 原文暂时无法读取（HTTP 404）。';
+    return raw || '请求失败，请稍后重试。';
+  }
+  function paintHotReader(item, article) {
+    const a = article || {headline: item.headline, description: item.description, byline: item.byline, published: item.published, type: item.type};
+    const type = a.type || item.type || '';
+    const kind = $('#hotReaderKind');
+    if (kind) { kind.textContent = HOT_TYPE_LABEL[type] || '报道'; kind.className = `hot-type ${String(type).toLowerCase()}`; }
+    $('#hotReaderTitle').textContent = a.headline || item.headline || 'ESPN 报道';
+    const byline = a.byline || item.byline || '';
+    const bylineEl = $('#hotReaderByline'); bylineEl.textContent = byline ? `作者：${byline}` : '';
+    bylineEl.hidden = !byline;
+    const published = a.published || item.published || '';
+    const label = item.label || a.label || '';
+    $('#hotReaderMeta').innerHTML = `${published ? `<time datetime="${esc(published)}">${esc(hotTime(published))} ${esc(timeZoneMeta().name)}</time>` : ''}${label ? `<span class="hot-label">${esc(label)}</span>` : ''}<span>来源：ESPN</span>`;
+    const lead = a.description || item.description || '';
+    const leadEl = $('#hotReaderLead'); leadEl.textContent = lead; leadEl.hidden = !lead;
+  }
+  function setHotReaderStatus(html) { $('#hotReaderStatus').innerHTML = html || ''; }
+  function setHotReaderContent(html) { const el = $('#hotReaderContent'); el.innerHTML = html || ''; el.hidden = !html; }
+  function loadHotReaderArticle(item, session) {
+    hotReaderState.status = 'loading'; hotReaderState.error = '';
+    setHotReaderContent('');
+    setHotReaderStatus('<div class="hot-reader-loading"><span class="hot-reader-spinner" aria-hidden="true"></span><span>正在加载 ESPN 原文…</span></div>');
+    const url = `https://now.core.api.espn.com/v1/sports/news/${encodeURIComponent(String(item.id))}?lang=en&region=us&x=${Date.now()}`;
+    liveFetchText(url).then((text) => {
+      if (session !== hotReaderSession) return;
+      const article = parseHotArticle(text, item);
+      paintHotReader(item, article);
+      if (!article.storyHtml) {
+        hotReaderState.status = 'empty'; hotReaderState.error = '';
+        setHotReaderContent('');
+        setHotReaderStatus('<div class="hot-reader-video-note"><strong>暂无可显示的文字正文</strong><br>ESPN 原文接口这次没有返回正文段落。可以先阅读上面的标题、作者与摘要，或稍后重试。<br><button type="button" class="hot-reader-retry" id="hotReaderRetry">重新加载</button></div>');
+        return;
+      }
+      HOT_READER_CACHE.set(String(item.id), article);
+      setHotReaderContent(article.storyHtml);
+      setHotReaderStatus('');
+      $('#hotReaderScroll').scrollTop = 0;
+      hotReaderState.status = 'loaded'; hotReaderState.error = '';
+    }).catch((error) => {
+      if (session !== hotReaderSession) return;
+      const message = hotReaderErrorMessage(error);
+      hotReaderState.status = 'error'; hotReaderState.error = message;
+      paintHotReader(item, null);
+      setHotReaderContent('');
+      setHotReaderStatus(`<div class="hot-reader-error" role="alert"><strong>原文加载失败</strong>${esc(message)}<br><button type="button" class="hot-reader-retry" id="hotReaderRetry">重新加载</button></div>`);
+    });
+  }
+  function openHotReader(item, trigger) {
+    const layer = $('#hotReader'); if (!layer || !item) return;
+    hotReaderSession += 1;
+    hotReaderReturnFocus = trigger || null;
+    hotReaderState.open = true; hotReaderState.itemId = String(item.id); hotReaderState.status = 'loading'; hotReaderState.error = '';
+    layer.hidden = false;
+    document.body.classList.add('hot-reader-open');
+    paintHotReader(item, null);
+    setHotReaderContent('');
+    setHotReaderStatus('<div class="hot-reader-loading"><span class="hot-reader-spinner" aria-hidden="true"></span><span>正在加载 ESPN 原文…</span></div>');
+    $('#hotReaderScroll').scrollTop = 0;
+    const dialog = $('#hotReaderDialog');
+    try { dialog.focus({preventScroll: true}); } catch (error) { dialog.focus(); }
+    const session = hotReaderSession;
+    if (String(item.type || '') === 'Media') {
+      hotReaderState.status = 'video';
+      setHotReaderStatus('<div class="hot-reader-video-note"><strong>ESPN 视频报道</strong><br>这条内容原文以视频形式发布，ESPN 新闻接口没有提供文字正文。这里显示原文自带的标题、作者与摘要，阅读过程不会跳转到 ESPN。</div>');
+      return;
+    }
+    const cached = HOT_READER_CACHE.get(String(item.id));
+    if (cached && cached.storyHtml) {
+      paintHotReader(item, cached); setHotReaderContent(cached.storyHtml); setHotReaderStatus('');
+      hotReaderState.status = 'loaded'; hotReaderState.error = '';
+      return;
+    }
+    loadHotReaderArticle(item, session);
+  }
+  function closeHotReader(restoreFocus = true) {
+    const layer = $('#hotReader'); if (!layer || layer.hidden) return;
+    layer.hidden = true;
+    document.body.classList.remove('hot-reader-open');
+    hotReaderSession += 1;
+    hotReaderState.open = false; hotReaderState.itemId = null; hotReaderState.status = 'closed'; hotReaderState.error = '';
+    setHotReaderContent(''); setHotReaderStatus('');
+    const trigger = hotReaderReturnFocus; hotReaderReturnFocus = null;
+    if (restoreFocus && trigger && document.contains(trigger)) {
+      try { trigger.focus({preventScroll: true}); } catch (error) { /* ignore */ }
+    }
+  }
+  function openHotReaderFromElement(el) {
+    if (!el) return;
+    const item = hotReaderItem(el.dataset.hotId);
+    if (item) openHotReader(item, el);
   }
 
   // ───────── v4.2 右上角显示设置：背景图片 / 背景色 / 字体 / 字号 ─────────
@@ -5516,6 +5758,7 @@ window.__startMatchdaySiu = () => {
   function selectHome(teamId, options = {}) {
     const id = String(teamId);
     if (!HOME_BY_ID.has(id)) return;
+    if (!$('#hotReader').hidden) closeHotReader(false);
     state.homeId = id;
     try { localStorage.setItem(HOME_STORAGE_KEY, id); } catch (error) { /* ignore */ }
     state.comp = 'all'; state.status = 'all'; state.focus = 'all'; state.month = 'all'; state.selectedDay = null; state.expandedMatchId = null;
@@ -5759,6 +6002,35 @@ window.__startMatchdaySiu = () => {
       renderAll();
       if (state.activeModule === 'schedule' && state.view === 'list') locateNearestMatch();
     });
+    const hotRoot = $('#hotContent');
+    if (hotRoot) {
+      hotRoot.addEventListener('click', (event) => { const el = event.target.closest('[data-hot-id]'); if (el) openHotReaderFromElement(el); });
+      hotRoot.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        const el = event.target.closest('[data-hot-id]'); if (!el) return;
+        event.preventDefault(); openHotReaderFromElement(el);
+      });
+    }
+    const hotReaderLayer = $('#hotReader');
+    if (hotReaderLayer) {
+      $('#closeHotReader').addEventListener('click', () => closeHotReader());
+      $('#hotReaderDone').addEventListener('click', () => closeHotReader());
+      $$('[data-hot-reader-close]').forEach((el) => el.addEventListener('click', () => closeHotReader()));
+      $('#hotReaderStatus').addEventListener('click', (event) => {
+        if (!event.target.closest('#hotReaderRetry')) return;
+        const item = hotReaderItem(hotReaderState.itemId); if (item) loadHotReaderArticle(item, hotReaderSession);
+      });
+      document.addEventListener('keydown', (event) => {
+        if (hotReaderLayer.hidden) return;
+        if (event.key === 'Escape') { event.preventDefault(); closeHotReader(); return; }
+        if (event.key !== 'Tab') return;
+        const focusables = Array.from(hotReaderLayer.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')).filter((el) => el.offsetParent !== null);
+        if (!focusables.length) { event.preventDefault(); $('#hotReaderDialog').focus(); return; }
+        const first = focusables[0], last = focusables[focusables.length - 1], active = document.activeElement;
+        if (event.shiftKey && (active === first || active === $('#hotReaderDialog'))) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && active === last) { event.preventDefault(); first.focus(); }
+      });
+    }
     $('#openTeamPicker').addEventListener('click', openPicker);
     $('#closeTeamPicker').addEventListener('click', () => closePicker());
     $$('[data-picker-close]').forEach((el) => el.addEventListener('click', () => closePicker()));
@@ -5910,7 +6182,7 @@ window.__startMatchdaySiu = () => {
 
   // 方便自动化验证与二次开发读取只读状态；不参与日常界面逻辑。
   window.FootballCalendar = {
-    version: '4.19.0',
+    version: '4.20.0',
     getState: () => ({...state}),
     getHomeTeam: () => { const team = getHomeTeam(); return team ? {...team} : null; },
     getScope: (homeId = state.homeId) => scopeMatches(homeId),
@@ -5918,6 +6190,7 @@ window.__startMatchdaySiu = () => {
     getHeroPalette: (homeId = state.homeId) => heroPalette(HOME_BY_ID.get(String(homeId))),
     getSquad: (homeId = state.homeId) => SQUADS.teams[String(homeId)],
     getHotNews: (homeId = state.homeId) => HOTNEWS.teams[String(homeId)],
+    getHotReaderState: () => ({open: hotReaderState.open, itemId: hotReaderState.itemId, status: hotReaderState.status, error: hotReaderState.error, cachedCount: HOT_READER_CACHE.size}),
     getTeamStats: (homeId = state.homeId) => { const t = TEAM_STATS[String(homeId)]; return t ? JSON.parse(JSON.stringify(t)) : null; },
     getStandings: (comp) => (DATA.standings[comp] || []).map((r) => ({...r})),
     getClubRadarRecord: (tid, scopeKey = 'league') => { const scope = CLUB_RADAR && CLUB_RADAR.scopes && CLUB_RADAR.scopes[scopeKey]; const rec = scope && scope.teams && scope.teams[String(tid)]; return rec ? JSON.parse(JSON.stringify(rec)) : null; },

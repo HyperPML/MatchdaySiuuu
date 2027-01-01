@@ -586,6 +586,11 @@ public final class MainActivity extends Activity {
             if ("sports.core.api.espn.com".equalsIgnoreCase(url.getHost())) {
                 return url.getPath().startsWith("/v2/sports/soccer/");
             }
+            if ("now.core.api.espn.com".equalsIgnoreCase(url.getHost())) {
+                // 主队动态的原文阅读：仅允许按文章 ID 读取 ESPN 新闻正文 JSON。
+                String path = url.getPath();
+                return path.startsWith("/v1/sports/news/") && path.matches("/v1/sports/news/[0-9]+");
+            }
             return false;
         } catch (Exception error) {
             return false;
