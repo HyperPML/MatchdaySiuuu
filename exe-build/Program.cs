@@ -11,8 +11,8 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("MatchdaySiu")]
 [assembly: AssemblyCompany("MatchdaySiu")]
 [assembly: AssemblyCopyright("2026")]
-[assembly: AssemblyVersion("4.20.0.0")]
-[assembly: AssemblyFileVersion("4.20.0.0")]
+[assembly: AssemblyVersion("4.21.0.0")]
+[assembly: AssemblyFileVersion("4.21.0.0")]
 
 namespace MatchdayCalendar
 {

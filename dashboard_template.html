@@ -989,9 +989,6 @@ html[data-bg-image="on"] .settings-panel{background:#fffdf8;color:var(--ink)}
 .jump-locate{appearance:none;display:inline-flex;align-items:center;gap:5px;flex:none;padding:7px 11px;border:1px solid var(--home-accent);border-radius:10px;background:var(--home-wash,#fff3f5);color:var(--home-accent-deep);font-family:var(--font);font-size:10.5px;font-weight:750;white-space:nowrap;cursor:pointer}
 .jump-locate:hover{background:var(--home-tint,#ffe6ea)}
 .jump-locate svg{width:14px;height:14px}
-.jump-top{appearance:none;display:grid;place-items:center;flex:none;width:31px;height:31px;padding:0;border:1px solid #d9d2bf;border-radius:9px;background:var(--card);color:#375347;cursor:pointer}
-.jump-top:hover{background:var(--home-wash,#fff3f5);border-color:var(--home-accent)}
-.jump-top svg{width:15px;height:15px}
 .result-count{color:#5e6f67;font-size:12.5px}
 .result-count strong{font-family:var(--display);font-size:19px;font-weight:750;color:#12231d;letter-spacing:-.01em;margin:0 2px}
 .result-tools{display:flex;align-items:center;gap:17px;flex-wrap:wrap}
@@ -1638,6 +1635,33 @@ body.hot-reader-open{overflow:hidden}
  .hot-reader-content{font-size:15.5px;line-height:1.8}
  .hot-reader-foot{padding:9px 14px 9px 18px}
 }
+
+/* v4.21 赛程初始折叠窗口 + 右下角返回顶部悬浮球 */
+.schedule-fold-edge{appearance:none;display:flex;align-items:center;gap:13px;width:100%;margin:0;padding:13px 16px;border:1px dashed color-mix(in srgb,var(--home-accent) 42%,#c7c1af);border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,#fffdf8 88%,var(--home-wash)),color-mix(in srgb,#f3efe1 82%,var(--home-tint)));color:#27483b;font:inherit;text-align:left;cursor:pointer;transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;scroll-margin-top:68px}
+.schedule-fold-edge:hover{border-color:var(--home-accent);box-shadow:0 10px 24px rgba(18,35,29,.09);transform:translateY(-1px)}
+.schedule-fold-edge:focus-visible{outline:3px solid #2e8b6c;outline-offset:3px}
+.schedule-fold-edge.is-open{border-style:solid;background:linear-gradient(135deg,#f8f6ec,#eef3e8)}
+.fold-edge-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--home-accent-deep);color:#fff;box-shadow:0 3px 10px rgba(18,35,29,.14)}
+.fold-edge-icon svg{width:19px;height:19px}
+.fold-edge-copy{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.fold-edge-copy strong{font-family:var(--display);font-size:14.5px;line-height:1.4;font-weight:760;color:#173f31}
+.fold-edge-copy small{font-size:11px;line-height:1.5;color:#73857b}
+.fold-edge-action{display:inline-flex;align-items:center;gap:5px;flex:none;padding:7px 13px;border-radius:999px;border:1px solid color-mix(in srgb,var(--home-accent) 50%,#d8d2c0);background:#fffdf8;color:var(--home-accent-deep);font-size:11px;font-weight:750;white-space:nowrap}
+.schedule-fold-edge.is-open .fold-edge-action{background:var(--home-accent-deep);color:#fff;border-color:var(--home-accent-deep)}
+.back-to-top{position:fixed;right:26px;bottom:26px;z-index:980;display:grid;place-items:center;width:54px;height:54px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:linear-gradient(145deg,#1e5c47,#123d30);color:#f7fbf1;box-shadow:0 14px 32px rgba(6,28,20,.32),0 2px 8px rgba(6,28,20,.18);cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px) scale(.92);transition:opacity .18s ease,transform .18s ease,visibility .18s ease,box-shadow .18s ease}
+.back-to-top.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+.back-to-top:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 36px rgba(6,28,20,.38),0 3px 9px rgba(6,28,20,.2)}
+.back-to-top:focus-visible{outline:3px solid #6ea8ff;outline-offset:3px}
+.back-to-top svg{width:23px;height:23px}
+@media(max-width:660px){
+ .schedule-fold-edge{padding:12px 13px;gap:10px;border-radius:16px;scroll-margin-top:66px}
+ .fold-edge-icon{width:34px;height:34px}
+ .fold-edge-copy strong{font-size:13px}
+ .fold-edge-copy small{font-size:10px}
+ .fold-edge-action{padding:6px 10px;font-size:10.5px}
+ .back-to-top{right:14px;bottom:18px;width:48px;height:48px}
+ .back-to-top svg{width:20px;height:20px}
+}
 </style>
 </head>
 <body>
@@ -1801,7 +1825,7 @@ body.hot-reader-open{overflow:hidden}
         <div>
           <div class="section-kicker">Fixtures &amp; calendar</div>
           <h2 id="scheduleTitle">完整赛程日历</h2>
-          <p class="section-lead"><strong>初始只保留所选主队的赛程摘要。</strong>点击下方「展开完整赛程与筛选」后，可查看全赛季关注范围：已结束的比赛带最终比分与时间线，未来场次带开球时间与提醒；可按比赛日看列表，也可切到月历看整月分布。</p>
+          <p class="section-lead"><strong>初始只显示五场：接下来一场，以及它前后各两场。</strong>选主队后，以所选主队的下一场为中心；上方更早、下方更晚的比赛都已折叠，可自行点开。已结束比赛保留比分与时间线，未来场次带开球时间与提醒；可按赛事、状态、关注球队、月份筛选，也可切到月历看整月分布。</p>
         </div>
         <div class="section-aside" id="scheduleHint">时间均为北京时间</div>
       </div>
@@ -2002,8 +2026,9 @@ body.hot-reader-open{overflow:hidden}
   <span class="jump-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg><span>快速切换赛事</span></span>
   <div class="jump-chips" id="jumpCompFilters" role="group" aria-label="快速切换赛事"></div>
   <button type="button" class="jump-locate" id="locateNearestBtn" title="回到所选主队的下一场比赛；未选主队时为最近一场"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span id="locateNearestLabel">最近一场</span></button>
-  <button type="button" class="jump-top" id="scheduleJumpTop" title="回到页面顶部" aria-label="回到页面顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 </div>
+
+<button type="button" class="back-to-top" id="backToTopBtn" title="回到页面顶部" aria-label="回到页面顶部" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
 <div class="hot-reader" id="hotReader" hidden role="dialog" aria-modal="true" aria-labelledby="hotReaderTitle" aria-describedby="hotReaderMeta">
   <div class="hot-reader-backdrop" data-hot-reader-close></div>
@@ -2224,7 +2249,7 @@ window.__startMatchdaySiu = () => {
   const state = {
     homeId: null, comp: 'all', status: 'all', focus: 'all', month: 'all',
     view: 'list', confirmedOnly: false, selectedDay: null, expandedMatchId: null, pickerLeague: 'all', pickerQuery: '',
-    rankingComp: null, scheduleExpanded: false, activeModule: null, nearestMatchId: null, nearestMatchMode: null
+    rankingComp: null, scheduleExpanded: false, activeModule: null, nearestMatchId: null, nearestMatchMode: null, scheduleEarlierOpen: false, scheduleLaterOpen: false
   };
   try {
     const saved = localStorage.getItem(HOME_STORAGE_KEY);
@@ -4110,7 +4135,7 @@ window.__startMatchdaySiu = () => {
     state.activeModule = next; state.scheduleExpanded = next === 'schedule';
     if (next !== 'schedule') {
       state.expandedMatchId = null;
-      state.nearestMatchId = null; state.nearestMatchMode = null;
+      state.nearestMatchId = null; state.nearestMatchMode = null; state.scheduleEarlierOpen = false; state.scheduleLaterOpen = false;
       if ($('#listView').childElementCount) $('#listView').innerHTML = '';
       if ($('#monthView').childElementCount) $('#monthView').innerHTML = '';
     }
@@ -4121,7 +4146,7 @@ window.__startMatchdaySiu = () => {
     if (next === 'clubinfo') renderClubInfo();
     if (next === 'hot') renderHot();
     if (next === 'teamdata') renderTeamData();
-    if (next === 'schedule') { state.nearestMatchId = null; state.nearestMatchMode = null; renderAll(); locateNearestMatch(); requestScheduleJumpbarSync(); }
+    if (next === 'schedule') { state.nearestMatchId = null; state.nearestMatchMode = null; state.scheduleEarlierOpen = false; state.scheduleLaterOpen = false; renderAll(); locateNearestMatch(); requestScheduleJumpbarSync(); }
     else renderScheduleFold(scopeMatches());
   }
 
@@ -5488,7 +5513,7 @@ window.__startMatchdaySiu = () => {
       <div class="detail-foot">分钟为比赛时钟（含补时）；助攻按 ESPN 事件报告记录，点球、乌龙或单人突破可能没有助攻。右侧比分是该事件发生后的比分。</div>
     </div>`;
   }
-  function matchCard(m) {
+  function matchCard(m, era = '') {
     const lg = COMP[m.competition];
     const isHome = homeInMatch(m);
     const isPast = m.is_past === true;
@@ -5526,7 +5551,7 @@ window.__startMatchdaySiu = () => {
     const middleHtml = isPast
       ? `<div class="match-score" aria-label="最终比分 ${m.home_score} 比 ${m.away_score}"><span class="score-numbers">${m.home_score} : ${m.away_score}</span><span class="score-caption">FT · 全场</span></div>`
       : `<div class="versus">${versusText}</div>`;
-    return `<article class="match-card ${isHome ? 'is-home-side' : ''} ${m.is_big6_derby ? 'is-derby' : ''} ${isPast ? 'is-past is-expandable' : ''} ${expanded ? 'is-expanded' : ''} ${state.nearestMatchId === String(m.id) ? 'is-nearest-match' : ''}" style="${compVars(m.competition)}" data-match="${esc(m.id)}" ${isPast ? `role="button" tabindex="0" aria-expanded="${expanded}" aria-label="切换 ${esc(m.home.name)} 对 ${esc(m.away.name)} 的进球、助攻与红黄牌时间线"` : ''}>
+    return `<article class="match-card ${isHome ? 'is-home-side' : ''} ${m.is_big6_derby ? 'is-derby' : ''} ${isPast ? 'is-past is-expandable' : ''} ${expanded ? 'is-expanded' : ''} ${state.nearestMatchId === String(m.id) ? 'is-nearest-match' : ''}" style="${compVars(m.competition)}" data-match="${esc(m.id)}" data-schedule-era="${esc(era)}" ${isPast ? `role="button" tabindex="0" aria-expanded="${expanded}" aria-label="切换 ${esc(m.home.name)} 对 ${esc(m.away.name)} 的进球、助攻与红黄牌时间线"` : ''}>
       <div class="match-top">
         <div class="tag-row"><span class="comp-pill">${leagueMark(m.competition, false)}${esc(lg.name)}</span>${tags.join('')}</div>
         <div class="time-box${timeClass}">${timeHtml}</div>
@@ -5543,11 +5568,66 @@ window.__startMatchdaySiu = () => {
       ${expanded ? timelineHtml(m) : ''}
     </article>`;
   }
+  // v4.21 目标选择：提取为纯函数，供列表窗口与高亮定位共用同一“最近一场”口径。
+  function pickNearestMatch(matches) {
+    if (!Array.isArray(matches) || !matches.length) return null;
+    const unstarted = (m) => m.is_past !== true && m.awaiting_result !== true;
+    const started = (m) => m.is_past === true || m.awaiting_result === true;
+    const earliest = (pool, pred) => { let best = null; for (const m of pool) { if (!pred(m)) continue; if (!best || m.start_utc < best.start_utc) best = m; } return best; };
+    const latest = (pool, pred) => { let best = null; for (const m of pool) { if (!pred(m)) continue; if (!best || m.start_utc > best.start_utc) best = m; } return best; };
+    const home = getHomeTeam();
+    const homeMatches = home ? matches.filter(homeInMatch) : [];
+    let target = null, mode = '';
+    if (home) {
+      target = earliest(homeMatches, unstarted);
+      if (target) mode = 'home-next';
+      else { target = latest(homeMatches, started); if (target) mode = 'home-last'; }
+    }
+    if (!target) {
+      target = earliest(matches, unstarted);
+      mode = target ? 'all-next' : 'all-last';
+      if (!target) target = latest(matches, started);
+    }
+    return target ? {target, mode} : null;
+  }
+  function scheduleFoldEdgeHtml(side, count, matches, expanded) {
+    const top = side === 'earlier';
+    const start = ymdInfo(matches[0].date_cst).full;
+    const end = ymdInfo(matches[matches.length - 1].date_cst).full;
+    const range = start === end ? start : `${start} – ${end}`;
+    const where = top ? '上方' : '下方';
+    const action = top ? (expanded ? '收起更早' : '展开更早') : (expanded ? '收起后续' : '展开后续');
+    const title = expanded ? `已展开${where} ${count} 场比赛` : `${where}还有 ${count} 场比赛`;
+    const hint = expanded ? '已展开，点击收起这一侧' : '已折叠，点击展开这一侧';
+    const arrow = top ? '<path d="M12 19V5M6 11l6-6 6 6"/>' : '<path d="M12 5v14M6 13l6 6 6-6"/>';
+    return `<button type="button" class="schedule-fold-edge ${top ? 'is-top' : 'is-bottom'}${expanded ? ' is-open' : ''}" data-schedule-fold="${side}" aria-expanded="${expanded}"><span class="fold-edge-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${arrow}</svg></span><span class="fold-edge-copy"><strong>${esc(title)}</strong><small>${esc(range)} · ${hint}</small></span><span class="fold-edge-action">${action}</span></button>`;
+  }
   function renderList(matches) {
     const today = partsInBeijing();
+    // 初始窗口：以当前定位目标（主队下一场优先）为锚点，只保留它和前后各两场，共五场。
+    const picked = pickNearestMatch(matches);
+    let earlier = [], windowMatches = matches, later = [];
+    let anchorIndex = -1, windowFrom = 0, windowTo = matches.length;
+    if (picked) {
+      anchorIndex = matches.findIndex((m) => String(m.id) === String(picked.target.id));
+      if (anchorIndex >= 0) {
+        windowFrom = Math.max(0, anchorIndex - 2);
+        windowTo = Math.min(matches.length, anchorIndex + 3);
+        earlier = matches.slice(0, windowFrom);
+        windowMatches = matches.slice(windowFrom, windowTo);
+        later = matches.slice(windowTo);
+      }
+    }
+    const earlierExpanded = state.scheduleEarlierOpen && earlier.length > 0;
+    const laterExpanded = state.scheduleLaterOpen && later.length > 0;
+    const items = [];
+    if (earlierExpanded) for (const m of earlier) items.push({m, era: 'earlier'});
+    for (const m of windowMatches) items.push({m, era: 'window'});
+    if (laterExpanded) for (const m of later) items.push({m, era: 'later'});
     const groups = new Map();
-    for (const m of matches) { if (!groups.has(m.date_cst)) groups.set(m.date_cst, []); groups.get(m.date_cst).push(m); }
-    $('#listView').innerHTML = Array.from(groups.entries()).map(([ymd, list]) => {
+    for (const item of items) { const ymd = item.m.date_cst; if (!groups.has(ymd)) groups.set(ymd, []); groups.get(ymd).push(item); }
+    const groupsHtml = Array.from(groups.entries()).map(([ymd, entries]) => {
+      const list = entries.map((x) => x.m);
       const info = ymdInfo(ymd);
       const onlyPast = list.every((m) => m.is_past);
       const onlyTbd = !onlyPast && list.every((m) => !m.time_confirmed);
@@ -5557,9 +5637,13 @@ window.__startMatchdaySiu = () => {
       const resultBadge = result ? `<span class="home-result-badge result-${result}"><i class="hr-mark">${HOME_RESULT_META[result].short}</i>${HOME_RESULT_META[result].label}</span>` : '';
       return `<section class="day-group${resultCls}" data-home-result="${result || ''}" aria-label="${info.full} ${info.weekday}${result ? `，${HOME_RESULT_META[result].label}` : ''}">
         <div class="day-head"><span class="day-date">${info.full}</span><span class="day-week">${info.weekday}</span>${rel ? `<span class="day-rel">${esc(rel)}</span>` : ''}${resultBadge}${result ? '' : onlyPast ? '<span class="day-past">已结束 · 最终比分</span>' : ''}${onlyTbd ? '<span class="day-tbd">暂定日期 · 时间待定</span>' : ''}<span class="day-line"></span></div>
-        <div class="day-matches">${list.map(matchCard).join('')}</div>
+        <div class="day-matches">${entries.map((x) => matchCard(x.m, x.era)).join('')}</div>
       </section>`;
     }).join('');
+    const topBar = earlier.length ? scheduleFoldEdgeHtml('earlier', earlier.length, earlier, earlierExpanded) : '';
+    const bottomBar = later.length ? scheduleFoldEdgeHtml('later', later.length, later, laterExpanded) : '';
+    $('#listView').innerHTML = topBar + groupsHtml + bottomBar;
+    return {total: matches.length, shown: items.length, earlierCount: earlier.length, laterCount: later.length, earlierOpen: earlierExpanded, laterOpen: laterExpanded, anchorIndex, windowFrom, windowTo};
   }
 
   // v4.19 主队优先定位：打开赛程 / 点“最近一场”时，若所选主队在当前可见比赛里还有未开赛比赛，
@@ -5581,24 +5665,9 @@ window.__startMatchdaySiu = () => {
     const cards = Array.from(list.querySelectorAll('.match-card'));
     if (!cards.length) return null;
     const matches = cards.map((card) => MATCH_BY_ID.get(card.dataset.match)).filter(Boolean);
-    const unstarted = (m) => m.is_past !== true && m.awaiting_result !== true;
-    const started = (m) => m.is_past === true || m.awaiting_result === true;
-    const earliest = (pool, pred) => { let best = null; for (const m of pool) { if (!pred(m)) continue; if (!best || m.start_utc < best.start_utc) best = m; } return best; };
-    const latest = (pool, pred) => { let best = null; for (const m of pool) { if (!pred(m)) continue; if (!best || m.start_utc > best.start_utc) best = m; } return best; };
-    const home = getHomeTeam();
-    const homeMatches = home ? matches.filter(homeInMatch) : [];
-    let target = null, mode = '';
-    if (home) {
-      target = earliest(homeMatches, unstarted);
-      if (target) mode = 'home-next';
-      else { target = latest(homeMatches, started); if (target) mode = 'home-last'; }
-    }
-    if (!target) {
-      target = earliest(matches, unstarted);
-      mode = target ? 'all-next' : 'all-last';
-      if (!target) target = latest(matches, started);
-    }
-    if (!target) return null;
+    const picked = pickNearestMatch(matches);
+    if (!picked) return null;
+    const target = picked.target, mode = picked.mode;
     state.nearestMatchId = String(target.id);
     state.nearestMatchMode = mode;
     updateLocateButton(mode);
@@ -5613,6 +5682,14 @@ window.__startMatchdaySiu = () => {
     const tagRow = targetEl.querySelector('.tag-row');
     if (tagRow) tagRow.insertAdjacentHTML('beforeend', `<span class="mini-tag nearest-match">${mode === 'home-next' ? '主队下一场' : mode === 'home-last' ? '主队最近一场' : '最近一场'}</span>`);
     targetEl.scrollIntoView({behavior: 'instant', block: 'center', inline: 'nearest'});
+    // 若居中目标后上方折叠条被顶出视口（手机或跨比赛日窗口常见），向上回拨到折叠条刚好位于悬浮条下方，
+    // 这样初始五场仍围绕主队下一场，折叠入口也能直接看到并自行展开。
+    const foldTop = list.querySelector('[data-schedule-fold="earlier"]');
+    if (foldTop) {
+      const safeTop = parseFloat(getComputedStyle(foldTop).scrollMarginTop) || 68;
+      const delta = foldTop.getBoundingClientRect().top - safeTop;
+      if (delta < 0) window.scrollBy(0, delta);
+    }
     return target;
   }
   let jumpbarFrame = 0;
@@ -5630,6 +5707,12 @@ window.__startMatchdaySiu = () => {
     }
   }
   function requestScheduleJumpbarSync() { if (!jumpbarFrame) jumpbarFrame = requestAnimationFrame(syncScheduleJumpbar); }
+  function syncBackToTop() {
+    const btn = $('#backToTopBtn'); if (!btn) return;
+    const visible = window.scrollY > 320;
+    btn.classList.toggle('is-visible', visible);
+    btn.setAttribute('aria-hidden', String(!visible));
+  }
 
   // ───────── 月历视图 ─────────
   function renderMonthView(matches, base) {
@@ -5762,7 +5845,7 @@ window.__startMatchdaySiu = () => {
     state.homeId = id;
     try { localStorage.setItem(HOME_STORAGE_KEY, id); } catch (error) { /* ignore */ }
     state.comp = 'all'; state.status = 'all'; state.focus = 'all'; state.month = 'all'; state.selectedDay = null; state.expandedMatchId = null;
-    state.rankingComp = null; state.scheduleExpanded = false; state.activeModule = null; state.nearestMatchId = null; state.nearestMatchMode = null; clubHonorsOpen = false; transferOpen.in = false; transferOpen.out = false; playerGroupOpen = null; playerDetailId = null;
+    state.rankingComp = null; state.scheduleExpanded = false; state.activeModule = null; state.nearestMatchId = null; state.nearestMatchMode = null; state.scheduleEarlierOpen = false; state.scheduleLaterOpen = false; clubHonorsOpen = false; transferOpen.in = false; transferOpen.out = false; playerGroupOpen = null; playerDetailId = null;
     clubRadarSelection = null; clubRadarCompareId = null; clubRadarCompareOpen = false; clubRadarScopeKey = 'league';
     hidePlayerPopover(); popoverPinned = false;
     nextMatchId = null; nextPainted = false;
@@ -5831,14 +5914,19 @@ window.__startMatchdaySiu = () => {
     $('#monthView').hidden = state.view !== 'month';
     // 完整赛历初始折叠时不生成数千张卡片，展开时才渲染，首屏更轻。
     if (state.scheduleExpanded) {
-      if (state.view === 'list') renderList(filtered);
-      else renderMonthView(filtered, base);
+      if (state.view === 'list') {
+        const foldInfo = renderList(filtered);
+        if (foldInfo && foldInfo.shown < foldInfo.total) {
+          $('#resultCount').innerHTML = `当前显示 <strong>${foldInfo.shown}</strong> 场 · 筛选结果 ${filtered.length} 场${base.length !== filtered.length ? `（共筛选出 ${base.length} 场）` : ''} · 已结束 ${finishedVisible} · 未开赛 ${upcomingVisible}${tbdVisible > 0 ? ` · 其中 ${tbdVisible} 场时间待定` : ''}`;
+        }
+      } else renderMonthView(filtered, base);
     } else {
       // 折叠态不保留数千张卡片节点，避免占用内存；展开时再按筛选状态生成。
       if ($('#listView').childElementCount) $('#listView').innerHTML = '';
       if ($('#monthView').childElementCount) $('#monthView').innerHTML = '';
     }
     requestScheduleJumpbarSync();
+    syncBackToTop();
   }
 
   function bindEvents() {
@@ -5898,7 +5986,7 @@ window.__startMatchdaySiu = () => {
       else { popoverPinned = true; showPlayerPopover(btn); }
     });
     document.addEventListener('click', (event) => { if (!event.target.closest('.squad-player,.bench-player') && !event.target.closest('#playerPopover')) { popoverPinned = false; if (activePopoverBtn) hidePlayerPopover(); } });
-    document.addEventListener('scroll', () => { popoverPinned = false; if (activePopoverBtn) hidePlayerPopover(); requestScheduleJumpbarSync(); }, true);
+    document.addEventListener('scroll', () => { popoverPinned = false; if (activePopoverBtn) hidePlayerPopover(); requestScheduleJumpbarSync(); syncBackToTop(); }, true);
     $('#clubContent').addEventListener('click', (event) => { if (event.target.closest('[data-honors-toggle]')) { clubHonorsOpen = !clubHonorsOpen; renderClubInfo(); } });
     $('#teamDataContent').addEventListener('click', (event) => {
       const b = event.target.closest('[data-transfer-toggle]');
@@ -5914,14 +6002,14 @@ window.__startMatchdaySiu = () => {
     $('#teamDataContent').addEventListener('mouseout', (event) => { const mvPoint = event.target.closest('[data-mv-point]'); if (mvPoint) hideMvTooltip(mvPoint); });
     $('#teamDataContent').addEventListener('focusin', (event) => { const mvPoint = event.target.closest('[data-mv-point]'); if (mvPoint) showMvTooltip(mvPoint); });
     $('#teamDataContent').addEventListener('focusout', (event) => { const mvPoint = event.target.closest('[data-mv-point]'); if (mvPoint) hideMvTooltip(mvPoint); });
-    window.addEventListener('resize', () => { popoverPinned = false; hidePlayerPopover(); });
+    window.addEventListener('resize', () => { popoverPinned = false; hidePlayerPopover(); syncBackToTop(); });
     document.addEventListener('keydown', (event) => { if (event.key === 'Escape') { popoverPinned = false; hidePlayerPopover(); } });
     const chooseComp = (e) => {
       const b = e.target.closest('[data-comp]');
       if (!b) return;
       state.comp = b.dataset.comp;
       state.expandedMatchId = null;
-      state.nearestMatchId = null; state.nearestMatchMode = null;
+      state.nearestMatchId = null; state.nearestMatchMode = null; state.scheduleEarlierOpen = false; state.scheduleLaterOpen = false;
       renderAll();
       if (state.activeModule === 'schedule' && state.view === 'list') locateNearestMatch();
       requestScheduleJumpbarSync();
@@ -5929,14 +6017,14 @@ window.__startMatchdaySiu = () => {
     $('#compFilters').addEventListener('click', chooseComp);
     $('#jumpCompFilters').addEventListener('click', chooseComp);
     $('#locateNearestBtn').addEventListener('click', () => locateNearestMatch());
-    $('#scheduleJumpTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'instant'}));
+    $('#backToTopBtn').addEventListener('click', () => window.scrollTo({top:0, behavior:'instant'}));
     $('#statusFilters').addEventListener('click', (e) => {
       const b = e.target.closest('[data-status]');
       if (!b) return;
       state.status = b.dataset.status;
       state.selectedDay = null;
       state.expandedMatchId = null;
-      state.nearestMatchId = null; state.nearestMatchMode = null;
+      state.nearestMatchId = null; state.nearestMatchMode = null; state.scheduleEarlierOpen = false; state.scheduleLaterOpen = false;
       renderAll();
     });
     $('#focusFilters').addEventListener('click', (e) => {
@@ -5944,7 +6032,7 @@ window.__startMatchdaySiu = () => {
       if (!b || b.disabled) return;
       state.focus = b.dataset.focus;
       state.expandedMatchId = null;
-      state.nearestMatchId = null; state.nearestMatchMode = null;
+      state.nearestMatchId = null; state.nearestMatchMode = null; state.scheduleEarlierOpen = false; state.scheduleLaterOpen = false;
       renderAll();
     });
     $('#monthFilters').addEventListener('click', (e) => {
@@ -5953,14 +6041,14 @@ window.__startMatchdaySiu = () => {
       state.month = b.dataset.month;
       state.selectedDay = null;
       state.expandedMatchId = null;
-      state.nearestMatchId = null; state.nearestMatchMode = null;
+      state.nearestMatchId = null; state.nearestMatchMode = null; state.scheduleEarlierOpen = false; state.scheduleLaterOpen = false;
       renderAll();
     });
     $('#confirmedOnly').addEventListener('change', (e) => {
       state.confirmedOnly = e.target.checked;
       state.selectedDay = null;
       state.expandedMatchId = null;
-      state.nearestMatchId = null; state.nearestMatchMode = null;
+      state.nearestMatchId = null; state.nearestMatchMode = null; state.scheduleEarlierOpen = false; state.scheduleLaterOpen = false;
       renderAll();
     });
     $$('.view-btn').forEach((btn) => btn.addEventListener('click', () => {
@@ -5971,7 +6059,7 @@ window.__startMatchdaySiu = () => {
       }
       state.selectedDay = null;
       state.expandedMatchId = null;
-      state.nearestMatchId = null; state.nearestMatchMode = null;
+      state.nearestMatchId = null; state.nearestMatchMode = null; state.scheduleEarlierOpen = false; state.scheduleLaterOpen = false;
       renderAll();
       if (state.view === 'month') $('#monthView').scrollIntoView({behavior: 'smooth', block: 'nearest'});
       else if (state.scheduleExpanded) locateNearestMatch();
@@ -5996,8 +6084,23 @@ window.__startMatchdaySiu = () => {
       container.addEventListener('click', (event) => activateMatch(event));
       container.addEventListener('keydown', (event) => activateMatch(event, true));
     }
+    $('#listView').addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-schedule-fold]'); if (!btn) return;
+      const side = btn.dataset.scheduleFold;
+      const key = side === 'earlier' ? 'scheduleEarlierOpen' : 'scheduleLaterOpen';
+      const expanding = !state[key];
+      state[key] = expanding;
+      renderAll();
+      if (expanding) {
+        const target = side === 'later'
+          ? document.querySelector('#listView .match-card[data-schedule-era="later"]')
+          : document.querySelector('#listView [data-schedule-fold="earlier"]');
+        if (target) target.scrollIntoView({behavior: 'instant', block: side === 'later' ? 'center' : 'start', inline: 'nearest'});
+        requestScheduleJumpbarSync();
+      }
+    });
     $('#resetFilters').addEventListener('click', () => {
-      state.comp = 'all'; state.status = 'all'; state.focus = 'all'; state.month = 'all'; state.confirmedOnly = false; state.selectedDay = null; state.expandedMatchId = null; state.nearestMatchId = null; state.nearestMatchMode = null;
+      state.comp = 'all'; state.status = 'all'; state.focus = 'all'; state.month = 'all'; state.confirmedOnly = false; state.selectedDay = null; state.expandedMatchId = null; state.nearestMatchId = null; state.nearestMatchMode = null; state.scheduleEarlierOpen = false; state.scheduleLaterOpen = false;
       $('#confirmedOnly').checked = false;
       renderAll();
       if (state.activeModule === 'schedule' && state.view === 'list') locateNearestMatch();
@@ -6182,7 +6285,7 @@ window.__startMatchdaySiu = () => {
 
   // 方便自动化验证与二次开发读取只读状态；不参与日常界面逻辑。
   window.FootballCalendar = {
-    version: '4.20.0',
+    version: '4.21.0',
     getState: () => ({...state}),
     getHomeTeam: () => { const team = getHomeTeam(); return team ? {...team} : null; },
     getScope: (homeId = state.homeId) => scopeMatches(homeId),
