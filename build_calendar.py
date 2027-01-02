@@ -47,7 +47,7 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 
-VERSION = "4.21.0"
+VERSION = "4.21.1"
 ROOT = Path(__file__).resolve().parent
 RAW_DIR = ROOT / "data" / "raw"
 SNAPSHOT_PATH = ROOT / "data" / "snapshot.json"

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Build the ORIGINAL full-featured MatchdaySiu (足球比赛日历 v4.21.0) as an Android WebView APK.
+"""Build the ORIGINAL full-featured MatchdaySiu (足球比赛日历 v4.21.1) as an Android WebView APK.
 
 Input : D:\\网页下载\\足球开发相关\\足球比赛日历\\足球比赛日历.html  (read-only; never modified)
-Output: dist/MatchdaySiu-v4.21.0.apk (debug-signed unless --keystore is given)
+Output: dist/MatchdaySiu-v4.21.1.apk (debug-signed unless --keystore is given)
 
 Only a small Android-only branch is injected into a copy of the original HTML so
 that downloading the .ics goes through MediaStore instead of an unsupported Blob
@@ -34,7 +34,7 @@ RES_DIR = MAIN / "res"
 JAVA_SRC = MAIN / "java"
 BUILD = ANDROID / "build"
 DEFAULT_HTML = Path(r"D:\网页下载\足球开发相关\足球比赛日历\足球比赛日历.html")
-DEFAULT_OUT = ROOT / "dist" / "MatchdaySiu-v4.21.0.apk"
+DEFAULT_OUT = ROOT / "dist" / "MatchdaySiu-v4.21.1.apk"
 MIN_API = "29"
 TARGET_API = "34"
 
@@ -151,13 +151,13 @@ def make_android_html(source: Path) -> bytes:
     patched = raw.replace(old, new)
     if "window.AndroidCalendar.saveIcs(filename, ics);" not in patched:
         raise SystemExit("注入 Android 下载桥失败。")
-    if "version: '4.21.0'" not in patched:
-        raise SystemExit("源 HTML 不是预期的 v4.21.0。")
+    if "version: '4.21.1'" not in patched:
+        raise SystemExit("源 HTML 不是预期的 v4.21.1。")
     return patched.encode("utf-8")
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build the full v4.21.0 MatchdaySiu Android APK")
+    parser = argparse.ArgumentParser(description="Build the full v4.21.1 MatchdaySiu Android APK")
     parser.add_argument("--html", type=Path, default=DEFAULT_HTML, help="original full-edition single-file HTML")
     parser.add_argument("--sdk", help="Android SDK root")
     parser.add_argument("--jdk", help="JDK root")

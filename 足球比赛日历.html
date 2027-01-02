@@ -5709,9 +5709,15 @@ window.__startMatchdaySiu = () => {
   function requestScheduleJumpbarSync() { if (!jumpbarFrame) jumpbarFrame = requestAnimationFrame(syncScheduleJumpbar); }
   function syncBackToTop() {
     const btn = $('#backToTopBtn'); if (!btn) return;
-    const visible = window.scrollY > 320;
+    const schedule = $('#schedule');
+    const inSchedule = state.activeModule === 'schedule' && schedule && !schedule.hidden;
+    // 赛程模块内以“完整赛程日历”标题所在位置为顶部锚点，而不是整页最顶端；其它视图仍以页面顶部为锚点。
+    const stopY = inSchedule ? Math.max(0, Math.round(schedule.getBoundingClientRect().top + window.scrollY)) : 0;
+    const visible = window.scrollY > stopY + (inSchedule ? 160 : 320);
+    const label = inSchedule ? '回到完整赛程日历顶部' : '回到页面顶部';
     btn.classList.toggle('is-visible', visible);
     btn.setAttribute('aria-hidden', String(!visible));
+    btn.title = label; btn.setAttribute('aria-label', label);
   }
 
   // ───────── 月历视图 ─────────
@@ -6017,7 +6023,16 @@ window.__startMatchdaySiu = () => {
     $('#compFilters').addEventListener('click', chooseComp);
     $('#jumpCompFilters').addEventListener('click', chooseComp);
     $('#locateNearestBtn').addEventListener('click', () => locateNearestMatch());
-    $('#backToTopBtn').addEventListener('click', () => window.scrollTo({top:0, behavior:'instant'}));
+    $('#backToTopBtn').addEventListener('click', () => {
+      const schedule = $('#schedule');
+      if (state.activeModule === 'schedule' && schedule && !schedule.hidden) {
+        // 回到“完整赛程日历”模块的标题/筛选区顶部，保留标题上方原有的留白；不滚到整页 Hero。
+        schedule.scrollIntoView({behavior: 'instant', block: 'start', inline: 'nearest'});
+      } else {
+        window.scrollTo({top: 0, behavior: 'instant'});
+      }
+      syncBackToTop();
+    });
     $('#statusFilters').addEventListener('click', (e) => {
       const b = e.target.closest('[data-status]');
       if (!b) return;
@@ -6285,7 +6300,7 @@ window.__startMatchdaySiu = () => {
 
   // 方便自动化验证与二次开发读取只读状态；不参与日常界面逻辑。
   window.FootballCalendar = {
-    version: '4.21.0',
+    version: '4.21.1',
     getState: () => ({...state}),
     getHomeTeam: () => { const team = getHomeTeam(); return team ? {...team} : null; },
     getScope: (homeId = state.homeId) => scopeMatches(homeId),
